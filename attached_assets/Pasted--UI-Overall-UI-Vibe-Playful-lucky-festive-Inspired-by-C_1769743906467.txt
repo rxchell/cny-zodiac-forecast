@@ -1,0 +1,101 @@
+## UI
+Overall UI Vibe
+- Playful, lucky, festive
+- Inspired by Chinese zodiac + arcade game energy
+- Cute, rounded, bouncy—not sleek corporate
+- Bright but controlled colour palette (avoid visual overload)
+
+Colour & Visual Language
+- Primary colours: gold, red, soft cream
+- Accent colours: jade green, lucky pink, white
+- Background: subtle gradient or textured pattern (not flat white)
+- Lucky elements: coins, sparkles, stars, clouds
+
+Use colour intentionally:
+- Gold = wealth & luck
+- Red = energy & celebration
+- Green = growth & health
+
+Typography
+- Headings: rounded, bold, playful font
+- Body text: clean, simple sans-serif (very readable on mobile)
+- Avoid overly decorative fonts for long text
+
+Font hierarchy:
+- Big titles ( Rat forecast for 2026?) 
+- Medium section headers (Wealth, Love, Health)
+- Short, scannable descriptions
+
+- Layout (Mobile-First)
+- Top Section (Hero Area)
+- Soft floating elements (coins, stars)
+- Music toggle icon (top-right)
+
+Navigation & Flow
+- No traditional navbar — keep it gesture-based:
+- Vertical scroll for content
+- Horizontal swipe between zodiac aspects (optional)
+- Sticky bottom CTA for “Vote for Us”
+
+Zodiac Forecast UI (Core Content)
+- Display the 6 aspects as interactive cards:
+- Card Design
+- Rounded corners
+- Soft shadows
+- Icon + title
+- Collapsed by default
+
+Example:
+🟡 Lucky Colour
+❤️ Love
+💰 Wealth
+
+Interaction
+- Tap → card expands with animation
+- Micro-animations (bounce, sparkle)
+- Clear “close” or swipe-down gesture
+- This keeps the UI clean while feeling interactive.
+
+Interactions & Motion
+- Gentle bounce on button taps
+- Coins falling briefly after key actions
+- Rats reacting (blink, wave, squeak)
+- Animations capped in duration (no endless loops)
+- Motion should feel rewarding, not distracting.
+
+Sound UI
+- Small floating music icon
+- Clear ON/OFF state
+
+Visual feedback when sound changes
+- Sound effects synced with animations (coins, buttons)
+
+“Vote for Us” UI
+- This should feel like a mini-game.
+
+After Clicking “No”
+- NO button shakes or shrinks
+- YES button grows slightly
+- Ninja turtle–style music plays briefly
+- Screen reacts subtly (vibration / animation)
+
+After Clicking “Yes”:
+- Confetti explosion
+- Happy rats cheering
+- Thank-you message
+- It should feel funny, not annoying.
+
+Accessibility & Usability UI Rules
+- Buttons at least thumb-sized
+- High contrast text
+- Animations respect reduced-motion settings
+- Works perfectly with sound OFF
+- No tiny icons without labels
+
+Footer / Ending UI
+- Friendly closing message
+- Small rat waving goodbye
+- Minimal clutter
+
+
+A mobile-first, playful, game-like UI with cute rat characters, lucky-themed visuals, smooth animations, and interactive cards that make reading a zodiac forecast feel fun and memorable.

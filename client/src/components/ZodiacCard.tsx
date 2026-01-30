@@ -39,7 +39,7 @@ export default function ZodiacCard({ forecast, index }: ZodiacCardProps) {
     >
       <Card
         data-testid={`card-forecast-${forecast.id}`}
-        className="overflow-hidden cursor-pointer group"
+        className="overflow-hidden cursor-pointer group rounded-md shadow-md"
         onClick={handleReveal}
       >
         <div className={`bg-gradient-to-r ${forecast.color} p-4 flex items-center gap-4`}>

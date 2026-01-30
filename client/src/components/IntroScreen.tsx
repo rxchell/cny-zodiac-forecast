@@ -114,17 +114,18 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
         transition={{ delay: 0.2 }}
         style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.3)" }}
       >
-        Year of the Rat
+        Year of the Horse 2026
       </motion.h1>
       
       <motion.p
         data-testid="text-intro-subtitle"
-        className="text-xl md:text-2xl text-yellow-200 mb-8 text-center"
+        className="text-2xl md:text-3xl text-yellow-200 mb-8 text-center font-bold uppercase tracking-wide"
         initial={{ y: -30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.4 }}
+        style={{ textShadow: "1px 1px 3px rgba(0,0,0,0.3)" }}
       >
-        2026 Fortune Awaits
+        2026 FORECAST FOR RAT!!
       </motion.p>
 
       <div className="flex gap-4 md:gap-8 mb-8">
