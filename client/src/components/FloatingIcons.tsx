@@ -264,99 +264,158 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
   );
 }
 
+// CSS 3D Dice Cube Component
+function Dice3DCube({ 
+  isRolling, 
+  finalValue, 
+  onRollComplete 
+}: { 
+  isRolling: boolean; 
+  finalValue?: number; 
+  onRollComplete?: () => void;
+}) {
+  const [rotation, setRotation] = useState({ x: 0, y: 0 });
+  const hasStartedRef = useRef(false);
+
+  // Rotation needed to show each face (1-6 on a standard die)
+  const faceRotations: Record<number, { x: number; y: number }> = {
+    1: { x: 0, y: 0 },
+    2: { x: 0, y: 90 },
+    3: { x: -90, y: 0 },
+    4: { x: 90, y: 0 },
+    5: { x: 0, y: -90 },
+    6: { x: 180, y: 0 },
+  };
+
+  useEffect(() => {
+    if (isRolling && !hasStartedRef.current) {
+      hasStartedRef.current = true;
+      
+      // Animate through several random rotations, then settle on final value
+      const rotations = [
+        { x: 180 + Math.random() * 180, y: 90 + Math.random() * 180 },
+        { x: 360 + Math.random() * 180, y: 270 + Math.random() * 180 },
+        { x: 540 + Math.random() * 180, y: 450 + Math.random() * 180 },
+      ];
+      
+      let step = 0;
+      
+      const doStep = () => {
+        if (step < rotations.length) {
+          setRotation(rotations[step]);
+          step++;
+          setTimeout(doStep, 300);
+        } else {
+          // Final position
+          const displayFace = finalValue !== undefined ? 
+            (finalValue <= 6 ? finalValue : (finalValue % 6) + 1) : 4;
+          const target = faceRotations[displayFace] || faceRotations[4];
+          setRotation({
+            x: 720 + target.x,
+            y: 720 + target.y,
+          });
+          
+          // Complete after settle animation
+          setTimeout(() => {
+            hasStartedRef.current = false;
+            onRollComplete?.();
+          }, 400);
+        }
+      };
+      
+      doStep();
+    }
+  }, [isRolling, finalValue, onRollComplete]);
+
+  // Pip patterns for dice faces 1-6
+  const pipPatterns: Record<number, { top: string; left: string }[]> = {
+    1: [{ top: "50%", left: "50%" }],
+    2: [{ top: "25%", left: "25%" }, { top: "75%", left: "75%" }],
+    3: [{ top: "25%", left: "25%" }, { top: "50%", left: "50%" }, { top: "75%", left: "75%" }],
+    4: [{ top: "25%", left: "25%" }, { top: "25%", left: "75%" }, { top: "75%", left: "25%" }, { top: "75%", left: "75%" }],
+    5: [{ top: "25%", left: "25%" }, { top: "25%", left: "75%" }, { top: "50%", left: "50%" }, { top: "75%", left: "25%" }, { top: "75%", left: "75%" }],
+    6: [{ top: "25%", left: "25%" }, { top: "25%", left: "75%" }, { top: "50%", left: "25%" }, { top: "50%", left: "75%" }, { top: "75%", left: "25%" }, { top: "75%", left: "75%" }],
+  };
+
+  const DiceFace = ({ faceNumber, transform }: { faceNumber: number; transform: string }) => (
+    <div
+      className="absolute w-full h-full rounded-lg flex items-center justify-center"
+      style={{
+        transform,
+        backfaceVisibility: "hidden",
+        background: "linear-gradient(135deg, #ffffff 0%, #e5e7eb 100%)",
+        boxShadow: "inset 0 2px 10px rgba(0,0,0,0.1), inset 0 -2px 10px rgba(255,255,255,0.5)",
+        border: "2px solid #d1d5db",
+      }}
+    >
+      {pipPatterns[faceNumber]?.map((pos, i) => (
+        <div
+          key={i}
+          className="absolute w-3 h-3 rounded-full bg-purple-600"
+          style={{
+            top: pos.top,
+            left: pos.left,
+            transform: "translate(-50%, -50%)",
+            boxShadow: "0 1px 2px rgba(0,0,0,0.3)",
+          }}
+        />
+      ))}
+    </div>
+  );
+
+  return (
+    <div 
+      className="w-20 h-20 relative"
+      style={{ perspective: "400px" }}
+    >
+      <div
+        className="w-full h-full relative"
+        style={{
+          transformStyle: "preserve-3d",
+          transform: `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`,
+          transition: isRolling ? "transform 0.25s ease-out" : "transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        }}
+      >
+        {/* Front - 1 */}
+        <DiceFace faceNumber={1} transform="translateZ(40px)" />
+        {/* Back - 6 */}
+        <DiceFace faceNumber={6} transform="rotateY(180deg) translateZ(40px)" />
+        {/* Right - 2 */}
+        <DiceFace faceNumber={2} transform="rotateY(90deg) translateZ(40px)" />
+        {/* Left - 5 */}
+        <DiceFace faceNumber={5} transform="rotateY(-90deg) translateZ(40px)" />
+        {/* Top - 3 */}
+        <DiceFace faceNumber={3} transform="rotateX(90deg) translateZ(40px)" />
+        {/* Bottom - 4 */}
+        <DiceFace faceNumber={4} transform="rotateX(-90deg) translateZ(40px)" />
+      </div>
+      
+      {/* Shadow beneath dice */}
+      <div
+        className="absolute bottom-0 left-1/2 w-16 h-4 rounded-full bg-black/20 blur-sm"
+        style={{
+          transform: "translateX(-50%) translateY(30px)",
+        }}
+      />
+    </div>
+  );
+}
+
 function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
   const [rollCount, setRollCount] = useState(0);
   const [isRolling, setIsRolling] = useState(false);
+  const [currentDiceRolling, setCurrentDiceRolling] = useState<number | null>(null);
   const [diceValues, setDiceValues] = useState<number[]>([]);
   const [showResult, setShowResult] = useState(false);
-  const [diceBoxReady, setDiceBoxReady] = useState(false);
-  const [diceBoxError, setDiceBoxError] = useState(false);
-  const diceBoxRef = useRef<any>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
   const luckyNumbers = [4, 9];
 
-  // Initialize 3D dice box with timeout fallback
-  useEffect(() => {
-    let mounted = true;
-    let diceBox: any = null;
-    let timeoutId: NodeJS.Timeout | null = null;
-    let initialized = false;
-
-    // Fallback timeout - if 3D doesn't load in 3 seconds, use fallback mode
-    timeoutId = setTimeout(() => {
-      if (mounted && !initialized) {
-        console.log('3D dice load timeout, using fallback');
-        setDiceBoxError(true);
-      }
-    }, 3000);
-
-    const initDiceBox = async () => {
-      if (!containerRef.current || prefersReducedMotion) {
-        if (timeoutId) clearTimeout(timeoutId);
-        setDiceBoxError(true); // Use fallback immediately for reduced motion
-        return;
-      }
-      
-      try {
-        const DiceBox = (await import('@3d-dice/dice-box')).default;
-        
-        if (!mounted) return;
-        
-        diceBox = new DiceBox('#dice-canvas', {
-          assetPath: '/assets/dice-box/',
-          theme: 'default',
-          themeColor: '#8B5CF6',
-          scale: 5,
-          gravity: 1.5,
-          mass: 1,
-          friction: 0.8,
-          restitution: 0.3,
-          linearDamping: 0.5,
-          angularDamping: 0.4,
-          spinForce: 4,
-          throwForce: 5,
-        });
-
-        await diceBox.init();
-        
-        if (!mounted) return;
-        
-        initialized = true;
-        if (timeoutId) clearTimeout(timeoutId);
-        diceBoxRef.current = diceBox;
-        setDiceBoxReady(true);
-      } catch (err) {
-        console.error('Failed to initialize 3D dice:', err);
-        if (timeoutId) clearTimeout(timeoutId);
-        if (mounted) {
-          setDiceBoxError(true);
-        }
-      }
-    };
-
-    initDiceBox();
-
-    return () => {
-      mounted = false;
-      if (timeoutId) clearTimeout(timeoutId);
-      if (diceBox) {
-        try {
-          diceBox.clear();
-        } catch (e) {
-          // Ignore cleanup errors
-        }
-      }
-    };
-  }, [prefersReducedMotion]);
-
-  const rollDice = useCallback(async () => {
+  const rollDice = useCallback(() => {
     if (isRolling || rollCount >= 2) return;
     
     const currentRoll = rollCount;
     const targetNumber = luckyNumbers[currentRoll];
     
-    // Reduced motion or fallback mode - instant result
-    if (prefersReducedMotion || diceBoxError || !diceBoxReady) {
+    if (prefersReducedMotion) {
       setDiceValues(prev => [...prev, targetNumber]);
       const nextCount = currentRoll + 1;
       setRollCount(nextCount);
@@ -366,51 +425,24 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
       return;
     }
     
-    // 3D dice roll
-    if (diceBoxRef.current) {
-      setIsRolling(true);
-      
-      try {
-        // Clear previous dice
-        diceBoxRef.current.clear();
-        
-        // Roll a d10 (0-9) to get numbers like 4 and 9
-        const result = await diceBoxRef.current.roll('1d10');
-        
-        // After the roll animation completes, set the result
-        // The actual value doesn't matter - we use our predetermined lucky numbers
-        setDiceValues(prev => [...prev, targetNumber]);
-        setIsRolling(false);
-        const nextCount = currentRoll + 1;
-        setRollCount(nextCount);
-        
-        if (nextCount >= 2) {
-          setTimeout(() => setShowResult(true), 400);
-        }
-      } catch (err) {
-        console.error('Dice roll error:', err);
-        // Fallback to simple result
-        setDiceValues(prev => [...prev, targetNumber]);
-        setIsRolling(false);
-        const nextCount = currentRoll + 1;
-        setRollCount(nextCount);
-        if (nextCount >= 2) {
-          setShowResult(true);
-        }
-      }
-    }
-  }, [isRolling, rollCount, prefersReducedMotion, diceBoxReady, diceBoxError]);
+    setIsRolling(true);
+    setCurrentDiceRolling(currentRoll);
+  }, [isRolling, rollCount, prefersReducedMotion]);
 
-  // Fallback dice display for reduced motion or when 3D fails
-  const FallbackDice = ({ value }: { value?: number }) => (
-    <div className="w-16 h-16 bg-gradient-to-br from-white to-gray-100 rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-xl">
-      {value !== undefined ? (
-        <span className="text-3xl font-bold text-purple-600">{value}</span>
-      ) : (
-        <Dices className="w-8 h-8 text-purple-400" />
-      )}
-    </div>
-  );
+  const handleRollComplete = useCallback(() => {
+    const currentRoll = rollCount;
+    const targetNumber = luckyNumbers[currentRoll];
+    
+    setDiceValues(prev => [...prev, targetNumber]);
+    setIsRolling(false);
+    setCurrentDiceRolling(null);
+    const nextCount = currentRoll + 1;
+    setRollCount(nextCount);
+    
+    if (nextCount >= 2) {
+      setTimeout(() => setShowResult(true), 400);
+    }
+  }, [rollCount]);
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -446,55 +478,74 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
               Lucky Number
             </motion.h3>
 
-            {/* 3D Dice Canvas */}
-            {!prefersReducedMotion && !diceBoxError && (
-              <div 
-                ref={containerRef}
-                id="dice-canvas" 
-                data-testid="dice-3d-canvas"
-                className="w-full h-48 rounded-lg mb-4 relative"
-                style={{ 
-                  background: 'radial-gradient(ellipse at center, rgba(139,92,246,0.3) 0%, transparent 70%)',
-                }}
-              >
-                {!diceBoxReady && (
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <motion.div
-                      className="text-white/60 text-sm"
-                      animate={{ opacity: [0.5, 1, 0.5] }}
-                      transition={{ duration: 1.5, repeat: Infinity }}
-                    >
-                      Loading 3D dice...
-                    </motion.div>
+            {/* 3D Dice Display */}
+            <div 
+              data-testid="dice-3d-container"
+              className="flex justify-center gap-8 mb-6 py-4"
+              style={{ 
+                background: 'radial-gradient(ellipse at center, rgba(139,92,246,0.3) 0%, transparent 70%)',
+              }}
+            >
+              {/* First Dice */}
+              <div className="relative">
+                {!prefersReducedMotion ? (
+                  <Dice3DCube 
+                    isRolling={currentDiceRolling === 0}
+                    finalValue={luckyNumbers[0]}
+                    onRollComplete={currentDiceRolling === 0 ? handleRollComplete : undefined}
+                  />
+                ) : (
+                  <div className="w-20 h-20 bg-gradient-to-br from-white to-gray-100 rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-xl">
+                    {diceValues[0] !== undefined ? (
+                      <span className="text-3xl font-bold text-purple-600">{diceValues[0]}</span>
+                    ) : (
+                      <Dices className="w-10 h-10 text-purple-400" />
+                    )}
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* Fallback dice display */}
-            {(prefersReducedMotion || diceBoxError) && (
-              <div className="flex justify-center gap-4 mb-4">
-                <FallbackDice value={diceValues[0]} />
-                <FallbackDice value={diceValues[1]} />
-              </div>
-            )}
-
-            {/* Revealed numbers display */}
-            {diceValues.length > 0 && !showResult && (
-              <motion.div 
-                className="flex justify-center gap-3 mb-4"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-              >
-                {diceValues.map((val, i) => (
-                  <div 
-                    key={i}
-                    className="w-12 h-12 bg-yellow-400 rounded-lg flex items-center justify-center shadow-lg"
+                {diceValues[0] !== undefined && (
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center shadow-lg"
                   >
-                    <span className="text-2xl font-bold text-purple-800">{val}</span>
+                    <span className="text-xl font-bold text-purple-800">{diceValues[0]}</span>
+                  </motion.div>
+                )}
+              </div>
+
+              {/* Second Dice */}
+              <div className="relative">
+                {!prefersReducedMotion ? (
+                  <Dice3DCube 
+                    isRolling={currentDiceRolling === 1}
+                    finalValue={luckyNumbers[1]}
+                    onRollComplete={currentDiceRolling === 1 ? handleRollComplete : undefined}
+                  />
+                ) : (
+                  <div className="w-20 h-20 bg-gradient-to-br from-white to-gray-100 rounded-xl border-2 border-gray-200 flex items-center justify-center shadow-xl">
+                    {diceValues[1] !== undefined ? (
+                      <span className="text-3xl font-bold text-purple-600">{diceValues[1]}</span>
+                    ) : (
+                      <Dices className="w-10 h-10 text-purple-400" />
+                    )}
                   </div>
-                ))}
-              </motion.div>
+                )}
+                {diceValues[1] !== undefined && (
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="absolute -bottom-6 left-1/2 -translate-x-1/2 w-10 h-10 bg-yellow-400 rounded-lg flex items-center justify-center shadow-lg"
+                  >
+                    <span className="text-xl font-bold text-purple-800">{diceValues[1]}</span>
+                  </motion.div>
+                )}
+              </div>
+            </div>
+
+            {/* Spacer for result badges */}
+            {diceValues.length > 0 && !showResult && (
+              <div className="h-4" />
             )}
 
             {!showResult && rollCount < 2 && (
@@ -506,15 +557,13 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
                 <Button
                   data-testid="button-roll-dice"
                   onClick={rollDice}
-                  disabled={isRolling || (!diceBoxReady && !prefersReducedMotion && !diceBoxError)}
+                  disabled={isRolling}
                   className="bg-white text-purple-700 font-bold px-8 py-3 rounded-full shadow-lg"
                 >
                   {isRolling ? "Rolling..." : rollCount === 0 ? "Roll First Dice!" : "Roll Second Dice!"}
                 </Button>
                 <p className="text-white/80 text-sm mt-3">
-                  {diceBoxReady || prefersReducedMotion || diceBoxError 
-                    ? `Roll ${rollCount + 1} of 2`
-                    : "Preparing dice..."}
+                  Roll {rollCount + 1} of 2
                 </p>
               </motion.div>
             )}
