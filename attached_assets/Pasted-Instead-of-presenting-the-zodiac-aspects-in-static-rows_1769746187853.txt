@@ -1,0 +1,82 @@
+Instead of presenting the zodiac aspects in static rows or cards, the six aspects should be represented as floating icons with labels, distributed across the screen in an organic layout. Each icon gently drifts at a slow, subtle pace to create a sense of liveliness without distracting the user. The motion should be calm and continuous, reinforcing a playful yet soothing experience.
+
+Each floating icon combines a simple, recognisable SVG illustration with a short text label (e.g. Health, Career). The icons should be large enough for comfortable tapping on mobile devices, with generous spacing to prevent accidental taps. Upon tapping an icon, the corresponding zodiac aspect is revealed in a popup or modal overlay, keeping the user focused on one piece of information at a time.
+
+Instructional text such as “tap to reveal” should be removed to keep the interface clean and intuitive. The floating motion, visual affordances, and tap feedback should make interactivity self-explanatory.
+
+The popup overlay should use a high-contrast design to ensure excellent readability on small screens. Text colour and background colour must be carefully paired (for example, dark text on a light background or white text on a rich, saturated colour). Typography should remain consistent with the rest of the site, prioritising clarity over decoration. The popup should include a clear close action, such as a visible close icon or a swipe-down gesture.
+
+When a popup opens, a short, delightful animation should play that is thematically tied to the selected icon. These animations should be brief, non-blocking, and performant, adding personality without delaying access to content. For example, coins may spill briefly from a wealth icon before settling, or a heart may gently pulse for the love aspect. All animations should respect reduced-motion settings and end automatically within a few seconds.
+
+Suggested Icons & Micro-Animations for Each Zodiac Aspect
+1. Wealth 💰
+
+Icon: Red packet (hongbao) SVG
+Why: Strong cultural association with prosperity, luck, and money
+Animation:
+
+Coins spill out briefly from the red packet when opened
+
+Soft golden sparkles fade out
+
+2. Career 🧧📈
+
+Icon: Gold ingot (yuanbao) or upward scroll
+Why: Symbolises success, promotion, and progress
+Animation:
+
+Icon gently rises upward
+
+Subtle glow or upward arrow motion
+
+3. Health 🌿
+
+Icon: Jade leaf, lotus, or ginseng root
+Why: Traditional symbols of vitality, balance, and wellness
+Animation:
+
+Gentle breathing or pulsing effect
+
+Soft green glow expanding outward
+
+4. Love ❤️
+
+Icon: Red knot heart or intertwined rings
+Why: Combines romance with traditional symbolism
+Animation:
+
+Heart gently beats once or twice
+
+Small floating petals or sparkles
+
+5. Lucky Colour 🎨
+
+Icon: Paint fan, silk ribbon, or colour swatch tile
+Why: Visually communicates colour and expression
+Animation:
+
+Colour washes or gradients ripple briefly
+
+Icon cycles through lucky colours once
+
+6. Lucky Number 🔢
+
+Icon: Dice with highlighted number or gold coin with number embossed
+Why: Clear association with luck and numerology
+Animation:
+
+Dice roll or number flip animation
+
+Soft “click” or shimmer effect
+
+Motion & Performance Guidelines (Optional but Strong)
+
+Floating speed should be slow and consistent
+
+No overlapping icons
+
+Animations last ≤ 2 seconds
+
+Animations trigger only on user interaction
+
+Reduced-motion mode disables floating and extra effects
