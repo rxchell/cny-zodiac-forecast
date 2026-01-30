@@ -47,7 +47,7 @@ export const zodiacForecasts: ZodiacForecast[] = [
     id: "lucky-color",
     title: "Lucky Colour",
     icon: "palette",
-    color: "from-red-500 to-pink-500",
+    color: "from-purple-700 to-purple-900",
     prediction: "Gold & Crimson Red",
     details: "These powerful colours will attract prosperity and good fortune. Wear them on important occasions for maximum luck!"
   },
@@ -79,7 +79,7 @@ export const zodiacForecasts: ZodiacForecast[] = [
     id: "wealth",
     title: "Wealth",
     icon: "coins",
-    color: "from-yellow-500 to-amber-500",
+    color: "from-amber-700 to-orange-800",
     prediction: "Abundant Prosperity",
     details: "Financial luck is strong! Investment opportunities will arise. Be wise with savings and consider long-term investments."
   },
@@ -87,7 +87,7 @@ export const zodiacForecasts: ZodiacForecast[] = [
     id: "love",
     title: "Love",
     icon: "heart-handshake",
-    color: "from-rose-500 to-red-500",
+    color: "from-rose-700 to-red-800",
     prediction: "Blossoming Romance",
     details: "Singles may find love in unexpected places. Couples will deepen their bond. Communication is key to harmony."
   }

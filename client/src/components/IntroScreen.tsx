@@ -1,6 +1,7 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, DollarSign, Sparkles } from "lucide-react";
+import { Star, DollarSign } from "lucide-react";
+import { CuteRatIcon } from "./ZodiacIcons";
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -143,12 +144,8 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
             ease: "easeInOut",
           }}
         >
-          <div className="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-gray-200 to-gray-400 rounded-full flex items-center justify-center shadow-xl border-4 border-yellow-400 pulse-glow">
-            <div className="relative">
-              <Sparkles className="w-12 h-12 md:w-16 md:h-16 text-gray-700" />
-              <div className="absolute -top-1 -right-1 w-4 h-4 bg-pink-400 rounded-full" />
-              <div className="absolute -top-1 -left-1 w-4 h-4 bg-pink-400 rounded-full" />
-            </div>
+          <div className="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-red-100 to-yellow-100 rounded-full flex items-center justify-center shadow-xl border-4 border-yellow-400 pulse-glow overflow-hidden">
+            <CuteRatIcon className="w-24 h-24 md:w-32 md:h-32" />
           </div>
           <motion.div
             className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-red-700 font-bold text-sm shadow-md"
@@ -174,12 +171,8 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
             delay: 0.5,
           }}
         >
-          <div className="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-gray-300 to-gray-500 rounded-full flex items-center justify-center shadow-xl border-4 border-yellow-400 pulse-glow">
-            <div className="relative">
-              <Sparkles className="w-12 h-12 md:w-16 md:h-16 text-gray-600 transform -scale-x-100" />
-              <div className="absolute -top-1 -right-1 w-4 h-4 bg-pink-400 rounded-full" />
-              <div className="absolute -top-1 -left-1 w-4 h-4 bg-pink-400 rounded-full" />
-            </div>
+          <div className="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-yellow-100 to-red-100 rounded-full flex items-center justify-center shadow-xl border-4 border-yellow-400 pulse-glow overflow-hidden">
+            <CuteRatIcon className="w-24 h-24 md:w-32 md:h-32 -scale-x-100" />
           </div>
           <motion.div
             className="absolute -top-2 -left-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-red-700 font-bold text-sm shadow-md"

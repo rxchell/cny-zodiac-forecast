@@ -2,6 +2,42 @@ interface IconProps {
   className?: string;
 }
 
+export function CuteRatIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="32" cy="38" rx="20" ry="16" fill="url(#ratBodyGradient)"/>
+      <circle cx="32" cy="28" r="14" fill="url(#ratHeadGradient)"/>
+      <ellipse cx="20" cy="18" rx="8" ry="10" fill="#F9A8D4"/>
+      <ellipse cx="20" cy="18" rx="5" ry="7" fill="#FDF2F8"/>
+      <ellipse cx="44" cy="18" rx="8" ry="10" fill="#F9A8D4"/>
+      <ellipse cx="44" cy="18" rx="5" ry="7" fill="#FDF2F8"/>
+      <circle cx="26" cy="26" r="3" fill="#1F2937"/>
+      <circle cx="38" cy="26" r="3" fill="#1F2937"/>
+      <circle cx="27" cy="25" r="1" fill="white"/>
+      <circle cx="39" cy="25" r="1" fill="white"/>
+      <ellipse cx="32" cy="32" rx="3" ry="2" fill="#F9A8D4"/>
+      <path d="M28 35 Q32 38 36 35" stroke="#9CA3AF" strokeWidth="1.5" strokeLinecap="round" fill="none"/>
+      <line x1="18" y1="30" x2="8" y2="28" stroke="#9CA3AF" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="18" y1="32" x2="8" y2="32" stroke="#9CA3AF" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="18" y1="34" x2="8" y2="36" stroke="#9CA3AF" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="46" y1="30" x2="56" y2="28" stroke="#9CA3AF" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="46" y1="32" x2="56" y2="32" stroke="#9CA3AF" strokeWidth="1" strokeLinecap="round"/>
+      <line x1="46" y1="34" x2="56" y2="36" stroke="#9CA3AF" strokeWidth="1" strokeLinecap="round"/>
+      <path d="M50 42 Q56 50 52 58" stroke="#D1D5DB" strokeWidth="3" strokeLinecap="round" fill="none"/>
+      <defs>
+        <linearGradient id="ratBodyGradient" x1="12" y1="22" x2="52" y2="54">
+          <stop offset="0%" stopColor="#E5E7EB"/>
+          <stop offset="100%" stopColor="#9CA3AF"/>
+        </linearGradient>
+        <linearGradient id="ratHeadGradient" x1="18" y1="14" x2="46" y2="42">
+          <stop offset="0%" stopColor="#F3F4F6"/>
+          <stop offset="100%" stopColor="#D1D5DB"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
 export function RedPacketIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
