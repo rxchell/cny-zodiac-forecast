@@ -1,0 +1,21 @@
+# CNY Zodiac Forecast Website (Mobile-friendly)
+Design and build a mobile-first, fully responsive website optimised for mobile devices, as the majority of users will be accessing the site on their smartphones. The website should prioritise fast loading performance, touch-friendly interactions, and one-hand usability. The overall experience should feel smooth and engaging even on older devices or slower mobile networks, with lightweight animations and optimised media assets.
+
+The purpose of the website is to present a 2026 zodiac forecast for the Year of the Rat in an interactive and entertaining way. The tone should be light-hearted, playful, and visually appealing while remaining easy to understand. The main content of the site should present six key aspects of the zodiac forecast: lucky colour, health, career, lucky number, wealth, and love. Each aspect should be clearly structured, visually distinct, and interactive, allowing users to tap or swipe to explore the content. Icons, animations, and subtle haptic or visual feedback may be used to enhance engagement without overwhelming the user.
+
+When the user first opens the website, they are greeted with an animated loading or intro screen featuring two cute rat characters. These rats should respond to user interaction, such as tapping or clicking. When the user taps the rats, a short animation plays where money spills across the screen, symbolising luck and prosperity. This animation should be brief and performant, lasting only a few seconds, and should clearly transition the user to the main content page. 
+
+The website should include background music to enhance the immersive experience. However, best practices for mobile usability should be followed: music should start muted by default and only play after user interaction. A visible and easily accessible music toggle must be present at all times, allowing users to turn sound on or off. Sound effects should be subtle and non-intrusive, and the website must remain fully usable without audio.
+
+To increase interactivity and memorability, the website should include playful micro-interactions throughout the experience. This may include animated transitions between zodiac sections, responsive buttons, and small surprise elements such as fortune messages triggered by user actions. Animations should respect accessibility preferences, including reduced-motion settings, and all text should remain readable with sufficient contrast and clear fonts.
+
+As this website is part of a company competition, a prominent “Vote for Us” feature should be included. The voting interaction should be humorous and engaging. Initially, users are presented with both “Yes” and “No” buttons of equal size. If the user clicks “No,” a short clip of playful, ninja-turtle-style music plays, and the “Yes” button becomes slightly larger while the “No” button reacts with an animation such as shaking or shrinking. Each subsequent “No” click exaggerates this effect, encouraging users toward “Yes” in a fun and non-frustrating way. Upon clicking “Yes,” a celebratory animation such as confetti, cheering rats, or lucky symbols appears.
+
+The website should be designed with accessibility and inclusivity in mind. All interactive elements should be large enough for comfortable tapping, text should be readable on small screens, and visual cues should not rely solely on sound. Images and animations should include appropriate alternatives where relevant, and the site should remain usable even if animations or audio are disabled.
+
+From a technical standpoint, the website should be built using lightweight, modern web technologies with a focus on performance and reliability. Media assets such as images and audio should be compressed and optimised. The site should degrade gracefully if certain features are not supported on a device, ensuring a consistent core experience across platforms.
+
+Also add interesting features like:
+- Share button (send your fortune to friends)
+- Daily mini-fortune for Rat users
+- Easter eggs (tap rat 5 times → secret message)
