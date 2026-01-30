@@ -20,38 +20,40 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
   const [showSecretMessage, setShowSecretMessage] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
 
-  const spawnCoins = useCallback(() => {
+  const spawnCoins = useCallback((tapNumber: number) => {
     const newCoins: Coin[] = [];
-    for (let i = 0; i < 20; i++) {
+    // More coins with each tap: 15, 30, 50
+    const coinCounts = [15, 30, 50];
+    const count = coinCounts[Math.min(tapNumber - 1, 2)];
+    
+    for (let i = 0; i < count; i++) {
       newCoins.push({
-        id: Date.now() + i,
+        id: Date.now() + i + Math.random() * 1000,
         x: Math.random() * 100,
-        delay: Math.random() * 0.5,
-        size: 20 + Math.random() * 30,
+        delay: Math.random() * 0.3,
+        size: 24 + Math.random() * 36,
       });
     }
     setCoins((prev) => [...prev, ...newCoins]);
-    
-    setTimeout(() => {
-      setCoins((prev) => prev.filter((c) => !newCoins.find((nc) => nc.id === c.id)));
-    }, 2000);
   }, []);
 
   const handleTap = useCallback(() => {
+    if (isTransitioning) return;
+    
     const newCount = tapCount + 1;
     setTapCount(newCount);
-    spawnCoins();
+    spawnCoins(newCount);
 
     if (newCount >= 5 && !showSecretMessage) {
       setShowSecretMessage(true);
       setTimeout(() => setShowSecretMessage(false), 3000);
     }
 
-    if (newCount >= 3 && !isTransitioning) {
+    if (newCount >= 3) {
       setIsTransitioning(true);
       setTimeout(() => {
         onComplete();
-      }, 1500);
+      }, 1800);
     }
   }, [tapCount, spawnCoins, onComplete, showSecretMessage, isTransitioning]);
 
@@ -93,16 +95,32 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
             className="absolute pointer-events-none z-10"
             style={{ left: `${coin.x}%` }}
             initial={{ y: -100, opacity: 1, rotate: 0 }}
-            animate={{ y: "100vh", opacity: 0, rotate: 720 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.5, delay: coin.delay, ease: "easeIn" }}
+            animate={{ 
+              y: `${40 + Math.random() * 50}vh`, 
+              opacity: 1, 
+              rotate: 360 + Math.random() * 360 
+            }}
+            transition={{ 
+              duration: 1.2 + Math.random() * 0.5, 
+              delay: coin.delay, 
+              ease: "easeOut" 
+            }}
           >
-            <div
+            <motion.div
               className="rounded-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-600 border-2 border-yellow-200 flex items-center justify-center font-bold text-red-700 shadow-lg"
               style={{ width: coin.size, height: coin.size }}
+              animate={{ 
+                y: [0, -5, 0],
+                rotate: [0, 5, -5, 0]
+              }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                delay: Math.random() * 2
+              }}
             >
               <DollarSign className="w-1/2 h-1/2" />
-            </div>
+            </motion.div>
           </motion.div>
         ))}
       </AnimatePresence>
@@ -186,12 +204,15 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
 
       <motion.p
         data-testid="text-intro-instruction"
-        className="text-yellow-200 text-lg text-center px-4"
+        className="text-yellow-200 text-lg text-center px-4 font-semibold"
         initial={{ opacity: 0 }}
-        animate={{ opacity: [0.5, 1, 0.5] }}
-        transition={{ duration: 2, repeat: Infinity }}
+        animate={{ opacity: [0.7, 1, 0.7] }}
+        transition={{ duration: 1.5, repeat: Infinity }}
       >
-        Tap the lucky rats to reveal your fortune!
+        {tapCount === 0 && "Tap the lucky rats 3 times!"}
+        {tapCount === 1 && "Keep tapping! 2 more times!"}
+        {tapCount === 2 && "One more tap for maximum luck!"}
+        {tapCount >= 3 && "Fortune awaits..."}
       </motion.p>
 
       <AnimatePresence>
