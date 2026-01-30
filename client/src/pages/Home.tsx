@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Star, Sparkles, RotateCcw, Hand } from "lucide-react";
 import IntroScreen from "@/components/IntroScreen";
-import ZodiacCard from "@/components/ZodiacCard";
+import FloatingIcons from "@/components/FloatingIcons";
 import VoteSection from "@/components/VoteSection";
 import DailyFortune from "@/components/DailyFortune";
 import ShareButton from "@/components/ShareButton";
@@ -108,15 +108,10 @@ export default function Home() {
           <h2 data-testid="text-main-title" className="text-3xl md:text-4xl font-bold text-yellow-400 mb-2 font-serif uppercase" style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.3)" }}>
             2026 FORECAST FOR RAT!!
           </h2>
-          <p data-testid="text-main-subtitle" className="text-yellow-200/80 max-w-md mx-auto">
-            Tap each card to reveal your fortune
-          </p>
         </motion.section>
 
-        <section className="space-y-4" data-testid="section-forecasts">
-          {zodiacForecasts.map((forecast, index) => (
-            <ZodiacCard key={forecast.id} forecast={forecast} index={index} />
-          ))}
+        <section data-testid="section-forecasts">
+          <FloatingIcons forecasts={zodiacForecasts} />
         </section>
 
         <motion.section
