@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles } from "lucide-react";
+import { X, Sparkles, Dices } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -124,6 +124,14 @@ interface ForecastPopupProps {
 
 function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
   const IconComponent = iconComponents[forecast.id] || RedPacketIcon;
+  
+  if (forecast.id === "lucky-number") {
+    return <DiceRollPopup forecast={forecast} onClose={onClose} prefersReducedMotion={prefersReducedMotion} />;
+  }
+  
+  if (forecast.id === "lucky-color") {
+    return <ColorWheelPopup forecast={forecast} onClose={onClose} prefersReducedMotion={prefersReducedMotion} />;
+  }
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -226,29 +234,377 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
   );
 }
 
+function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
+  const [rollCount, setRollCount] = useState(0);
+  const [isRolling, setIsRolling] = useState(false);
+  const [diceValues, setDiceValues] = useState<number[]>([]);
+  const [showResult, setShowResult] = useState(false);
+  const luckyNumbers = [4, 9];
+
+  useEffect(() => {
+    return () => {
+      // Cleanup handled by component unmount
+    };
+  }, []);
+
+  const rollDice = useCallback(() => {
+    if (isRolling || rollCount >= 2) return;
+    
+    const currentRoll = rollCount;
+    const targetNumber = luckyNumbers[currentRoll];
+    
+    if (prefersReducedMotion) {
+      setDiceValues(prev => [...prev, targetNumber]);
+      const nextCount = currentRoll + 1;
+      setRollCount(nextCount);
+      if (nextCount >= 2) {
+        setShowResult(true);
+      }
+      return;
+    }
+    
+    setIsRolling(true);
+    setTimeout(() => {
+      setDiceValues(prev => [...prev, targetNumber]);
+      setIsRolling(false);
+      const nextCount = currentRoll + 1;
+      setRollCount(nextCount);
+      
+      if (nextCount >= 2) {
+        setTimeout(() => setShowResult(true), 400);
+      }
+    }, 1200);
+  }, [isRolling, rollCount, prefersReducedMotion]);
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        data-testid="popup-forecast-lucky-number"
+        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md"
+      >
+        <DialogTitle className="sr-only">Lucky Number Forecast</DialogTitle>
+        <DialogDescription className="sr-only">Roll the dice to reveal your lucky numbers</DialogDescription>
+
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+        >
+          <div className={`bg-gradient-to-br ${forecast.color} p-6 relative overflow-hidden min-h-[280px]`}>
+            <Button
+              data-testid="button-close-popup-lucky-number"
+              variant="ghost"
+              size="icon"
+              className="absolute top-2 right-2 text-white/80 z-10"
+              onClick={onClose}
+            >
+              <X className="w-5 h-5" />
+            </Button>
+
+            <motion.h3
+              className="text-white font-bold text-2xl text-center mb-6 drop-shadow-md"
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+            >
+              Lucky Number
+            </motion.h3>
+
+            <div className="flex justify-center gap-6 mb-6">
+              {[0, 1].map((index) => (
+                <motion.div
+                  key={index}
+                  className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-xl"
+                  animate={isRolling && rollCount === index && !prefersReducedMotion ? {
+                    rotateX: [0, 360, 720],
+                    rotateY: [0, 180, 360],
+                  } : {}}
+                  transition={{ duration: 1.2, ease: "easeOut" }}
+                >
+                  {diceValues[index] !== undefined ? (
+                    <span className="text-4xl font-bold text-purple-700">{diceValues[index]}</span>
+                  ) : isRolling && rollCount === index ? (
+                    <motion.span
+                      className="text-3xl font-bold text-purple-400"
+                      animate={{ opacity: [1, 0.5, 1] }}
+                      transition={{ duration: 0.2, repeat: Infinity }}
+                    >
+                      ?
+                    </motion.span>
+                  ) : (
+                    <Dices className="w-10 h-10 text-purple-300" />
+                  )}
+                </motion.div>
+              ))}
+            </div>
+
+            {!showResult && rollCount < 2 && (
+              <motion.div
+                className="text-center"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <Button
+                  data-testid="button-roll-dice"
+                  onClick={rollDice}
+                  disabled={isRolling}
+                  className="bg-white text-purple-700 font-bold px-8 py-3 rounded-full shadow-lg"
+                >
+                  {isRolling ? "Rolling..." : rollCount === 0 ? "Roll First Dice!" : "Roll Second Dice!"}
+                </Button>
+                <p className="text-white/80 text-sm mt-3">
+                  Roll {rollCount + 1} of 2
+                </p>
+              </motion.div>
+            )}
+
+            {showResult && (
+              <motion.div
+                className="text-center"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", bounce: 0.5 }}
+              >
+                <p className="text-white text-xl font-semibold drop-shadow-md">
+                  Your Lucky Numbers: <span className="text-yellow-300 text-2xl">4 & 9</span>
+                </p>
+              </motion.div>
+            )}
+          </div>
+
+          <motion.div
+            className="p-6 bg-card"
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+          >
+            <p className="text-muted-foreground leading-relaxed text-center">
+              {forecast.details}
+            </p>
+            <p className="text-xs text-muted-foreground text-center mt-4">
+              2026 Year of the Horse - Rat Forecast
+            </p>
+          </motion.div>
+        </motion.div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
+  const [spinCount, setSpinCount] = useState(0);
+  const [isSpinning, setIsSpinning] = useState(false);
+  const [revealedColors, setRevealedColors] = useState<string[]>([]);
+  const [wheelRotation, setWheelRotation] = useState(0);
+  const [showResult, setShowResult] = useState(false);
+  
+  const luckyColors = ["Gold", "Silver", "Blue"];
+  const colorAngles: Record<string, number> = {
+    "Gold": 30,
+    "Silver": 150,
+    "Blue": 270,
+  };
+  const colorStyles: Record<string, string> = {
+    "Gold": "bg-gradient-to-r from-yellow-400 to-amber-500",
+    "Silver": "bg-gradient-to-r from-gray-300 to-slate-400",
+    "Blue": "bg-gradient-to-r from-blue-400 to-indigo-500",
+  };
+
+  const spinWheel = useCallback(() => {
+    if (isSpinning || spinCount >= 4) return;
+    
+    const currentSpin = spinCount;
+    const colorIndex = currentSpin < 3 ? currentSpin : 0;
+    const targetColor = luckyColors[colorIndex];
+    const targetAngle = colorAngles[targetColor];
+    
+    if (prefersReducedMotion) {
+      if (currentSpin < 3) {
+        setRevealedColors(prev => [...prev, targetColor]);
+      }
+      setWheelRotation(prev => prev + targetAngle);
+      const nextSpin = currentSpin + 1;
+      setSpinCount(nextSpin);
+      if (nextSpin >= 4) {
+        setShowResult(true);
+      }
+      return;
+    }
+    
+    setIsSpinning(true);
+    const fullSpins = 2 + currentSpin;
+    const newRotation = wheelRotation + (fullSpins * 360) + (360 - (wheelRotation % 360)) + targetAngle;
+    
+    setWheelRotation(newRotation);
+    
+    setTimeout(() => {
+      if (currentSpin < 3) {
+        setRevealedColors(prev => [...prev, targetColor]);
+      }
+      setIsSpinning(false);
+      const nextSpin = currentSpin + 1;
+      setSpinCount(nextSpin);
+      
+      if (nextSpin >= 4) {
+        setTimeout(() => setShowResult(true), 200);
+      }
+    }, 1800);
+  }, [isSpinning, spinCount, wheelRotation, prefersReducedMotion]);
+
+  const wheelColors = [
+    { color: "#FFD700", label: "Gold" },
+    { color: "#FF6B6B", label: "Red" },
+    { color: "#C0C0C0", label: "Silver" },
+    { color: "#4ADE80", label: "Green" },
+    { color: "#3B82F6", label: "Blue" },
+    { color: "#F472B6", label: "Pink" },
+  ];
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        data-testid="popup-forecast-lucky-color"
+        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md"
+      >
+        <DialogTitle className="sr-only">Lucky Colour Forecast</DialogTitle>
+        <DialogDescription className="sr-only">Spin the wheel to reveal your lucky colours</DialogDescription>
+
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+        >
+          <div className={`bg-gradient-to-br ${forecast.color} p-6 relative overflow-hidden`}>
+            <Button
+              data-testid="button-close-popup-lucky-color"
+              variant="ghost"
+              size="icon"
+              className="absolute top-2 right-2 text-white/80 z-10"
+              onClick={onClose}
+            >
+              <X className="w-5 h-5" />
+            </Button>
+
+            <motion.h3
+              className="text-white font-bold text-2xl text-center mb-4 drop-shadow-md"
+              initial={{ y: -20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+            >
+              Lucky Colour
+            </motion.h3>
+
+            <div className="relative w-40 h-40 mx-auto mb-4">
+              <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-0 h-0 border-l-[10px] border-r-[10px] border-t-[20px] border-l-transparent border-r-transparent border-t-white z-10 drop-shadow-lg" />
+              
+              <motion.div
+                className="w-full h-full rounded-full overflow-hidden shadow-xl border-4 border-white"
+                animate={{ rotate: wheelRotation }}
+                transition={{ duration: prefersReducedMotion ? 0.1 : 1.8, ease: "easeOut" }}
+              >
+                <svg viewBox="0 0 100 100" className="w-full h-full">
+                  {wheelColors.map((item, i) => {
+                    const angle = (i * 60) - 90;
+                    const startAngle = (angle * Math.PI) / 180;
+                    const endAngle = ((angle + 60) * Math.PI) / 180;
+                    const x1 = 50 + 50 * Math.cos(startAngle);
+                    const y1 = 50 + 50 * Math.sin(startAngle);
+                    const x2 = 50 + 50 * Math.cos(endAngle);
+                    const y2 = 50 + 50 * Math.sin(endAngle);
+                    
+                    return (
+                      <path
+                        key={i}
+                        d={`M 50 50 L ${x1} ${y1} A 50 50 0 0 1 ${x2} ${y2} Z`}
+                        fill={item.color}
+                      />
+                    );
+                  })}
+                  <circle cx="50" cy="50" r="8" fill="white" />
+                </svg>
+              </motion.div>
+            </div>
+
+            <div className="flex justify-center gap-2 mb-4 flex-wrap">
+              {revealedColors.map((color, i) => (
+                <motion.div
+                  key={i}
+                  className={`px-3 py-1 rounded-full text-white text-sm font-semibold shadow-md ${colorStyles[color]}`}
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", bounce: 0.5 }}
+                >
+                  {color}
+                </motion.div>
+              ))}
+            </div>
+
+            {!showResult && spinCount < 4 && (
+              <motion.div className="text-center">
+                <Button
+                  data-testid="button-spin-wheel"
+                  onClick={spinWheel}
+                  disabled={isSpinning}
+                  className="bg-white text-purple-700 font-bold px-8 py-3 rounded-full shadow-lg"
+                >
+                  {isSpinning ? "Spinning..." : `Spin ${spinCount + 1} of 4`}
+                </Button>
+              </motion.div>
+            )}
+
+            {showResult && (
+              <motion.div
+                className="text-center"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ type: "spring", bounce: 0.5 }}
+              >
+                <p className="text-white text-lg font-semibold drop-shadow-md">
+                  Your Lucky Colours:
+                </p>
+                <p className="text-yellow-300 text-xl font-bold">Gold, Silver & Blue</p>
+              </motion.div>
+            )}
+          </div>
+
+          <motion.div
+            className="p-6 bg-card"
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4 }}
+          >
+            <p className="text-muted-foreground leading-relaxed text-center">
+              {forecast.details}
+            </p>
+            <p className="text-xs text-muted-foreground text-center mt-4">
+              2026 Year of the Horse - Rat Forecast
+            </p>
+          </motion.div>
+        </motion.div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
 interface ThemedAnimationProps {
   forecastId: string;
   prefersReducedMotion: boolean;
 }
 
 function ThemedAnimation({ forecastId, prefersReducedMotion }: ThemedAnimationProps) {
-  if (prefersReducedMotion) return null;
-
   switch (forecastId) {
     case "wealth":
-      return <CoinsAnimation />;
+      return prefersReducedMotion ? null : <CoinsAnimation />;
     case "career":
-      return <RisingAnimation />;
+      return prefersReducedMotion ? null : <RisingAnimation />;
     case "health":
-      return <BreathingGlowAnimation />;
+      return <BreathingGlowAnimation prefersReducedMotion={prefersReducedMotion} />;
     case "love":
-      return <HeartbeatAnimation />;
+      return prefersReducedMotion ? null : <HeartbeatAnimation />;
     case "lucky-color":
-      return <ColorWashAnimation />;
+      return prefersReducedMotion ? null : <ColorWashAnimation />;
     case "lucky-number":
-      return <DiceFlipAnimation />;
+      return prefersReducedMotion ? null : <DiceFlipAnimation />;
     default:
-      return <SparklesAnimation />;
+      return prefersReducedMotion ? null : <SparklesAnimation />;
   }
 }
 
@@ -299,38 +655,78 @@ function RisingAnimation() {
   );
 }
 
-function BreathingGlowAnimation() {
+function BreathingGlowAnimation({ prefersReducedMotion }: { prefersReducedMotion: boolean }) {
+  if (prefersReducedMotion) {
+    return (
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 bg-green-400/20" />
+        <div 
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full border-2 border-green-300/40"
+          style={{ boxShadow: "0 0 30px 15px rgba(74,222,128,0.25)" }}
+        />
+      </div>
+    );
+  }
+  
   return (
-    <motion.div
-      className="absolute inset-0 pointer-events-none"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: [0, 0.4, 0] }}
-      transition={{ duration: 2, ease: "easeInOut" }}
-    >
-      <div className="absolute inset-0 bg-gradient-radial from-green-300/50 via-transparent to-transparent" />
-    </motion.div>
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
+      <motion.div
+        className="absolute inset-0"
+        initial={{ backgroundColor: "rgba(34,197,94,0.15)" }}
+        animate={{ 
+          backgroundColor: ["rgba(34,197,94,0.15)", "rgba(34,197,94,0.35)", "rgba(34,197,94,0.15)"]
+        }}
+        transition={{ duration: 2, ease: "easeInOut" }}
+      />
+      {[...Array(2)].map((_, i) => (
+        <motion.div
+          key={i}
+          className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-green-300/60"
+          initial={{ width: 20, height: 20, opacity: 0.8 }}
+          animate={{ 
+            width: [20, 200, 280], 
+            height: [20, 200, 280], 
+            opacity: [0.8, 0.4, 0],
+          }}
+          transition={{ 
+            duration: 1.8, 
+            delay: i * 0.5, 
+            ease: "easeOut" 
+          }}
+          style={{ boxShadow: "0 0 20px 10px rgba(74,222,128,0.3)" }}
+        />
+      ))}
+    </div>
   );
 }
 
 function HeartbeatAnimation() {
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {[...Array(6)].map((_, i) => (
+      {[...Array(8)].map((_, i) => (
         <motion.div
           key={i}
-          className="absolute w-3 h-3 bg-pink-200 rounded-full"
+          className="absolute text-pink-200"
           style={{
-            left: `${15 + (i * 15) % 70}%`,
-            top: `${30 + (i * 20) % 40}%`,
+            left: `${10 + (i * 11) % 80}%`,
+            bottom: "-20px",
           }}
-          initial={{ scale: 0, opacity: 0 }}
+          initial={{ y: 0, opacity: 0, scale: 0.5 }}
           animate={{
-            scale: [0, 1.2, 0],
-            opacity: [0, 0.8, 0],
-            y: [-10, -30],
+            y: [-20, -160],
+            opacity: [0, 1, 0.8, 0],
+            scale: [0.5, 1, 0.8],
+            x: [0, (i % 2 === 0 ? 12 : -12), 0],
           }}
-          transition={{ duration: 1.5, delay: i * 0.2 }}
-        />
+          transition={{ 
+            duration: 1.8, 
+            delay: i * 0.2,
+          }}
+        >
+          <svg viewBox="0 0 24 24" className="w-5 h-5 fill-current">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+          </svg>
+        </motion.div>
       ))}
     </div>
   );

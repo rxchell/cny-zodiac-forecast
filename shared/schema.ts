@@ -47,15 +47,15 @@ export const zodiacForecasts: ZodiacForecast[] = [
     id: "lucky-color",
     title: "Lucky Colour",
     icon: "palette",
-    color: "from-purple-700 to-purple-900",
-    prediction: "Gold & Crimson Red",
+    color: "from-indigo-700 to-purple-900",
+    prediction: "Gold, Silver & Blue",
     details: "These powerful colours will attract prosperity and good fortune. Wear them on important occasions for maximum luck!"
   },
   {
     id: "health",
     title: "Health",
     icon: "heart",
-    color: "from-green-500 to-emerald-500",
+    color: "from-green-600 to-emerald-700",
     prediction: "Excellent Vitality",
     details: "Your energy levels will be high this year! Focus on morning exercises and maintain a balanced diet for optimal wellness."
   },
@@ -71,15 +71,15 @@ export const zodiacForecasts: ZodiacForecast[] = [
     id: "lucky-number",
     title: "Lucky Number",
     icon: "hash",
-    color: "from-purple-500 to-violet-500",
-    prediction: "8, 3, 6",
+    color: "from-purple-600 to-violet-700",
+    prediction: "4 & 9",
     details: "These numbers bring fortune! Use them for important decisions, lottery, or when choosing dates for significant events."
   },
   {
     id: "wealth",
     title: "Wealth",
     icon: "coins",
-    color: "from-amber-700 to-orange-800",
+    color: "from-amber-800 to-orange-900",
     prediction: "Abundant Prosperity",
     details: "Financial luck is strong! Investment opportunities will arise. Be wise with savings and consider long-term investments."
   },
@@ -87,7 +87,7 @@ export const zodiacForecasts: ZodiacForecast[] = [
     id: "love",
     title: "Love",
     icon: "heart-handshake",
-    color: "from-rose-700 to-red-800",
+    color: "from-rose-800 to-red-900",
     prediction: "Blossoming Romance",
     details: "Singles may find love in unexpected places. Couples will deepen their bond. Communication is key to harmony."
   }
