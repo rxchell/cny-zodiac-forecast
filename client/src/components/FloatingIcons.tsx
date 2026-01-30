@@ -14,6 +14,35 @@ import {
 } from "./ZodiacIcons";
 import type { ZodiacForecast } from "@shared/schema";
 
+// 3D Dice face with proper pip layout
+function Dice3DFace({ value }: { value: number }) {
+  const pipPositions: Record<number, { top: string; left: string }[]> = {
+    1: [{ top: "50%", left: "50%" }],
+    2: [{ top: "25%", left: "25%" }, { top: "75%", left: "75%" }],
+    3: [{ top: "25%", left: "25%" }, { top: "50%", left: "50%" }, { top: "75%", left: "75%" }],
+    4: [{ top: "25%", left: "25%" }, { top: "25%", left: "75%" }, { top: "75%", left: "25%" }, { top: "75%", left: "75%" }],
+    5: [{ top: "25%", left: "25%" }, { top: "25%", left: "75%" }, { top: "50%", left: "50%" }, { top: "75%", left: "25%" }, { top: "75%", left: "75%" }],
+    6: [{ top: "25%", left: "25%" }, { top: "25%", left: "75%" }, { top: "50%", left: "25%" }, { top: "50%", left: "75%" }, { top: "75%", left: "25%" }, { top: "75%", left: "75%" }],
+    7: [{ top: "25%", left: "25%" }, { top: "25%", left: "50%" }, { top: "25%", left: "75%" }, { top: "50%", left: "50%" }, { top: "75%", left: "25%" }, { top: "75%", left: "50%" }, { top: "75%", left: "75%" }],
+    8: [{ top: "20%", left: "25%" }, { top: "20%", left: "75%" }, { top: "40%", left: "25%" }, { top: "40%", left: "75%" }, { top: "60%", left: "25%" }, { top: "60%", left: "75%" }, { top: "80%", left: "25%" }, { top: "80%", left: "75%" }],
+    9: [{ top: "20%", left: "20%" }, { top: "20%", left: "50%" }, { top: "20%", left: "80%" }, { top: "50%", left: "20%" }, { top: "50%", left: "50%" }, { top: "50%", left: "80%" }, { top: "80%", left: "20%" }, { top: "80%", left: "50%" }, { top: "80%", left: "80%" }],
+  };
+  
+  const pips = pipPositions[value] || pipPositions[1];
+  
+  return (
+    <div className="relative w-full h-full">
+      {pips.map((pos, i) => (
+        <div
+          key={i}
+          className="absolute w-3 h-3 bg-purple-700 rounded-full -translate-x-1/2 -translate-y-1/2"
+          style={{ top: pos.top, left: pos.left, boxShadow: "inset 0 1px 2px rgba(0,0,0,0.3)" }}
+        />
+      ))}
+    </div>
+  );
+}
+
 interface FloatingIconsProps {
   forecasts: ZodiacForecast[];
 }
@@ -137,7 +166,7 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         data-testid={`popup-forecast-${forecast.id}`}
-        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md"
+        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md bg-transparent"
       >
         <DialogTitle className="sr-only">{forecast.title} Forecast</DialogTitle>
         <DialogDescription className="sr-only">
@@ -149,8 +178,9 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.8, opacity: 0 }}
           transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+          className={`bg-gradient-to-br ${forecast.color}`}
         >
-          <div className={`bg-gradient-to-br ${forecast.color} p-6 relative overflow-hidden`}>
+          <div className="p-6 relative overflow-hidden">
             <Button
               data-testid={`button-close-popup-${forecast.id}`}
               variant="ghost"
@@ -197,14 +227,14 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
           </div>
 
           <motion.div
-            className="p-6 bg-card"
+            className="p-6 bg-black/20"
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
             <p
               data-testid={`popup-details-${forecast.id}`}
-              className="text-muted-foreground leading-relaxed text-center"
+              className="text-white/80 leading-relaxed text-center"
             >
               {forecast.details}
             </p>
@@ -220,7 +250,7 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
 
             <motion.p
               data-testid={`popup-year-${forecast.id}`}
-              className="text-xs text-muted-foreground text-center mt-2"
+              className="text-xs text-white/60 text-center mt-2"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.55 }}
@@ -280,7 +310,7 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         data-testid="popup-forecast-lucky-number"
-        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md"
+        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md bg-transparent"
       >
         <DialogTitle className="sr-only">Lucky Number Forecast</DialogTitle>
         <DialogDescription className="sr-only">Roll the dice to reveal your lucky numbers</DialogDescription>
@@ -289,8 +319,9 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+          className="bg-gradient-to-br from-purple-800 to-violet-950"
         >
-          <div className={`bg-gradient-to-br ${forecast.color} p-6 relative overflow-hidden min-h-[280px]`}>
+          <div className="p-6 relative overflow-hidden min-h-[280px]">
             <Button
               data-testid="button-close-popup-lucky-number"
               variant="ghost"
@@ -309,30 +340,46 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
               Lucky Number
             </motion.h3>
 
-            <div className="flex justify-center gap-6 mb-6">
+            <div className="flex justify-center gap-6 mb-6" style={{ perspective: "600px" }}>
               {[0, 1].map((index) => (
                 <motion.div
                   key={index}
-                  className="w-20 h-20 bg-white rounded-xl flex items-center justify-center shadow-xl"
+                  className="w-20 h-20 relative"
+                  style={{ transformStyle: "preserve-3d" }}
                   animate={isRolling && rollCount === index && !prefersReducedMotion ? {
-                    rotateX: [0, 360, 720],
-                    rotateY: [0, 180, 360],
+                    rotateX: [0, 360, 720, 1080],
+                    rotateY: [0, 180, 360, 540],
+                    rotateZ: [0, 90, 180, 270],
                   } : {}}
                   transition={{ duration: 1.2, ease: "easeOut" }}
                 >
-                  {diceValues[index] !== undefined ? (
-                    <span className="text-4xl font-bold text-purple-700">{diceValues[index]}</span>
-                  ) : isRolling && rollCount === index ? (
-                    <motion.span
-                      className="text-3xl font-bold text-purple-400"
-                      animate={{ opacity: [1, 0.5, 1] }}
-                      transition={{ duration: 0.2, repeat: Infinity }}
-                    >
-                      ?
-                    </motion.span>
-                  ) : (
-                    <Dices className="w-10 h-10 text-purple-300" />
-                  )}
+                  {/* 3D Dice faces */}
+                  <div 
+                    className="absolute inset-0 bg-gradient-to-br from-white to-gray-100 rounded-lg border-2 border-gray-200 flex items-center justify-center shadow-xl"
+                    style={{ 
+                      transform: "translateZ(40px)",
+                      boxShadow: "0 4px 20px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.8)"
+                    }}
+                  >
+                    {diceValues[index] !== undefined ? (
+                      <Dice3DFace value={diceValues[index]} />
+                    ) : isRolling && rollCount === index ? (
+                      <motion.span
+                        className="text-3xl font-bold text-purple-400"
+                        animate={{ opacity: [1, 0.5, 1] }}
+                        transition={{ duration: 0.15, repeat: Infinity }}
+                      >
+                        ?
+                      </motion.span>
+                    ) : (
+                      <Dices className="w-10 h-10 text-purple-400" />
+                    )}
+                  </div>
+                  {/* Bottom shadow/depth */}
+                  <div 
+                    className="absolute inset-0 bg-gradient-to-br from-gray-300 to-gray-400 rounded-lg"
+                    style={{ transform: "translateZ(-10px)" }}
+                  />
                 </motion.div>
               ))}
             </div>
@@ -372,15 +419,15 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
           </div>
 
           <motion.div
-            className="p-6 bg-card"
+            className="p-6 bg-black/20"
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
-            <p className="text-muted-foreground leading-relaxed text-center">
+            <p className="text-white/80 leading-relaxed text-center">
               {forecast.details}
             </p>
-            <p className="text-xs text-muted-foreground text-center mt-4">
+            <p className="text-xs text-white/60 text-center mt-4">
               2026 Year of the Horse - Rat Forecast
             </p>
           </motion.div>
@@ -463,7 +510,7 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
     <Dialog open onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         data-testid="popup-forecast-lucky-color"
-        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md"
+        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md bg-transparent"
       >
         <DialogTitle className="sr-only">Lucky Colour Forecast</DialogTitle>
         <DialogDescription className="sr-only">Spin the wheel to reveal your lucky colours</DialogDescription>
@@ -472,8 +519,9 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+          className="bg-gradient-to-br from-gray-700 to-gray-900"
         >
-          <div className={`bg-gradient-to-br ${forecast.color} p-6 relative overflow-hidden`}>
+          <div className="p-6 relative overflow-hidden">
             <Button
               data-testid="button-close-popup-lucky-color"
               variant="ghost"
@@ -566,15 +614,15 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
           </div>
 
           <motion.div
-            className="p-6 bg-card"
+            className="p-6 bg-black/20"
             initial={{ y: 30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
           >
-            <p className="text-muted-foreground leading-relaxed text-center">
+            <p className="text-white/80 leading-relaxed text-center">
               {forecast.details}
             </p>
-            <p className="text-xs text-muted-foreground text-center mt-4">
+            <p className="text-xs text-white/60 text-center mt-4">
               2026 Year of the Horse - Rat Forecast
             </p>
           </motion.div>
