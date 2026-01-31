@@ -169,22 +169,24 @@ const iconComponents: Record<string, React.ComponentType<{ className?: string }>
   "lucky-number": LuckyDiceIcon,
 };
 
+// Positions along the walkways in the village
 const iconPositions = [
-  { x: 15, y: 12 },
-  { x: 65, y: 8 },
-  { x: 10, y: 45 },
-  { x: 70, y: 40 },
-  { x: 35, y: 70 },
-  { x: 60, y: 72 },
+  { x: 18, y: 18 },   // Top left - on upper path
+  { x: 75, y: 15 },   // Top right - on upper path  
+  { x: 12, y: 48 },   // Mid left - on middle path
+  { x: 78, y: 45 },   // Mid right - on middle path
+  { x: 38, y: 72 },   // Bottom center-left - on lower path
+  { x: 65, y: 75 },   // Bottom center-right - on lower path
 ];
 
+// Walking animation - mice walk back and forth along paths
 const driftVariants = [
-  { x: [0, 8, -5, 3, 0], y: [0, -6, 4, -3, 0] },
-  { x: [0, -6, 4, -2, 0], y: [0, 5, -4, 6, 0] },
-  { x: [0, 5, -8, 4, 0], y: [0, -4, 7, -5, 0] },
-  { x: [0, -4, 6, -3, 0], y: [0, 6, -5, 4, 0] },
-  { x: [0, 7, -4, 5, 0], y: [0, -5, 3, -6, 0] },
-  { x: [0, -5, 7, -4, 0], y: [0, 4, -6, 5, 0] },
+  { x: [0, 25, 0, -15, 0], y: [0, 3, 0, -2, 0] },     // Walk right then left
+  { x: [0, -20, 0, 15, 0], y: [0, -2, 0, 3, 0] },     // Walk left then right
+  { x: [0, 18, 0, -12, 0], y: [0, 5, 0, -4, 0] },     // Wander on path
+  { x: [0, -15, 0, 20, 0], y: [0, -3, 0, 4, 0] },     // Wander opposite
+  { x: [0, 22, 0, -18, 0], y: [0, 2, 0, -2, 0] },     // Walk along lower path
+  { x: [0, -18, 0, 22, 0], y: [0, -2, 0, 3, 0] },     // Walk along lower path opposite
 ];
 
 export default function FloatingIcons({ forecasts }: FloatingIconsProps) {

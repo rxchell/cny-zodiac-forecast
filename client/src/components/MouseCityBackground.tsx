@@ -41,86 +41,113 @@ export default function MouseCityBackground() {
         <Cloud size="sm" />
       </motion.div>
       
-      {/* Ground/grass area */}
-      <div className="absolute bottom-0 left-0 right-0 h-[55%] bg-gradient-to-t from-amber-600 via-amber-500 to-amber-400" />
+      {/* Ground/grass area - extends higher to be behind mice */}
+      <div className="absolute bottom-0 left-0 right-0 h-[75%] bg-gradient-to-t from-amber-600 via-amber-500 to-amber-400" />
       
-      {/* Main cobblestone road - curved path */}
-      <div className="absolute bottom-0 left-0 right-0 h-[45%]">
-        <svg viewBox="0 0 400 200" className="w-full h-full" preserveAspectRatio="none">
-          {/* Road path */}
+      {/* Main cobblestone walkways - positioned behind where mice walk */}
+      <div className="absolute bottom-0 left-0 right-0 h-[70%]">
+        <svg viewBox="0 0 400 300" className="w-full h-full" preserveAspectRatio="none">
+          {/* Upper horizontal path - where top mice walk */}
           <path 
-            d="M-20,200 Q100,150 150,120 Q200,90 280,100 Q360,110 420,80" 
+            d="M-20,80 Q100,70 200,85 Q300,100 420,75" 
             fill="none" 
             stroke="#92400e" 
-            strokeWidth="40"
+            strokeWidth="30"
             strokeLinecap="round"
           />
-          {/* Road cobblestones pattern */}
           <path 
-            d="M-20,200 Q100,150 150,120 Q200,90 280,100 Q360,110 420,80" 
+            d="M-20,80 Q100,70 200,85 Q300,100 420,75" 
             fill="none" 
             stroke="#78350f" 
-            strokeWidth="35"
-            strokeLinecap="round"
-            strokeDasharray="8 12"
-          />
-          {/* Road edge highlights */}
-          <path 
-            d="M-20,200 Q100,150 150,120 Q200,90 280,100 Q360,110 420,80" 
-            fill="none" 
-            stroke="#fbbf24" 
-            strokeWidth="2"
-            strokeLinecap="round"
-            opacity="0.4"
-          />
-        </svg>
-      </div>
-      
-      {/* Secondary path */}
-      <div className="absolute bottom-0 left-0 right-0 h-[45%]">
-        <svg viewBox="0 0 400 200" className="w-full h-full" preserveAspectRatio="none">
-          <path 
-            d="M420,200 Q350,170 300,140 Q250,110 200,130 Q150,150 100,140" 
-            fill="none" 
-            stroke="#92400e" 
-            strokeWidth="25"
-            strokeLinecap="round"
-          />
-          <path 
-            d="M420,200 Q350,170 300,140 Q250,110 200,130 Q150,150 100,140" 
-            fill="none" 
-            stroke="#78350f" 
-            strokeWidth="20"
+            strokeWidth="24"
             strokeLinecap="round"
             strokeDasharray="6 10"
           />
+          
+          {/* Middle winding path */}
+          <path 
+            d="M-20,150 Q80,130 150,160 Q220,190 300,155 Q380,120 420,145" 
+            fill="none" 
+            stroke="#92400e" 
+            strokeWidth="35"
+            strokeLinecap="round"
+          />
+          <path 
+            d="M-20,150 Q80,130 150,160 Q220,190 300,155 Q380,120 420,145" 
+            fill="none" 
+            stroke="#78350f" 
+            strokeWidth="28"
+            strokeLinecap="round"
+            strokeDasharray="8 12"
+          />
+          
+          {/* Lower path - where bottom mice walk */}
+          <path 
+            d="M-20,240 Q100,220 200,250 Q300,280 420,240" 
+            fill="none" 
+            stroke="#92400e" 
+            strokeWidth="32"
+            strokeLinecap="round"
+          />
+          <path 
+            d="M-20,240 Q100,220 200,250 Q300,280 420,240" 
+            fill="none" 
+            stroke="#78350f" 
+            strokeWidth="26"
+            strokeLinecap="round"
+            strokeDasharray="7 11"
+          />
+          
+          {/* Connecting vertical paths */}
+          <path 
+            d="M100,60 Q90,120 110,180 Q130,240 100,300" 
+            fill="none" 
+            stroke="#92400e" 
+            strokeWidth="20"
+            strokeLinecap="round"
+          />
+          <path 
+            d="M300,50 Q320,110 290,170 Q260,230 300,300" 
+            fill="none" 
+            stroke="#92400e" 
+            strokeWidth="20"
+            strokeLinecap="round"
+          />
         </svg>
       </div>
       
-      {/* CNY Houses - positioned to be visible in viewport */}
-      {/* Mandarin Orange House - Left */}
-      <div className="absolute bottom-[35%] left-[3%] transform scale-[0.6] md:scale-75">
+      {/* CNY Houses - positioned behind where mice walk */}
+      {/* Mandarin Orange House - top left area */}
+      <div className="absolute top-[18%] left-[2%] transform scale-[0.5] md:scale-[0.65]">
         <MandarinHouse />
       </div>
       
-      {/* Mahjong Tile House - Right */}
-      <div className="absolute bottom-[30%] right-[5%] transform scale-[0.6] md:scale-75">
+      {/* Mahjong Tile House - top right */}
+      <div className="absolute top-[15%] right-[3%] transform scale-[0.5] md:scale-[0.65]">
         <MahjongHouse />
       </div>
       
-      {/* Lantern House - Center back */}
-      <div className="absolute bottom-[42%] left-[45%] transform scale-[0.4] md:scale-50">
+      {/* Lantern House - center top */}
+      <div className="absolute top-[12%] left-[42%] transform scale-[0.4] md:scale-50">
         <LanternHouse />
       </div>
       
-      {/* Small Red Packet House - mid left */}
-      <div className="absolute bottom-[28%] left-[20%] transform scale-[0.45] md:scale-50">
+      {/* Red Packet House - mid left */}
+      <div className="absolute top-[35%] left-[8%] transform scale-[0.4] md:scale-50">
         <RedPacketHouse />
       </div>
       
       {/* Dumpling House - mid right */}
-      <div className="absolute bottom-[38%] right-[20%] transform scale-[0.35] md:scale-45">
+      <div className="absolute top-[32%] right-[6%] transform scale-[0.35] md:scale-[0.45]">
         <DumplingHouse />
+      </div>
+      
+      {/* Additional houses for depth */}
+      <div className="absolute top-[50%] left-[25%] transform scale-[0.3] md:scale-[0.4]">
+        <MandarinHouse />
+      </div>
+      <div className="absolute top-[55%] right-[22%] transform scale-[0.3] md:scale-[0.4]">
+        <LanternHouse />
       </div>
       
       {/* Decorative elements */}
