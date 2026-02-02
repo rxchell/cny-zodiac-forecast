@@ -37,19 +37,21 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
     const startY = 52;
     
     for (let i = 0; i < count; i++) {
-      // Coins fall straight down with slight random spread
-      const spreadX = (Math.random() - 0.5) * 30;
-      const fallDistance = 25 + Math.random() * 35;
+      // Random spray direction - coins spray outward in all directions
+      const angle = Math.random() * Math.PI * 2; // Full 360 degrees
+      const distance = 15 + Math.random() * 40; // Variable distance
+      const endX = startX + Math.cos(angle) * distance;
+      const endY = startY + Math.sin(angle) * distance * 0.6 + Math.random() * 20;
       
       newCoins.push({
         id: Date.now() + i + Math.random() * 1000,
         startX,
         startY,
-        endX: startX + spreadX,
-        endY: startY + fallDistance,
-        delay: Math.random() * 0.2,
-        size: 20 + Math.random() * 28,
-        rotation: Math.random() * 360,
+        endX: Math.max(5, Math.min(95, endX)),
+        endY: Math.max(20, Math.min(95, endY)),
+        delay: Math.random() * 0.25,
+        size: 18 + Math.random() * 30,
+        rotation: (Math.random() - 0.5) * 720, // Random rotation between -360 and 360
       });
     }
     setCoins((prev) => [...prev, ...newCoins]);
@@ -115,25 +117,27 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
             style={{ 
               left: `${coin.startX}%`, 
               top: `${coin.startY}%`,
-              width: coin.size,
-              height: coin.size,
             }}
             initial={{ 
               x: 0, 
               y: 0, 
               opacity: 1, 
               rotate: 0,
-              scale: 0.3 
+              scale: 0.2,
+              width: coin.size * 0.5,
+              height: coin.size * 0.5,
             }}
             animate={{ 
               x: `${(coin.endX - coin.startX) * 3}vw`,
               y: `${(coin.endY - coin.startY) * 2}vh`,
-              opacity: [1, 1, 0.8],
+              opacity: [1, 1, 0.7],
               rotate: coin.rotation,
-              scale: 1
+              scale: 1,
+              width: coin.size,
+              height: coin.size,
             }}
             transition={{ 
-              duration: 0.8 + Math.random() * 0.4, 
+              duration: 0.7 + Math.random() * 0.5, 
               delay: coin.delay, 
               ease: "easeOut" 
             }}
@@ -149,25 +153,14 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
 
       <motion.h1
         data-testid="text-intro-title"
-        className="text-4xl md:text-5xl font-bold text-yellow-400 mb-2 text-center px-4 font-serif"
+        className="text-3xl md:text-4xl font-bold text-yellow-400 mb-6 text-center px-4 font-serif"
         initial={{ y: -50, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 0.2 }}
         style={{ textShadow: "2px 2px 4px rgba(0,0,0,0.3)" }}
       >
-        Year of the Horse 2026
+        2026 Zodiac Forecast
       </motion.h1>
-      
-      <motion.p
-        data-testid="text-intro-subtitle"
-        className="text-2xl md:text-3xl text-yellow-200 mb-8 text-center font-bold uppercase tracking-wide"
-        initial={{ y: -30, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ delay: 0.4 }}
-        style={{ textShadow: "1px 1px 3px rgba(0,0,0,0.3)" }}
-      >
-        2026 FORECAST FOR RAT!!
-      </motion.p>
 
       <motion.div 
         ref={containerRef}
@@ -188,29 +181,17 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
           {/* Left mouse clickable area - over left mouse's red packet */}
           <motion.button
             data-testid="button-rat-left"
-            className="absolute left-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400 rounded-full"
+            className="absolute left-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none rounded-full"
             onClick={() => handleTap('left')}
             whileTap={{ scale: 0.95 }}
-            animate={{
-              boxShadow: lastTappedSide === 'left' && tapCount > 0 
-                ? ['0 0 0 0 rgba(250, 204, 21, 0)', '0 0 0 20px rgba(250, 204, 21, 0.4)', '0 0 0 0 rgba(250, 204, 21, 0)']
-                : '0 0 0 0 rgba(250, 204, 21, 0)'
-            }}
-            transition={{ duration: 0.6 }}
           />
           
           {/* Right mouse clickable area - over right mouse's red packet */}
           <motion.button
             data-testid="button-rat-right"
-            className="absolute right-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400 rounded-full"
+            className="absolute right-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none rounded-full"
             onClick={() => handleTap('right')}
             whileTap={{ scale: 0.95 }}
-            animate={{
-              boxShadow: lastTappedSide === 'right' && tapCount > 0 
-                ? ['0 0 0 0 rgba(250, 204, 21, 0)', '0 0 0 20px rgba(250, 204, 21, 0.4)', '0 0 0 0 rgba(250, 204, 21, 0)']
-                : '0 0 0 0 rgba(250, 204, 21, 0)'
-            }}
-            transition={{ duration: 0.6 }}
           />
         </div>
         
