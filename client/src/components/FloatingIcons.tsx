@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import type { DailyFortune } from "@shared/schema";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Sparkles, Dices } from "lucide-react";
+import { Sparkles, Dices } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import {
@@ -197,16 +197,6 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
           className={`bg-gradient-to-br ${forecast.color}`}
         >
           <div className="p-6 relative overflow-hidden">
-            <Button
-              data-testid={`button-close-popup-${forecast.id}`}
-              variant="ghost"
-              size="icon"
-              className="absolute top-2 right-2 text-white/80 z-10"
-              onClick={onClose}
-            >
-              <X className="w-5 h-5" />
-            </Button>
-
             <ThemedAnimation
               forecastId={forecast.id}
               prefersReducedMotion={prefersReducedMotion}
@@ -305,16 +295,6 @@ function DailyFortunePopup({ forecast, onClose, prefersReducedMotion }: Forecast
           className="bg-gradient-to-br from-amber-600 to-yellow-700"
         >
           <div className="p-6 relative overflow-hidden">
-            <Button
-              data-testid="button-close-popup-daily-fortune"
-              variant="ghost"
-              size="icon"
-              className="absolute top-2 right-2 text-white/80 z-10"
-              onClick={onClose}
-            >
-              <X className="w-5 h-5" />
-            </Button>
-
             {/* Floating coins animation */}
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               {[...Array(8)].map((_, i) => (
@@ -619,16 +599,6 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
           className="bg-gradient-to-br from-purple-800 to-violet-950"
         >
           <div className="p-6 relative overflow-hidden">
-            <Button
-              data-testid="button-close-popup-lucky-number"
-              variant="ghost"
-              size="icon"
-              className="absolute top-2 right-2 text-white/80 z-10"
-              onClick={onClose}
-            >
-              <X className="w-5 h-5" />
-            </Button>
-
             <motion.h3
               className="text-white font-bold text-2xl text-center mb-4 drop-shadow-md"
               initial={{ y: -20, opacity: 0 }}
@@ -845,16 +815,6 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
           className="bg-gradient-to-br from-gray-700 to-gray-900"
         >
           <div className="p-6 relative overflow-hidden">
-            <Button
-              data-testid="button-close-popup-lucky-color"
-              variant="ghost"
-              size="icon"
-              className="absolute top-2 right-2 text-white/80 z-10"
-              onClick={onClose}
-            >
-              <X className="w-5 h-5" />
-            </Button>
-
             <motion.h3
               className="text-white font-bold text-2xl text-center mb-4 drop-shadow-md"
               initial={{ y: -20, opacity: 0 }}
