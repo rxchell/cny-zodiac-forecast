@@ -1,7 +1,7 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Star, DollarSign } from "lucide-react";
-import { CuteRatIcon } from "./ZodiacIcons";
+import { Star } from "lucide-react";
+import mouseImage from "@assets/mouse_1769993377292.jpg";
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -9,9 +9,13 @@ interface IntroScreenProps {
 
 interface Coin {
   id: number;
-  x: number;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
   delay: number;
   size: number;
+  rotation: number;
 }
 
 export default function IntroScreen({ onComplete }: IntroScreenProps) {
@@ -19,30 +23,48 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
   const [coins, setCoins] = useState<Coin[]>([]);
   const [showSecretMessage, setShowSecretMessage] = useState(false);
   const [isTransitioning, setIsTransitioning] = useState(false);
+  const [lastTappedSide, setLastTappedSide] = useState<'left' | 'right'>('left');
+  const containerRef = useRef<HTMLDivElement>(null);
 
-  const spawnCoins = useCallback((tapNumber: number) => {
+  const spawnCoinsFromRedPacket = useCallback((side: 'left' | 'right', tapNumber: number) => {
     const newCoins: Coin[] = [];
-    // More coins with each tap: 15, 30, 50
-    const coinCounts = [15, 30, 50];
+    // More coins with each tap: 12, 25, 40
+    const coinCounts = [12, 25, 40];
     const count = coinCounts[Math.min(tapNumber - 1, 2)];
     
+    // Red packet position (center of the mice image where they hold the red packets)
+    // Left mouse holds packet at ~35% from left, right mouse at ~65%
+    const startX = side === 'left' ? 35 : 65;
+    const startY = 52; // Vertical center where red packets are
+    
     for (let i = 0; i < count; i++) {
+      // Coins spray outward in an arc from the red packet
+      const angle = (Math.random() - 0.5) * Math.PI; // Random angle in semicircle
+      const distance = 20 + Math.random() * 35; // How far coins travel
+      const endX = startX + Math.cos(angle) * distance * (side === 'left' ? -1 : 1);
+      const endY = startY + Math.sin(angle) * distance * 0.5 + Math.random() * 30;
+      
       newCoins.push({
         id: Date.now() + i + Math.random() * 1000,
-        x: Math.random() * 100,
-        delay: Math.random() * 0.3,
-        size: 24 + Math.random() * 36,
+        startX,
+        startY,
+        endX: Math.max(5, Math.min(95, endX)),
+        endY: Math.max(startY, Math.min(90, endY)),
+        delay: Math.random() * 0.15,
+        size: 20 + Math.random() * 28,
+        rotation: Math.random() * 720 - 360,
       });
     }
     setCoins((prev) => [...prev, ...newCoins]);
   }, []);
 
-  const handleTap = useCallback(() => {
+  const handleTap = useCallback((side: 'left' | 'right') => {
     if (isTransitioning) return;
     
     const newCount = tapCount + 1;
     setTapCount(newCount);
-    spawnCoins(newCount);
+    setLastTappedSide(side);
+    spawnCoinsFromRedPacket(side, newCount);
 
     if (newCount >= 5 && !showSecretMessage) {
       setShowSecretMessage(true);
@@ -55,7 +77,7 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
         onComplete();
       }, 1800);
     }
-  }, [tapCount, spawnCoins, onComplete, showSecretMessage, isTransitioning]);
+  }, [tapCount, spawnCoinsFromRedPacket, onComplete, showSecretMessage, isTransitioning]);
 
   return (
     <motion.div
@@ -92,35 +114,38 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
         {coins.map((coin) => (
           <motion.div
             key={coin.id}
-            className="absolute pointer-events-none z-10"
-            style={{ left: `${coin.x}%` }}
-            initial={{ y: -100, opacity: 1, rotate: 0 }}
-            animate={{ 
-              y: `${40 + Math.random() * 50}vh`, 
+            className="absolute pointer-events-none z-20"
+            style={{ 
+              left: `${coin.startX}%`, 
+              top: `${coin.startY}%`,
+              width: coin.size,
+              height: coin.size,
+            }}
+            initial={{ 
+              x: 0, 
+              y: 0, 
               opacity: 1, 
-              rotate: 360 + Math.random() * 360 
+              rotate: 0,
+              scale: 0.3 
+            }}
+            animate={{ 
+              x: `${(coin.endX - coin.startX) * 3}vw`,
+              y: `${(coin.endY - coin.startY) * 2}vh`,
+              opacity: [1, 1, 0.8],
+              rotate: coin.rotation,
+              scale: 1
             }}
             transition={{ 
-              duration: 1.2 + Math.random() * 0.5, 
+              duration: 0.8 + Math.random() * 0.4, 
               delay: coin.delay, 
               ease: "easeOut" 
             }}
           >
-            <motion.div
-              className="rounded-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-600 border-2 border-yellow-200 flex items-center justify-center font-bold text-red-700 shadow-lg"
-              style={{ width: coin.size, height: coin.size }}
-              animate={{ 
-                y: [0, -5, 0],
-                rotate: [0, 5, -5, 0]
-              }}
-              transition={{
-                duration: 2,
-                repeat: Infinity,
-                delay: Math.random() * 2
-              }}
+            <div
+              className="w-full h-full rounded-full bg-gradient-to-br from-yellow-300 via-yellow-400 to-yellow-600 border-2 border-yellow-200 flex items-center justify-center font-bold text-red-700 shadow-lg"
             >
-              <DollarSign className="w-1/2 h-1/2" />
-            </motion.div>
+              <span className="text-xs font-bold">福</span>
+            </div>
           </motion.div>
         ))}
       </AnimatePresence>
@@ -147,60 +172,70 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
         2026 FORECAST FOR RAT!!
       </motion.p>
 
-      <div className="flex gap-4 md:gap-8 mb-8">
-        <motion.button
-          data-testid="button-rat-left"
-          className="relative cursor-pointer select-none focus:outline-none"
-          onClick={handleTap}
-          whileTap={{ scale: 0.9 }}
-          animate={{
-            y: [0, -10, 0],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        >
-          <div className="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-red-100 to-yellow-100 rounded-full flex items-center justify-center shadow-xl border-4 border-yellow-400 pulse-glow overflow-hidden">
-            <CuteRatIcon className="w-24 h-24 md:w-32 md:h-32" />
-          </div>
-          <motion.div
-            className="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-red-700 font-bold text-sm shadow-md"
-            animate={{ scale: [1, 1.1, 1] }}
-            transition={{ duration: 1, repeat: Infinity }}
+      <motion.div 
+        ref={containerRef}
+        className="relative w-full max-w-md md:max-w-xl px-4 mb-6"
+        initial={{ scale: 0.9, opacity: 0 }}
+        animate={{ scale: 1, opacity: 1 }}
+        transition={{ delay: 0.5, duration: 0.5 }}
+      >
+        {/* Mouse image with clickable areas over each mouse */}
+        <div className="relative">
+          <img 
+            src={mouseImage} 
+            alt="Two cute mice holding red packets" 
+            className="w-full h-auto rounded-lg shadow-2xl"
+            data-testid="img-intro-mice"
+          />
+          
+          {/* Left mouse clickable area - over left mouse's red packet */}
+          <motion.button
+            data-testid="button-rat-left"
+            className="absolute left-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400 rounded-full"
+            onClick={() => handleTap('left')}
+            whileTap={{ scale: 0.95 }}
+            animate={{
+              boxShadow: lastTappedSide === 'left' && tapCount > 0 
+                ? ['0 0 0 0 rgba(250, 204, 21, 0)', '0 0 0 20px rgba(250, 204, 21, 0.4)', '0 0 0 0 rgba(250, 204, 21, 0)']
+                : '0 0 0 0 rgba(250, 204, 21, 0)'
+            }}
+            transition={{ duration: 0.6 }}
           >
-            TAP
-          </motion.div>
-        </motion.button>
-
-        <motion.button
-          data-testid="button-rat-right"
-          className="relative cursor-pointer select-none focus:outline-none"
-          onClick={handleTap}
-          whileTap={{ scale: 0.9 }}
-          animate={{
-            y: [0, -10, 0],
-          }}
-          transition={{
-            duration: 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-            delay: 0.5,
-          }}
-        >
-          <div className="w-28 h-28 md:w-36 md:h-36 bg-gradient-to-br from-yellow-100 to-red-100 rounded-full flex items-center justify-center shadow-xl border-4 border-yellow-400 pulse-glow overflow-hidden">
-            <CuteRatIcon className="w-24 h-24 md:w-32 md:h-32 -scale-x-100" />
-          </div>
-          <motion.div
-            className="absolute -top-2 -left-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-red-700 font-bold text-sm shadow-md"
-            animate={{ scale: [1, 1.1, 1] }}
-            transition={{ duration: 1, repeat: Infinity, delay: 0.5 }}
+            <motion.div
+              className="absolute -top-1 left-1/2 -translate-x-1/2 bg-yellow-400 text-red-700 px-3 py-1 rounded-full font-bold text-sm shadow-lg"
+              animate={{ y: [0, -5, 0], scale: [1, 1.05, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity }}
+            >
+              TAP!
+            </motion.div>
+          </motion.button>
+          
+          {/* Right mouse clickable area - over right mouse's red packet */}
+          <motion.button
+            data-testid="button-rat-right"
+            className="absolute right-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-yellow-400 rounded-full"
+            onClick={() => handleTap('right')}
+            whileTap={{ scale: 0.95 }}
+            animate={{
+              boxShadow: lastTappedSide === 'right' && tapCount > 0 
+                ? ['0 0 0 0 rgba(250, 204, 21, 0)', '0 0 0 20px rgba(250, 204, 21, 0.4)', '0 0 0 0 rgba(250, 204, 21, 0)']
+                : '0 0 0 0 rgba(250, 204, 21, 0)'
+            }}
+            transition={{ duration: 0.6 }}
           >
-            ME
-          </motion.div>
-        </motion.button>
-      </div>
+            <motion.div
+              className="absolute -top-1 left-1/2 -translate-x-1/2 bg-yellow-400 text-red-700 px-3 py-1 rounded-full font-bold text-sm shadow-lg"
+              animate={{ y: [0, -5, 0], scale: [1, 1.05, 1] }}
+              transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
+            >
+              TAP!
+            </motion.div>
+          </motion.button>
+        </div>
+        
+        {/* Glow effect under image */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-t from-yellow-400/30 via-transparent to-transparent rounded-lg blur-xl" />
+      </motion.div>
 
       <motion.p
         data-testid="text-intro-instruction"
