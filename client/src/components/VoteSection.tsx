@@ -136,18 +136,7 @@ export default function VoteSection() {
           </motion.p>
         )}
 
-        {voteData && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="mt-6 pt-4 border-t border-border"
-          >
-            <p data-testid="text-vote-count" className="text-sm text-muted-foreground">
-              Total votes: {(voteData.yesVotes || 0) + (voteData.noVotes || 0)}
-            </p>
-          </motion.div>
-        )}
-      </motion.div>
+              </motion.div>
 
       <AnimatePresence>
         {showConfetti && (
