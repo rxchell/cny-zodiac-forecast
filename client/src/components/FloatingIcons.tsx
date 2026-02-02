@@ -793,12 +793,19 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
   
   const wheelColors = buildWheelColors();
   
-  // Calculate angle for each color on wheel (6 segments = 60 degrees each)
+  // Calculate the rotation needed to land on a specific color
+  // The pointer is at the TOP. Segment 0 is at top when rotation=0.
+  // To land on segment i, we rotate so that segment i moves to the top.
+  // Since wheel rotates clockwise for positive values:
+  // - Rotation 0 = segment 0 at top
+  // - Rotation 60 = segment 5 at top (wheel moved clockwise, segment 5 now under pointer)
+  // Formula: to land on segment i, rotate by (6 - i) * 60 degrees (mod 360)
   const getColorAngle = (colorLabel: string) => {
     const index = wheelColors.findIndex(w => w.label === colorLabel);
-    if (index === -1) return 30; // fallback
-    // Each segment is 60 degrees, center of segment
-    return (index * 60) + 30;
+    if (index === -1) return 0; // fallback to segment 0
+    // Rotate so segment i ends up at the top (under the pointer)
+    // Add small offset to center the pointer in the segment
+    return ((6 - index) % 6) * 60;
   };
   
   const colorStyles: Record<string, string> = Object.fromEntries(
@@ -830,8 +837,11 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
     }
     
     setIsSpinning(true);
-    const fullSpins = 2 + currentSpin;
-    const newRotation = wheelRotation + (fullSpins * 360) + (360 - (wheelRotation % 360)) + targetAngle;
+    const fullSpins = 3 + currentSpin;
+    // Calculate rotation to land on target segment
+    // First normalize current rotation, then add full spins + target angle
+    const baseRotation = Math.ceil(wheelRotation / 360) * 360;
+    const newRotation = baseRotation + (fullSpins * 360) + targetAngle;
     
     setWheelRotation(newRotation);
     
