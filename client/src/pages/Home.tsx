@@ -66,17 +66,7 @@ export default function Home() {
       </header>
 
       <main className="container mx-auto px-4 pt-0 pb-24 space-y-4">
-        <motion.section
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-center py-1"
-        >
-          <h2 data-testid="text-main-title" className="text-2xl md:text-3xl font-bold text-red-800 mb-1 font-serif uppercase" style={{ textShadow: "2px 2px 0px rgba(255,215,0,0.6), 0 0 20px rgba(255,215,0,0.3)" }}>
-            Tap a mouse to see your fortune!
-          </h2>
-        </motion.section>
-
-        <section data-testid="section-forecasts">
+        <section data-testid="section-forecasts" className="-mt-2">
           <FloatingIcons forecasts={zodiacForecasts} />
         </section>
 
