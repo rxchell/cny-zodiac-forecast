@@ -19,15 +19,15 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
-  const shareText = fortune 
-    ? `My 2026 Year of the Rat fortune: "${fortune}" - Check yours at:`
-    : `Check out your 2026 Year of the Rat fortune!`;
+  const shareUrl = "https://zodiac-forecast.replit.app/";
   
-  const shareUrl = typeof window !== "undefined" ? window.location.href : "";
+  const shareText = fortune 
+    ? `My 2026 fortune: "${fortune}" - Check yours at: ${shareUrl}`
+    : shareUrl;
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(`${shareText} ${shareUrl}`);
+      await navigator.clipboard.writeText(shareText);
       setCopied(true);
       toast({
         title: "Copied!",
@@ -61,14 +61,14 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
 
   const handleWhatsApp = () => {
     window.open(
-      `https://wa.me/?text=${encodeURIComponent(`${shareText} ${shareUrl}`)}`,
+      `https://wa.me/?text=${encodeURIComponent(shareText)}`,
       "_blank"
     );
   };
 
   const handleEmail = () => {
     window.open(
-      `mailto:?subject=${encodeURIComponent("Your 2026 CNY Fortune!")}&body=${encodeURIComponent(`${shareText}\n\n${shareUrl}`)}`,
+      `mailto:?subject=${encodeURIComponent("Your 2026 CNY Fortune!")}&body=${encodeURIComponent(shareText)}`,
       "_blank"
     );
   };
@@ -95,10 +95,6 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
         </DialogHeader>
         
         <div className="space-y-4 py-4">
-          <div className="bg-muted rounded-lg p-4">
-            <p data-testid="text-share-preview" className="text-sm text-muted-foreground">{shareText}</p>
-          </div>
-
           <div className="grid grid-cols-2 gap-3">
             {typeof navigator !== "undefined" && navigator.share && (
               <Button
