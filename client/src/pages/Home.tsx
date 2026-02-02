@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Sparkles, RotateCcw, Hand, Star } from "lucide-react";
+import { RotateCcw, Hand, Star, Sparkles } from "lucide-react";
 import IntroScreen from "@/components/IntroScreen";
 import FloatingIcons from "@/components/FloatingIcons";
 import VoteSection from "@/components/VoteSection";
@@ -53,13 +53,6 @@ export default function Home() {
             >
               <RotateCcw className="w-5 h-5" />
             </Button>
-            <motion.div
-              initial={{ rotate: 0 }}
-              animate={{ rotate: [0, 10, -10, 0] }}
-              transition={{ duration: 2, repeat: 2 }}
-            >
-              <Sparkles className="w-6 h-6 text-yellow-400" />
-            </motion.div>
             <h1 data-testid="text-header-title" className="text-sm md:text-lg font-bold text-yellow-400 font-serif">
               2026 Zodiac Forecast for Rat
             </h1>
@@ -72,11 +65,11 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 py-2 pb-24 space-y-4">
+      <main className="container mx-auto px-4 pt-0 pb-24 space-y-4">
         <motion.section
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center py-2"
+          className="text-center py-1"
         >
           <h2 data-testid="text-main-title" className="text-2xl md:text-3xl font-bold text-red-800 mb-1 font-serif uppercase" style={{ textShadow: "2px 2px 0px rgba(255,215,0,0.6), 0 0 20px rgba(255,215,0,0.3)" }}>
             Tap a mouse to see your fortune!
