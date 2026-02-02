@@ -10,37 +10,64 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 
 ### Core Features
 
-- **12 Chinese Zodiac Forecasts** - Unique 2026 Fire Horse year predictions for each zodiac animal covering luck, love, career, wealth, health, and more
-- **Animated City Backgrounds** - Each zodiac animal has its own themed animated scene:
-  - Rat: Lantern Alley with swaying lanterns
-  - Ox: Spring Fields with golden waves
-  - Tiger: Firecracker Night with sparking fireworks
-  - Rabbit: Moon Festival Garden with falling petals
-  - Dragon: Heavenly Ascent with drifting clouds
-  - Snake: Jade Temple with shimmering talismans
-  - Horse: Red Banner Wind with flowing banners
-  - Goat: Mountain Blessings with ink-wash mountains
-  - Monkey: Festival Rooftops with twinkling lights
-  - Rooster: Golden Dawn with sunrise animation
-  - Dog: Courtyard Watch with swaying tassels
-  - Pig: Fortune Courtyard with floating coins
+- **12 Chinese Zodiac Forecasts** - Unique 2026 Fire Horse year predictions for each zodiac animal
+- **Detailed Aspect Ratings** - Star ratings (1-5) for Health, Career, Love, and Wealth
+- **Lucky Colors & Numbers** - Personalized lucky attributes for each animal
+- **Ratings Summary Popup** - Quick-view star button on each animal shows all ratings at a glance
+
+### Zodiac Animals & Their 2026 Outlook
+
+| Animal | Lucky Colours | Lucky Numbers | Best Aspects |
+|--------|---------------|---------------|--------------|
+| Rat | Blue, Black | 4 & 9 | Clash year - balance needed |
+| Ox | Brown, Olive | 2 & 8 | Steady progress all around |
+| Tiger | Red, Blue | 1, 3 & 7 | Career excellence (5 stars) |
+| Rabbit | Light Green, Pastels | 5, 6 & 9 | Health & Wealth (5 stars) |
+| Dragon | Gold, Silver | 1, 6 & 7 | Career & Wealth strong |
+| Snake | Green, Black | 3 & 8 | Strategic career growth |
+| Horse | Light Green, Yellow | 2, 3 & 7 | Ben Ming Nian - wear red! |
+| Goat | Yellow, Brown | 5, 6 & 8 | Harmonious year overall |
+| Monkey | Silver, White | 4, 7 & 9 | Creative career potential |
+| Rooster | Gold, White | 5, 7 & 8 | Strong all-around year |
+| Dog | Blue, Black | 3, 4 & 9 | Recognition & relationships |
+| Pig | Gold, Red | 2, 5 & 8 | Hidden income opportunities |
+
+### Animated City Backgrounds
+
+Each zodiac animal has its own themed animated scene:
+
+- **Rat** - Lantern Alley with swaying red lanterns and scurrying rat
+- **Ox** - Spring Fields with golden rice waves
+- **Tiger** - Firecracker Night with sparking fireworks
+- **Rabbit** - Moon Festival Garden with falling petals and glowing moon
+- **Dragon** - Heavenly Ascent with drifting clouds
+- **Snake** - Jade Temple with shimmering talismans
+- **Horse** - Red Banner Wind with flowing banners
+- **Goat** - Mountain Blessings with ink-wash mountains
+- **Monkey** - Festival Rooftops with twinkling lights
+- **Rooster** - Golden Dawn with sunrise animation
+- **Dog** - Courtyard Watch with swaying red tassels
+- **Pig** - Fortune Courtyard with floating gold coins
 
 ### Interactive Elements
 
-- **Intro Screen** - Animated welcome screen with coin spray effect
-- **Zodiac Selector** - Horizontal scrollable picker with cute animal icons in traditional CNY outfits
+- **Intro Screen** - Animated welcome screen with coin spray effect and Easter egg (tap 5 times)
+- **Zodiac Selector** - Horizontal scrollable picker with cute animal icons
+- **Star Rating Buttons** - Quick summary popup for each animal's 2026 outlook
 - **Floating Forecast Icons** - Tap to reveal detailed predictions for each life category
-- **Daily Fortune** - Treasure chest that reveals your daily fortune message
+- **Daily Fortune** - Treasure chest reveals your daily fortune message
 - **Dice Roll Game** - Roll for lucky numbers
 - **Color Wheel** - Spin to discover your lucky color
 - **Vote Section** - Cast your vote with confetti celebration
-- **Share Button** - Share your fortune via native share, WhatsApp, email, or copy link
+- **Share Button** - Share via native share, WhatsApp, email, or copy link (CNY themed)
 - **Music Toggle** - Background CNY music control
 
-### Easter Eggs
+### Design Features
 
-- Tap the intro screen 5 times for a secret message
-- Hidden interactions throughout the app
+- **CNY Theme** - Red and gold color palette throughout
+- **Mobile-First** - Optimized for touch interactions
+- **2-Second Toasts** - Quick, unobtrusive notifications
+- **Reduced Motion Support** - Respects user accessibility preferences
 
 ## Tech Stack
 
@@ -56,7 +83,7 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 ### Backend
 - **Express 5** - Node.js server framework
 - **TypeScript** - Type safety
-- **Drizzle ORM** - Database toolkit (optional PostgreSQL support)
+- **In-Memory Storage** - No database required (optional PostgreSQL support)
 
 ## Project Structure
 
@@ -64,13 +91,15 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 ├── client/
 │   ├── src/
 │   │   ├── components/
-│   │   │   ├── AnimatedBackground.tsx  # Themed city backgrounds
+│   │   │   ├── AnimatedBackground.tsx  # Themed city backgrounds per animal
 │   │   │   ├── FloatingIcons.tsx       # Forecast icons and popups
 │   │   │   ├── IntroScreen.tsx         # Welcome animation
 │   │   │   ├── MusicToggle.tsx         # Audio controls
-│   │   │   ├── ShareButton.tsx         # Social sharing
+│   │   │   ├── ShareButton.tsx         # Social sharing (CNY themed)
 │   │   │   ├── VoteSection.tsx         # Voting feature
-│   │   │   └── ZodiacSelector.tsx      # Animal picker
+│   │   │   └── ZodiacSelector.tsx      # Animal picker with ratings
+│   │   ├── components/ui/
+│   │   │   └── toaster.tsx             # CNY themed notifications
 │   │   ├── pages/
 │   │   │   └── Home.tsx                # Main page
 │   │   └── lib/
@@ -78,9 +107,9 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 ├── server/
 │   ├── index.ts                        # Express server
 │   ├── routes.ts                       # API endpoints
-│   └── storage.ts                      # Data layer
+│   └── storage.ts                      # In-memory data layer
 ├── shared/
-│   └── schema.ts                       # Types and zodiac data
+│   └── schema.ts                       # Types, zodiac data & forecasts
 └── public/
     └── audio/                          # Background music
 ```
@@ -116,7 +145,7 @@ npm run dev
 | Variable | Description | Required |
 |----------|-------------|----------|
 | `SESSION_SECRET` | Session encryption key | Yes |
-| `DATABASE_URL` | PostgreSQL connection string | No (uses in-memory storage) |
+| `DATABASE_URL` | PostgreSQL connection string | No (uses in-memory) |
 
 ## Deployment
 
@@ -134,14 +163,7 @@ npm run build
 npm start
 ```
 
-The app runs on port 5000 by default. Set the `PORT` environment variable to change this.
-
-## Design Philosophy
-
-- **Mobile-First** - Optimized for touch interactions and small screens
-- **Traditional CNY Theme** - Red and gold color palette throughout
-- **Accessible Animations** - Respects `prefers-reduced-motion` settings
-- **Performance** - Lightweight animations, lazy loading, minimal bundle size
+The app runs on port 5000 by default.
 
 ## API Endpoints
 
@@ -151,10 +173,17 @@ The app runs on port 5000 by default. Set the `PORT` environment variable to cha
 | `/api/votes` | GET | Get current vote counts |
 | `/api/votes` | POST | Submit a vote |
 
+## Accessibility
+
+- Full keyboard navigation support
+- Screen reader compatible with ARIA labels
+- Respects `prefers-reduced-motion` for animations
+- High contrast text on all backgrounds
+
 ## Credits
 
-- Zodiac animal designs inspired by traditional Chinese paper-cut art
-- Fortune predictions based on Chinese astrology principles for the Fire Horse year
+- Zodiac predictions based on traditional Chinese astrology for Fire Horse year
+- Animated backgrounds inspired by traditional CNY scenes
 - Sound effects and music from royalty-free sources
 
 ## License
