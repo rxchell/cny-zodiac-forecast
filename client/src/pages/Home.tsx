@@ -12,18 +12,18 @@ import { Button } from "@/components/ui/button";
 import { getZodiacForecasts, zodiacAnimals } from "@shared/schema";
 
 const animalBackgrounds: Record<string, string> = {
-  rat: "from-yellow-200 via-yellow-100 to-yellow-200",
-  ox: "from-yellow-200 via-yellow-100 to-yellow-200",
-  tiger: "from-yellow-200 via-yellow-100 to-yellow-200",
-  rabbit: "from-amber-700 via-yellow-700 to-amber-800",
-  dragon: "from-yellow-200 via-yellow-100 to-yellow-200",
-  snake: "from-yellow-200 via-yellow-100 to-yellow-200",
-  horse: "from-yellow-200 via-yellow-100 to-yellow-200",
-  goat: "from-amber-700 via-yellow-700 to-amber-800",
-  monkey: "from-yellow-200 via-yellow-100 to-yellow-200",
-  rooster: "from-amber-700 via-yellow-700 to-amber-800",
-  dog: "from-yellow-200 via-yellow-100 to-yellow-200",
-  pig: "from-yellow-200 via-yellow-100 to-yellow-200",
+  rat: "bg-yellow-200",
+  ox: "bg-yellow-200",
+  tiger: "bg-yellow-200",
+  rabbit: "bg-amber-600",
+  dragon: "bg-yellow-200",
+  snake: "bg-yellow-200",
+  horse: "bg-yellow-200",
+  goat: "bg-amber-600",
+  monkey: "bg-yellow-200",
+  rooster: "bg-amber-600",
+  dog: "bg-yellow-200",
+  pig: "bg-yellow-200",
 };
 
 export default function Home() {
@@ -57,7 +57,7 @@ export default function Home() {
   }
 
   return (
-    <div className={`min-h-screen relative overflow-hidden bg-gradient-to-b ${backgroundGradient} transition-all duration-500`}>
+    <div className={`min-h-screen relative overflow-hidden ${backgroundGradient} transition-all duration-500`}>
       {/* Immersive 3D Mouse City Background */}
       <MouseCityBackground />
 
