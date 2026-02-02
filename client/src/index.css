@@ -292,6 +292,28 @@
   }
 }
 
+.zodiac-scrollbar::-webkit-scrollbar {
+  height: 4px;
+}
+
+.zodiac-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.zodiac-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+}
+
+.zodiac-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.zodiac-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

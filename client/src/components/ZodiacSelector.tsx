@@ -9,7 +9,7 @@ interface ZodiacSelectorProps {
 export default function ZodiacSelector({ selectedAnimal, onSelectAnimal }: ZodiacSelectorProps) {
   return (
     <div className="w-full py-2 px-2 bg-gradient-to-r from-red-800/80 to-red-700/80 backdrop-blur-sm sticky top-[60px] z-30">
-      <div className="flex gap-1 overflow-x-auto pb-1 scrollbar-hide">
+      <div className="flex gap-1 overflow-x-auto pb-1 zodiac-scrollbar">
         {zodiacAnimals.map((animal) => (
           <ZodiacButton
             key={animal.id}
