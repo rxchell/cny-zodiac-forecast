@@ -28,7 +28,7 @@ export default function DailyFortune() {
   };
 
   return (
-    <Card className="p-4 border-2 border-purple-500 shadow-xl overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #f3e8ff 0%, #fce7f3 100%)' }}>
+    <Card className="p-4 border-4 border-red-600 shadow-2xl bg-white dark:bg-gray-900 overflow-hidden relative">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
