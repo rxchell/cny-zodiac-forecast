@@ -86,9 +86,9 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
           Share
         </Button>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-md">
+      <DialogContent className="sm:max-w-md bg-gradient-to-b from-red-700 to-red-800 border-2 border-yellow-500/50">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
+          <DialogTitle className="flex items-center gap-2 text-yellow-400">
             <Share2 className="w-5 h-5" />
             Share Your Fortune
           </DialogTitle>
@@ -100,7 +100,7 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
               <Button
                 data-testid="button-native-share"
                 onClick={handleNativeShare}
-                className="bg-gradient-to-r from-blue-500 to-purple-500 text-white"
+                className="bg-yellow-500 hover:bg-yellow-600 text-red-900 font-semibold border-yellow-600"
               >
                 <Share2 className="w-4 h-4 mr-2" />
                 Share
@@ -110,7 +110,7 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
             <Button
               data-testid="button-copy-link"
               onClick={handleCopy}
-              variant="outline"
+              className="bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 border border-yellow-500/50"
             >
               <AnimatePresence mode="wait">
                 {copied ? (
@@ -121,7 +121,7 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
                     exit={{ scale: 0 }}
                     className="flex items-center"
                   >
-                    <Check className="w-4 h-4 mr-2 text-green-500" />
+                    <Check className="w-4 h-4 mr-2 text-green-400" />
                     Copied!
                   </motion.div>
                 ) : (
@@ -142,7 +142,7 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
             <Button
               data-testid="button-whatsapp"
               onClick={handleWhatsApp}
-              className="bg-green-500 text-white"
+              className="bg-green-600 hover:bg-green-700 text-white border-green-700"
             >
               <MessageCircle className="w-4 h-4 mr-2" />
               WhatsApp
@@ -151,7 +151,7 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
             <Button
               data-testid="button-email"
               onClick={handleEmail}
-              variant="outline"
+              className="bg-yellow-500/20 hover:bg-yellow-500/30 text-yellow-400 border border-yellow-500/50"
             >
               <Mail className="w-4 h-4 mr-2" />
               Email
