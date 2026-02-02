@@ -52,9 +52,6 @@ export default function Home() {
             >
               <RotateCcw className="w-5 h-5" />
             </Button>
-            <h1 data-testid="text-header-title" className="text-sm md:text-lg font-bold text-yellow-400 font-serif">
-              2026 Zodiac Forecast for Rat
-            </h1>
           </div>
           
           <div className="flex items-center gap-2">
