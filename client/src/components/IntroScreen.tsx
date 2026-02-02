@@ -33,26 +33,23 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
     const count = coinCounts[Math.min(tapNumber - 1, 2)];
     
     // Red packet position (center of the mice image where they hold the red packets)
-    // Left mouse holds packet at ~35% from left, right mouse at ~65%
     const startX = side === 'left' ? 35 : 65;
-    const startY = 52; // Vertical center where red packets are
+    const startY = 52;
     
     for (let i = 0; i < count; i++) {
-      // Coins spray outward in an arc from the red packet
-      const angle = (Math.random() - 0.5) * Math.PI; // Random angle in semicircle
-      const distance = 20 + Math.random() * 35; // How far coins travel
-      const endX = startX + Math.cos(angle) * distance * (side === 'left' ? -1 : 1);
-      const endY = startY + Math.sin(angle) * distance * 0.5 + Math.random() * 30;
+      // Coins fall straight down with slight random spread
+      const spreadX = (Math.random() - 0.5) * 30;
+      const fallDistance = 25 + Math.random() * 35;
       
       newCoins.push({
         id: Date.now() + i + Math.random() * 1000,
         startX,
         startY,
-        endX: Math.max(5, Math.min(95, endX)),
-        endY: Math.max(startY, Math.min(90, endY)),
-        delay: Math.random() * 0.15,
+        endX: startX + spreadX,
+        endY: startY + fallDistance,
+        delay: Math.random() * 0.2,
         size: 20 + Math.random() * 28,
-        rotation: Math.random() * 720 - 360,
+        rotation: Math.random() * 360,
       });
     }
     setCoins((prev) => [...prev, ...newCoins]);

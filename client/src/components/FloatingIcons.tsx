@@ -13,42 +13,133 @@ import {
   CoinIcon,
 } from "./ZodiacIcons";
 import type { ZodiacForecast } from "@shared/schema";
-import mouseImage from "@assets/mouse_1769993377292.jpg";
 
-// Cute CNY Mouse carrying an icon - uses the uploaded mouse image
+// Cute animated CNY Mouse in traditional outfit carrying an icon
 function MouseCarrier({ 
   children, 
-  isLeft = true,
+  variant = 0,
   prefersReducedMotion = false 
 }: { 
   children: React.ReactNode;
-  isLeft?: boolean;
+  variant?: number;
   prefersReducedMotion?: boolean;
 }) {
+  // Different outfit colors for variety
+  const outfitColors = [
+    { primary: "#dc2626", secondary: "#fbbf24", accent: "#b91c1c" }, // Red & gold
+    { primary: "#c2410c", secondary: "#facc15", accent: "#9a3412" }, // Orange-red & gold  
+    { primary: "#be123c", secondary: "#fcd34d", accent: "#9f1239" }, // Rose & gold
+    { primary: "#dc2626", secondary: "#f59e0b", accent: "#b91c1c" }, // Red & amber
+    { primary: "#ea580c", secondary: "#fbbf24", accent: "#c2410c" }, // Orange & gold
+    { primary: "#e11d48", secondary: "#fcd34d", accent: "#be123c" }, // Pink-red & gold
+  ];
+  
+  const colors = outfitColors[variant % outfitColors.length];
+  const hasHat = variant % 2 === 0; // Alternate between hat and hair accessory
+  
   return (
     <div className="relative flex flex-col items-center">
       {/* Icon floating above mouse */}
       <motion.div 
-        className="relative z-10 mb-1"
-        animate={prefersReducedMotion ? {} : { y: [0, -4, 0] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 mb-0"
+        animate={prefersReducedMotion ? {} : { y: [0, -3, 0] }}
+        transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }}
       >
         {children}
       </motion.div>
       
-      {/* Mouse image - cropped to show one mouse */}
-      <div className="relative w-14 h-16 overflow-hidden rounded-lg">
-        <img 
-          src={mouseImage}
-          alt="Cute CNY mouse"
-          className="absolute h-[180%] w-auto max-w-none"
-          style={{
-            left: isLeft ? '0%' : '-100%',
-            top: '-20%',
-            transform: isLeft ? 'none' : 'scaleX(1)',
-          }}
+      {/* SVG Mouse in CNY outfit */}
+      <svg viewBox="0 0 60 70" className="w-14 h-16 md:w-16 md:h-18">
+        {/* Large round ears */}
+        <ellipse cx="12" cy="18" rx="10" ry="10" fill="#9ca3af" stroke="#6b7280" strokeWidth="1"/>
+        <ellipse cx="48" cy="18" rx="10" ry="10" fill="#9ca3af" stroke="#6b7280" strokeWidth="1"/>
+        {/* Inner ears (pink) */}
+        <ellipse cx="12" cy="18" rx="6" ry="6" fill="#fda4af"/>
+        <ellipse cx="48" cy="18" rx="6" ry="6" fill="#fda4af"/>
+        
+        {/* Mouse head */}
+        <ellipse cx="30" cy="28" rx="18" ry="16" fill="#9ca3af" stroke="#6b7280" strokeWidth="1"/>
+        
+        {/* White face patch */}
+        <ellipse cx="30" cy="32" rx="12" ry="10" fill="#e5e7eb"/>
+        
+        {/* Eyes */}
+        <circle cx="23" cy="26" r="4" fill="#1f2937"/>
+        <circle cx="37" cy="26" r="4" fill="#1f2937"/>
+        <circle cx="24" cy="25" r="1.5" fill="white"/>
+        <circle cx="38" cy="25" r="1.5" fill="white"/>
+        
+        {/* Rosy cheeks */}
+        <ellipse cx="17" cy="32" rx="3" ry="2" fill="#fda4af" opacity="0.6"/>
+        <ellipse cx="43" cy="32" rx="3" ry="2" fill="#fda4af" opacity="0.6"/>
+        
+        {/* Nose */}
+        <ellipse cx="30" cy="34" rx="3" ry="2.5" fill="#fb7185"/>
+        
+        {/* Whiskers */}
+        <line x1="10" y1="32" x2="20" y2="34" stroke="#6b7280" strokeWidth="0.8"/>
+        <line x1="10" y1="36" x2="20" y2="36" stroke="#6b7280" strokeWidth="0.8"/>
+        <line x1="40" y1="34" x2="50" y2="32" stroke="#6b7280" strokeWidth="0.8"/>
+        <line x1="40" y1="36" x2="50" y2="36" stroke="#6b7280" strokeWidth="0.8"/>
+        
+        {/* Smile */}
+        <path d="M26,38 Q30,42 34,38" fill="none" stroke="#374151" strokeWidth="1" strokeLinecap="round"/>
+        
+        {hasHat ? (
+          <>
+            {/* Traditional Chinese hat */}
+            <ellipse cx="30" cy="12" rx="14" ry="5" fill={colors.primary}/>
+            <rect x="22" y="4" width="16" height="10" rx="2" fill={colors.primary}/>
+            {/* Gold trim */}
+            <rect x="22" y="10" width="16" height="3" fill={colors.secondary}/>
+            {/* Top ornament */}
+            <circle cx="30" cy="3" r="3" fill={colors.secondary}/>
+            <circle cx="30" cy="3" r="2" fill={colors.primary}/>
+          </>
+        ) : (
+          <>
+            {/* Hair accessory with flowers */}
+            <circle cx="48" cy="10" r="5" fill={colors.secondary}/>
+            <circle cx="48" cy="10" r="3" fill={colors.primary}/>
+            {/* Dangling tassel */}
+            <line x1="48" y1="15" x2="52" y2="28" stroke={colors.secondary} strokeWidth="1.5"/>
+            <circle cx="52" cy="30" r="2" fill={colors.secondary}/>
+          </>
+        )}
+        
+        {/* CNY outfit body */}
+        <path d="M15,44 Q15,55 20,65 L40,65 Q45,55 45,44 Q40,42 30,42 Q20,42 15,44" 
+              fill={colors.primary} stroke={colors.accent} strokeWidth="1"/>
+        
+        {/* Gold collar trim */}
+        <path d="M18,44 Q30,48 42,44" fill="none" stroke={colors.secondary} strokeWidth="3" strokeLinecap="round"/>
+        
+        {/* Gold buttons/clasps down the middle */}
+        <circle cx="30" cy="50" r="2" fill={colors.secondary}/>
+        <circle cx="30" cy="56" r="2" fill={colors.secondary}/>
+        
+        {/* Decorative pattern - 福 character simplified */}
+        <rect x="24" y="48" width="12" height="14" rx="1" fill={colors.secondary} opacity="0.3"/>
+        <text x="30" y="59" textAnchor="middle" fill={colors.secondary} fontSize="8" fontWeight="bold">福</text>
+        
+        {/* Arms/sleeves */}
+        <motion.ellipse 
+          cx="12" cy="52" rx="5" ry="8" 
+          fill={colors.primary} stroke={colors.accent} strokeWidth="1"
+          animate={prefersReducedMotion ? {} : { rotate: [-5, 5, -5] }}
+          style={{ transformOrigin: "12px 48px" }}
         />
-      </div>
+        <motion.ellipse 
+          cx="48" cy="52" rx="5" ry="8" 
+          fill={colors.primary} stroke={colors.accent} strokeWidth="1"
+          animate={prefersReducedMotion ? {} : { rotate: [5, -5, 5] }}
+          style={{ transformOrigin: "48px 48px" }}
+        />
+        
+        {/* Paws */}
+        <circle cx="12" cy="60" r="4" fill="#d1d5db"/>
+        <circle cx="48" cy="60" r="4" fill="#d1d5db"/>
+      </svg>
     </div>
   );
 }
@@ -134,7 +225,6 @@ export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
           const IconComponent = iconComponents[forecast.id] || RedPacketIcon;
           const position = iconPositions[index] || iconPositions[0];
           const drift = driftVariants[index] || driftVariants[0];
-          const isLeftMouse = index % 2 === 0; // Alternate between left and right mouse
           
           return (
             <motion.button
@@ -163,7 +253,7 @@ export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedForecast(forecast)}
             >
-              <MouseCarrier isLeft={isLeftMouse} prefersReducedMotion={prefersReducedMotion}>
+              <MouseCarrier variant={index} prefersReducedMotion={prefersReducedMotion}>
                 <div className="w-10 h-10 md:w-12 md:h-12 drop-shadow-lg">
                   <IconComponent className="w-full h-full" />
                 </div>
