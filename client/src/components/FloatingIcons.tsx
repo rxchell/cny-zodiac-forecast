@@ -15,6 +15,7 @@ import {
   CoinIcon,
   TreasureChestIcon,
 } from "./ZodiacIcons";
+import ZodiacAnimalCarrier from "./ZodiacAnimalCarrier";
 import type { ZodiacForecast } from "@shared/schema";
 
 // Cute animated CNY Mouse in traditional outfit carrying an icon
@@ -178,6 +179,7 @@ function Dice3DFace({ value }: { value: number }) {
 
 interface FloatingIconsProps {
   forecasts: ZodiacForecast[];
+  selectedAnimal: string;
 }
 
 const iconComponents: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -212,7 +214,7 @@ const driftVariants = [
   { x: [0, 10, 0, -10, 0], y: [0, -5, 0, 5, 0] },     // Gentle center movement
 ];
 
-export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
+export default function FloatingIcons({ forecasts, selectedAnimal }: FloatingIconsProps) {
   const [selectedForecast, setSelectedForecast] = useState<ZodiacForecast | null>(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
@@ -259,11 +261,11 @@ export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedForecast(forecast)}
             >
-              <MouseCarrier variant={index} prefersReducedMotion={prefersReducedMotion}>
+              <ZodiacAnimalCarrier animalId={selectedAnimal} variant={index} prefersReducedMotion={prefersReducedMotion}>
                 <div className="w-10 h-10 md:w-12 md:h-12 drop-shadow-lg">
                   <IconComponent className="w-full h-full" />
                 </div>
-              </MouseCarrier>
+              </ZodiacAnimalCarrier>
               <span className="text-yellow-100 text-xs font-medium bg-black/30 backdrop-blur-sm px-2 py-0.5 rounded-full whitespace-nowrap mt-1">
                 {forecast.title}
               </span>

@@ -7,12 +7,17 @@ import VoteSection from "@/components/VoteSection";
 import ShareButton from "@/components/ShareButton";
 import MusicToggle from "@/components/MusicToggle";
 import MouseCityBackground from "@/components/MouseCityBackground";
+import ZodiacSelector from "@/components/ZodiacSelector";
 import { Button } from "@/components/ui/button";
-import { zodiacForecasts } from "@shared/schema";
+import { getZodiacForecasts, zodiacAnimals } from "@shared/schema";
 
 export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
   const [currentFortune, setCurrentFortune] = useState<string>("");
+  const [selectedAnimal, setSelectedAnimal] = useState("horse"); // Default to Year of the Horse
+
+  const forecasts = getZodiacForecasts(selectedAnimal);
+  const currentAnimal = zodiacAnimals.find(a => a.id === selectedAnimal)!;
 
   useEffect(() => {
     const hasSeenIntro = sessionStorage.getItem("hasSeenIntro");
@@ -61,9 +66,14 @@ export default function Home() {
         </div>
       </header>
 
+      <ZodiacSelector 
+        selectedAnimal={selectedAnimal} 
+        onSelectAnimal={setSelectedAnimal} 
+      />
+
       <main className="container mx-auto px-4 pt-0 pb-24 space-y-4 relative z-10">
         <section data-testid="section-forecasts" className="-mt-2">
-          <FloatingIcons forecasts={zodiacForecasts} />
+          <FloatingIcons forecasts={forecasts} selectedAnimal={selectedAnimal} />
         </section>
 
         <motion.section
@@ -86,7 +96,7 @@ export default function Home() {
             ))}
           </div>
           <p data-testid="text-footer-message" className="text-white text-lg font-bold">
-            Wishing you prosperity and good fortune in 2026!
+            Wishing {currentAnimal.name} prosperity in 2026!
           </p>
           <p data-testid="text-footer-credit" className="text-yellow-200 text-sm mt-2">
             Made with love for CNY 2026
