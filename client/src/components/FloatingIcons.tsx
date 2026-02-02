@@ -150,6 +150,7 @@ export default function FloatingIcons({ forecasts, selectedAnimal }: FloatingIco
             forecast={selectedForecast}
             onClose={() => setSelectedForecast(null)}
             prefersReducedMotion={prefersReducedMotion}
+            selectedAnimal={selectedAnimal}
           />
         )}
       </AnimatePresence>
@@ -161,9 +162,10 @@ interface ForecastPopupProps {
   forecast: ZodiacForecast;
   onClose: () => void;
   prefersReducedMotion: boolean;
+  selectedAnimal?: string;
 }
 
-function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
+function ForecastPopup({ forecast, onClose, prefersReducedMotion, selectedAnimal }: ForecastPopupProps) {
   const IconComponent = iconComponents[forecast.id] || RedPacketIcon;
   
   if (forecast.id === "lucky-number") {
@@ -175,7 +177,7 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
   }
   
   if (forecast.id === "daily-fortune") {
-    return <DailyFortunePopup forecast={forecast} onClose={onClose} prefersReducedMotion={prefersReducedMotion} />;
+    return <DailyFortunePopup forecast={forecast} onClose={onClose} prefersReducedMotion={prefersReducedMotion} selectedAnimal={selectedAnimal} />;
   }
 
   return (
@@ -283,9 +285,13 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
 }
 
 // Daily Fortune Popup - fetches and displays today's fortune
-function DailyFortunePopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
+function DailyFortunePopup({ forecast, onClose, prefersReducedMotion, selectedAnimal }: ForecastPopupProps) {
   const { data: fortune, isLoading } = useQuery<DailyFortune>({
-    queryKey: ["/api/daily-fortune"],
+    queryKey: ["/api/daily-fortune", selectedAnimal],
+    queryFn: async () => {
+      const res = await fetch(`/api/daily-fortune?animal=${selectedAnimal || 'rat'}`);
+      return res.json();
+    },
   });
 
   return (
