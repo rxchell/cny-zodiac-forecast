@@ -61,7 +61,7 @@ export default function VoteSection() {
   const noButtonScale = Math.max(0.5, 1 - noClickCount * 0.1);
 
   return (
-    <Card className="p-4 border-4 border-red-600 shadow-2xl bg-white dark:bg-gray-900">
+    <Card className="p-4 border-2 border-yellow-400 shadow-2xl bg-white">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

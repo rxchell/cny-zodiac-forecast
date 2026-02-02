@@ -84,17 +84,17 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="text-center py-6 px-4 rounded-xl mt-4 border-4 border-red-600 shadow-2xl bg-white dark:bg-gray-900"
+          className="text-center py-6 px-4 rounded-xl mt-4 border-4 border-yellow-400 shadow-2xl bg-red-700"
         >
           <div className="flex justify-center gap-1 mb-3">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 text-yellow-600 fill-yellow-500" />
+              <Star key={i} className="w-4 h-4 text-yellow-300 fill-yellow-400" />
             ))}
           </div>
-          <p data-testid="text-footer-message" className="text-red-800 dark:text-red-100 text-lg font-bold">
+          <p data-testid="text-footer-message" className="text-white text-lg font-bold">
             Wishing you prosperity and good fortune in 2026!
           </p>
-          <p data-testid="text-footer-credit" className="text-red-700 dark:text-red-200 text-sm mt-2">
+          <p data-testid="text-footer-credit" className="text-yellow-200 text-sm mt-2">
             Made with love for CNY 2026
           </p>
         </motion.footer>

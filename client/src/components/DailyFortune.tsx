@@ -28,7 +28,7 @@ export default function DailyFortune() {
   };
 
   return (
-    <Card className="p-4 border-4 border-red-600 shadow-2xl bg-white dark:bg-gray-900 overflow-hidden relative">
+    <Card className="p-4 border-2 border-yellow-400 shadow-2xl bg-white overflow-hidden relative">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -47,7 +47,7 @@ export default function DailyFortune() {
               <Button
                 data-testid="button-reveal-fortune"
                 onClick={revealFortune}
-                className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
+                className="bg-red-600 hover:bg-red-700 text-white"
               >
                 Reveal Today's Fortune
               </Button>
