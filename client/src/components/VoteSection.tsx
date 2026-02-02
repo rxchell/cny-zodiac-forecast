@@ -67,12 +67,9 @@ export default function VoteSection() {
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h2 data-testid="text-vote-title" className="text-xl font-bold text-red-800 dark:text-red-200 mb-2">
+        <h2 data-testid="text-vote-title" className="text-xl font-bold text-red-800 dark:text-red-200 mb-4">
           Vote for Us!
         </h2>
-        <p data-testid="text-vote-subtitle" className="text-red-700 dark:text-red-300 mb-4">
-          Did you enjoy our CNY Zodiac experience?
-        </p>
 
         {!hasVoted ? (
           <div className="flex items-center justify-center gap-4">
