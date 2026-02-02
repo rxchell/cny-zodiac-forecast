@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { RotateCcw, Hand, Star, Sparkles } from "lucide-react";
+import { RotateCcw, Star } from "lucide-react";
 import IntroScreen from "@/components/IntroScreen";
 import FloatingIcons from "@/components/FloatingIcons";
 import VoteSection from "@/components/VoteSection";
@@ -84,36 +84,17 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="text-center py-8 border-t border-red-800/20 relative bg-gradient-to-t from-amber-700/30 to-transparent rounded-t-3xl mt-4"
+          className="text-center py-6 px-4 bg-gradient-to-br from-red-200 to-amber-100 dark:from-red-800 dark:to-amber-900 rounded-xl mt-4 border-2 border-red-400 shadow-xl"
         >
-          <motion.div
-            className="w-20 h-20 mx-auto mb-4 bg-gradient-to-br from-red-600 to-red-800 rounded-full flex items-center justify-center border-4 border-yellow-400 shadow-xl"
-            initial={{ rotate: 0 }}
-            animate={{ rotate: [-5, 5, -5, 0] }}
-            transition={{ duration: 1.5, repeat: 1 }}
-          >
-            <div className="relative">
-              <Sparkles className="w-8 h-8 text-yellow-400" />
-              <motion.div
-                className="absolute -right-4 -top-2"
-                initial={{ rotate: 0 }}
-                animate={{ rotate: [0, 20, 0] }}
-                transition={{ duration: 0.4, repeat: 3 }}
-              >
-                <Hand className="w-5 h-5 text-yellow-300" />
-              </motion.div>
-            </div>
-          </motion.div>
-          
           <div className="flex justify-center gap-1 mb-3">
             {[...Array(5)].map((_, i) => (
-              <Star key={i} className="w-4 h-4 text-yellow-500" />
+              <Star key={i} className="w-4 h-4 text-yellow-600 fill-yellow-500" />
             ))}
           </div>
-          <p data-testid="text-footer-message" className="text-red-800 text-base font-medium" style={{ textShadow: "1px 1px 0 rgba(255,215,0,0.4)" }}>
+          <p data-testid="text-footer-message" className="text-red-800 dark:text-red-100 text-lg font-bold">
             Wishing you prosperity and good fortune in 2026!
           </p>
-          <p data-testid="text-footer-credit" className="text-red-700/70 text-sm mt-2">
+          <p data-testid="text-footer-credit" className="text-red-700 dark:text-red-200 text-sm mt-2">
             Made with love for CNY 2026
           </p>
         </motion.footer>
