@@ -61,16 +61,16 @@ export default function VoteSection() {
   const noButtonScale = Math.max(0.5, 1 - noClickCount * 0.1);
 
   return (
-    <Card className="p-6 bg-gradient-to-br from-red-50 to-yellow-50 dark:from-red-950 dark:to-yellow-950 border-2 border-yellow-400/30">
+    <Card className="p-4 bg-gradient-to-br from-red-100 to-yellow-100 dark:from-red-900 dark:to-yellow-900 border-2 border-yellow-500/50 shadow-lg">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="text-center"
       >
-        <h2 data-testid="text-vote-title" className="text-2xl font-bold text-foreground mb-2">
+        <h2 data-testid="text-vote-title" className="text-xl font-bold text-red-800 dark:text-red-200 mb-2">
           Vote for Us!
         </h2>
-        <p data-testid="text-vote-subtitle" className="text-muted-foreground mb-6">
+        <p data-testid="text-vote-subtitle" className="text-red-700 dark:text-red-300 mb-4">
           Did you enjoy our CNY Zodiac experience?
         </p>
 
@@ -84,7 +84,7 @@ export default function VoteSection() {
                 data-testid="button-vote-yes"
                 onClick={handleYesClick}
                 size="lg"
-                className="bg-gradient-to-r from-green-500 to-emerald-500 text-white"
+                className="bg-gradient-to-r from-green-500 to-emerald-600 text-white shadow-md border-2 border-green-400"
               >
                 <ThumbsUp className="w-5 h-5 mr-2" />
                 Yes!
@@ -102,7 +102,7 @@ export default function VoteSection() {
                 data-testid="button-vote-no"
                 onClick={handleNoClick}
                 variant="outline"
-                className="border-red-300 text-red-500"
+                className="border-2 border-red-400 text-red-600 bg-white dark:bg-red-950 dark:text-red-300 shadow-md"
               >
                 <ThumbsDown className="w-4 h-4 mr-2" />
                 No

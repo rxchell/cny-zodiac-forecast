@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Sparkles, RefreshCw, Gift, Clock } from "lucide-react";
+import { RefreshCw, Gift, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { useQuery } from "@tanstack/react-query";
@@ -28,24 +28,13 @@ export default function DailyFortune() {
   };
 
   return (
-    <Card className="p-6 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950 dark:to-pink-950 border-2 border-purple-400/30 overflow-hidden relative">
-      <div className="absolute top-2 right-2 opacity-20">
-        <Sparkles className="w-20 h-20 text-purple-400" />
-      </div>
-
+    <Card className="p-4 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950 dark:to-pink-950 border-2 border-purple-400/30 overflow-hidden relative">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="relative z-10"
       >
-        <div className="flex items-center gap-2 mb-4">
-          <Sparkles className="w-5 h-5 text-purple-500" />
-          <h2 data-testid="text-daily-fortune-title" className="text-xl font-bold text-foreground">Daily Rat Fortune</h2>
-        </div>
-
-        <p data-testid="text-daily-fortune-subtitle" className="text-sm text-muted-foreground mb-4">
-          Special fortune for those born in the Year of the Rat
-        </p>
+        <h2 data-testid="text-daily-fortune-title" className="text-lg font-bold text-foreground mb-3">Daily Rat Fortune</h2>
 
         <AnimatePresence mode="wait">
           {!isRevealed ? (
@@ -53,23 +42,13 @@ export default function DailyFortune() {
               key="hidden"
               initial={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-center py-6"
+              className="text-center py-3"
             >
-              <motion.div
-                animate={isShaking ? { rotate: [0, -10, 10, -10, 10, 0] } : {}}
-                transition={{ duration: 0.5 }}
-              >
-                <div className="w-24 h-24 mx-auto mb-4 bg-gradient-to-br from-purple-400 to-pink-400 rounded-full flex items-center justify-center shadow-lg">
-                  <Sparkles className="w-10 h-10 text-white" />
-                </div>
-              </motion.div>
-              
               <Button
                 data-testid="button-reveal-fortune"
                 onClick={revealFortune}
                 className="bg-gradient-to-r from-purple-500 to-pink-500 text-white"
               >
-                <Sparkles className="w-4 h-4 mr-2" />
                 Reveal Today's Fortune
               </Button>
             </motion.div>
