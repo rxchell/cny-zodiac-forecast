@@ -11,20 +11,6 @@ import AnimatedBackground from "@/components/AnimatedBackground";
 import { Button } from "@/components/ui/button";
 import { getZodiacForecasts, zodiacAnimals } from "@shared/schema";
 
-const animalBackgrounds: Record<string, string> = {
-  rat: "bg-yellow-200",
-  ox: "bg-yellow-200",
-  tiger: "bg-yellow-200",
-  rabbit: "bg-amber-600",
-  dragon: "bg-yellow-200",
-  snake: "bg-yellow-200",
-  horse: "bg-yellow-200",
-  goat: "bg-amber-600",
-  monkey: "bg-yellow-200",
-  rooster: "bg-amber-600",
-  dog: "bg-yellow-200",
-  pig: "bg-yellow-200",
-};
 
 export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
@@ -33,7 +19,6 @@ export default function Home() {
 
   const forecasts = getZodiacForecasts(selectedAnimal);
   const currentAnimal = zodiacAnimals.find(a => a.id === selectedAnimal)!;
-  const backgroundGradient = animalBackgrounds[selectedAnimal] || animalBackgrounds.rat;
 
   useEffect(() => {
     const hasSeenIntro = sessionStorage.getItem("hasSeenIntro");
@@ -57,7 +42,7 @@ export default function Home() {
   }
 
   return (
-    <div className={`min-h-screen relative overflow-hidden ${backgroundGradient} transition-all duration-500`}>
+    <div className="min-h-screen relative overflow-hidden transition-all duration-500">
       <AnimatedBackground selectedAnimal={selectedAnimal} />
 
       <header className="sticky top-0 z-40 bg-gradient-to-r from-red-700/90 to-red-600/90 border-b border-yellow-400/30 backdrop-blur-md">

@@ -1,0 +1,293 @@
+Motion Rules (Mobile-Friendly)
+
+Slow, predictable loops (4–10s)
+
+Vertical drift > horizontal
+
+≤ 30 animated elements at once
+
+Pause/reduce motion when prefers-reduced-motion
+
+🐀 Rat — “Lantern Alley”
+
+Background
+
+Narrow alley with hanging red lanterns
+
+Small rat silhouette scurrying along roof lines
+
+Animation
+
+Lanterns sway gently
+
+Rat occasionally darts across
+
+CNY Symbolism
+
+Wealth, clever beginnings
+
+Tech
+
+SVG lanterns (CSS sway)
+
+Rat = single looping sprite
+
+🐂 Ox — “Spring Fields”
+
+Background
+
+Golden rice fields under morning mist
+
+Ox in paper-cut style plowing
+
+Animation
+
+Fields ripple slowly
+
+Ink mist rises upward
+
+CNY Symbolism
+
+Hard work, prosperity
+
+Tech
+
+Layered SVG waves
+
+CSS transform loops
+
+🐅 Tiger — “Firecracker Night”
+
+Background
+
+Night sky with red firecrackers
+
+Tiger silhouette emerging from smoke
+
+Animation
+
+Occasional firecracker spark
+
+Smoke curls upward
+
+CNY Symbolism
+
+Protection, courage
+
+Tech
+
+Canvas particles (sparks)
+
+SVG tiger mask
+
+🐇 Rabbit — “Moon Festival Garden”
+
+Background
+
+Full moon, jade clouds, plum blossoms
+
+Rabbit grinding herbs (myth reference)
+
+Animation
+
+Petals fall slowly
+
+Moon glow pulses
+
+CNY Symbolism
+
+Longevity, peace
+
+Tech
+
+CSS petal fall
+
+SVG moon gradient
+
+🐉 Dragon — “Heavenly Ascent”
+
+Background
+
+Long vertical dragon winding through clouds
+
+Gold accents on scales
+
+Animation
+
+Dragon subtly undulates
+
+Clouds drift upward
+
+CNY Symbolism
+
+Power, luck, imperial energy
+
+Tech
+
+SVG path animation
+
+No full 3D needed (mobile safe)
+
+🐍 Snake — “Jade Temple”
+
+Background
+
+Ancient jade tiles and talismans
+
+Snake coiled around a pillar
+
+Animation
+
+Eyes glow faintly
+
+Talismans shimmer
+
+CNY Symbolism
+
+Wisdom, strategy
+
+Tech
+
+SVG glow filters
+
+Very slow transform loop
+
+🐎 Horse — “Red Banner Wind”
+
+Background
+
+Flowing red banners across a sunset plain
+
+Horse galloping silhouette
+
+Animation
+
+Banners wave
+
+Dust drifts behind horse
+
+CNY Symbolism
+
+Progress, success
+
+Tech
+
+CSS waving paths
+
+Single horse sprite
+
+🐐 Goat — “Mountain Blessings”
+
+Background
+
+Ink-wash mountains
+
+Goat standing near pine trees
+
+Animation
+
+Clouds roll across peaks
+
+Pine needles sway
+
+CNY Symbolism
+
+Harmony, kindness
+
+Tech
+
+SVG parallax layers
+
+🐒 Monkey — “Festival Rooftops”
+
+Background
+
+Traditional rooftops with lantern strings
+
+Monkey hopping between roofs
+
+Animation
+
+Lantern lights twinkle
+
+Monkey appears/disappears playfully
+
+CNY Symbolism
+
+Cleverness, fun
+
+Tech
+
+CSS opacity cycles
+
+No physics (battery-safe)
+
+🐓 Rooster — “Golden Dawn”
+
+Background
+
+Sunrise over tiled village roofs
+
+Rooster on a ridge
+
+Animation
+
+Sky gradient shifts
+
+Subtle light rays
+
+CNY Symbolism
+
+Punctuality, renewal
+
+Tech
+
+CSS gradient animation
+
+🐕 Dog — “Courtyard Watch”
+
+Background
+
+Traditional courtyard with red couplets
+
+Dog sitting guard
+
+Animation
+
+Hanging tassels sway
+
+Dog tail wags occasionally
+
+CNY Symbolism
+
+Protection, loyalty
+
+Tech
+
+SVG tassels
+
+Simple sprite loop
+
+🐖 Pig — “Fortune Courtyard”
+
+Background
+
+Gold coins, peach blossoms, incense smoke
+
+Pig lounging happily
+
+Animation
+
+Coins float upward slowly
+
+Smoke curls
+
+CNY Symbolism
+
+Wealth, comfort
+
+Tech
+
+CSS float loops
+
+Canvas smoke (low particle count)
