@@ -2,6 +2,40 @@ interface IconProps {
   className?: string;
 }
 
+export function TreasureChestIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Chest body */}
+      <rect x="8" y="28" width="48" height="28" rx="4" fill="url(#chestBodyGradient)" stroke="#92400E" strokeWidth="2"/>
+      {/* Chest lid */}
+      <path d="M8 28C8 20 16 12 32 12C48 12 56 20 56 28H8Z" fill="url(#chestLidGradient)" stroke="#92400E" strokeWidth="2"/>
+      {/* Metal bands */}
+      <rect x="8" y="26" width="48" height="4" fill="#FCD34D"/>
+      <rect x="28" y="12" width="8" height="44" fill="#FCD34D" opacity="0.6"/>
+      {/* Lock */}
+      <circle cx="32" cy="38" r="6" fill="#FCD34D" stroke="#B45309" strokeWidth="2"/>
+      <rect x="30" y="38" width="4" height="8" fill="#FCD34D" stroke="#B45309" strokeWidth="1"/>
+      {/* Sparkles */}
+      <circle cx="20" cy="20" r="2" fill="#FEF3C7"/>
+      <circle cx="44" cy="18" r="2" fill="#FEF3C7"/>
+      <circle cx="16" cy="40" r="1.5" fill="#FEF3C7"/>
+      <circle cx="48" cy="42" r="1.5" fill="#FEF3C7"/>
+      <defs>
+        <linearGradient id="chestBodyGradient" x1="8" y1="28" x2="56" y2="56">
+          <stop offset="0%" stopColor="#A16207"/>
+          <stop offset="50%" stopColor="#854D0E"/>
+          <stop offset="100%" stopColor="#713F12"/>
+        </linearGradient>
+        <linearGradient id="chestLidGradient" x1="8" y1="12" x2="56" y2="28">
+          <stop offset="0%" stopColor="#CA8A04"/>
+          <stop offset="50%" stopColor="#A16207"/>
+          <stop offset="100%" stopColor="#854D0E"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  );
+}
+
 export function CuteRatIcon({ className }: IconProps) {
   return (
     <svg viewBox="0 0 64 64" className={className} fill="none" xmlns="http://www.w3.org/2000/svg">

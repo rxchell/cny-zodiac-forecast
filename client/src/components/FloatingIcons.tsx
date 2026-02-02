@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import type { DailyFortune } from "@shared/schema";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Sparkles, Dices } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -11,6 +13,7 @@ import {
   PaintFanIcon,
   LuckyDiceIcon,
   CoinIcon,
+  TreasureChestIcon,
 } from "./ZodiacIcons";
 import type { ZodiacForecast } from "@shared/schema";
 
@@ -184,6 +187,7 @@ const iconComponents: Record<string, React.ComponentType<{ className?: string }>
   "love": RedKnotHeartIcon,
   "lucky-color": PaintFanIcon,
   "lucky-number": LuckyDiceIcon,
+  "daily-fortune": TreasureChestIcon,
 };
 
 // Positions along the walkways in the village
@@ -194,6 +198,7 @@ const iconPositions = [
   { x: 78, y: 45 },   // Mid right - on middle path
   { x: 38, y: 72 },   // Bottom center-left - on lower path
   { x: 65, y: 75 },   // Bottom center-right - on lower path
+  { x: 50, y: 50 },   // Center - treasure chest
 ];
 
 // Walking animation - mice walk back and forth along paths
@@ -204,6 +209,7 @@ const driftVariants = [
   { x: [0, -15, 0, 20, 0], y: [0, -3, 0, 4, 0] },     // Wander opposite
   { x: [0, 22, 0, -18, 0], y: [0, 2, 0, -2, 0] },     // Walk along lower path
   { x: [0, -18, 0, 22, 0], y: [0, -2, 0, 3, 0] },     // Walk along lower path opposite
+  { x: [0, 10, 0, -10, 0], y: [0, -5, 0, 5, 0] },     // Gentle center movement
 ];
 
 export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
@@ -294,6 +300,10 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
   
   if (forecast.id === "lucky-color") {
     return <ColorWheelPopup forecast={forecast} onClose={onClose} prefersReducedMotion={prefersReducedMotion} />;
+  }
+  
+  if (forecast.id === "daily-fortune") {
+    return <DailyFortunePopup forecast={forecast} onClose={onClose} prefersReducedMotion={prefersReducedMotion} />;
   }
 
   return (
@@ -390,6 +400,149 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
               transition={{ delay: 0.55 }}
             >
               2026 Year of the Horse - Rat Forecast
+            </motion.p>
+          </motion.div>
+        </motion.div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+// Daily Fortune Popup - fetches and displays today's fortune
+function DailyFortunePopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
+  const { data: fortune, isLoading } = useQuery<DailyFortune>({
+    queryKey: ["/api/daily-fortune"],
+  });
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent
+        data-testid="popup-forecast-daily-fortune"
+        className="p-0 overflow-hidden border-0 max-w-sm mx-auto rounded-md bg-transparent"
+      >
+        <DialogTitle className="sr-only">Daily Fortune</DialogTitle>
+        <DialogDescription className="sr-only">
+          Your special fortune for today
+        </DialogDescription>
+
+        <motion.div
+          initial={{ scale: 0.8, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          exit={{ scale: 0.8, opacity: 0 }}
+          transition={{ type: "spring", duration: 0.5, bounce: 0.3 }}
+          className="bg-gradient-to-br from-amber-600 to-yellow-700"
+        >
+          <div className="p-6 relative overflow-hidden">
+            <Button
+              data-testid="button-close-popup-daily-fortune"
+              variant="ghost"
+              size="icon"
+              className="absolute top-2 right-2 text-white/80 z-10"
+              onClick={onClose}
+            >
+              <X className="w-5 h-5" />
+            </Button>
+
+            {/* Floating coins animation */}
+            <div className="absolute inset-0 overflow-hidden pointer-events-none">
+              {[...Array(8)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute"
+                  style={{
+                    left: `${10 + Math.random() * 80}%`,
+                    top: `${Math.random() * 100}%`,
+                  }}
+                  animate={prefersReducedMotion ? {} : {
+                    y: [0, -20, 0],
+                    opacity: [0.3, 0.6, 0.3],
+                  }}
+                  transition={{
+                    duration: 2 + Math.random(),
+                    repeat: Infinity,
+                    delay: Math.random() * 2,
+                  }}
+                >
+                  <CoinIcon className="w-6 h-6" />
+                </motion.div>
+              ))}
+            </div>
+
+            <motion.div
+              className="w-20 h-20 mx-auto mb-4 relative z-10"
+              initial={prefersReducedMotion ? {} : { rotate: -180, scale: 0 }}
+              animate={{ rotate: 0, scale: 1 }}
+              transition={{ type: "spring", delay: 0.1, duration: 0.6 }}
+            >
+              <TreasureChestIcon className="w-full h-full drop-shadow-xl" />
+            </motion.div>
+
+            <motion.h3
+              data-testid="popup-title-daily-fortune"
+              className="text-white font-bold text-2xl text-center mb-2 drop-shadow-md"
+              initial={{ y: 20, opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
+              transition={{ delay: 0.2 }}
+            >
+              Daily Fortune
+            </motion.h3>
+
+            {isLoading ? (
+              <motion.div
+                className="text-center py-4"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+              >
+                <div className="animate-spin w-8 h-8 border-4 border-white border-t-transparent rounded-full mx-auto" />
+              </motion.div>
+            ) : fortune ? (
+              <motion.p
+                data-testid="popup-prediction-daily-fortune"
+                className="text-white text-lg font-semibold text-center drop-shadow-sm italic"
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ delay: 0.3 }}
+              >
+                "{fortune.message}"
+              </motion.p>
+            ) : null}
+          </div>
+
+          <motion.div
+            className="p-6 bg-black/20"
+            initial={{ y: 30, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ delay: 0.4, type: "spring" }}
+          >
+            {fortune && (
+              <div className="grid grid-cols-2 gap-4 mb-4">
+                <div className="text-center">
+                  <p className="text-white/70 text-xs mb-1">Lucky Item</p>
+                  <p className="text-white font-bold text-sm">{fortune.luckyItem}</p>
+                </div>
+                <div className="text-center">
+                  <p className="text-white/70 text-xs mb-1">Lucky Time</p>
+                  <p className="text-white font-bold text-sm">{fortune.luckyTime}</p>
+                </div>
+              </div>
+            )}
+
+            <motion.div
+              className="flex items-center justify-center gap-2 py-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.5 }}
+            >
+              <div className="flex-1 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent rounded-full opacity-50" />
+            </motion.div>
+
+            <motion.p
+              className="text-xs text-white/60 text-center mt-2"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.55 }}
+            >
+              A new fortune awaits you each day!
             </motion.p>
           </motion.div>
         </motion.div>

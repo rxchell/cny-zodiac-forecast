@@ -90,6 +90,14 @@ export const zodiacForecasts: ZodiacForecast[] = [
     color: "from-pink-700 to-rose-900",
     prediction: "Blossoming Romance",
     details: "Singles may find love in unexpected places. Couples will deepen their bond. Communication is key to harmony."
+  },
+  {
+    id: "daily-fortune",
+    title: "Daily Fortune",
+    icon: "treasure-chest",
+    color: "from-amber-600 to-yellow-700",
+    prediction: "Today's Lucky Message",
+    details: "Tap to reveal your special fortune for today! Discover your lucky item and auspicious time."
   }
 ];
 

@@ -4,7 +4,6 @@ import { RotateCcw, Star } from "lucide-react";
 import IntroScreen from "@/components/IntroScreen";
 import FloatingIcons from "@/components/FloatingIcons";
 import VoteSection from "@/components/VoteSection";
-import DailyFortune from "@/components/DailyFortune";
 import ShareButton from "@/components/ShareButton";
 import MusicToggle from "@/components/MusicToggle";
 import MouseCityBackground from "@/components/MouseCityBackground";
@@ -74,9 +73,7 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          <DailyFortune />
           <VoteSection />
         </motion.section>
 
