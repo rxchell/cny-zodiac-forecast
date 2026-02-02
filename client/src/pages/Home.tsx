@@ -74,15 +74,9 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.6 }}
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
           <DailyFortune />
-        </motion.section>
-
-        <motion.section
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
           <VoteSection />
         </motion.section>
 
