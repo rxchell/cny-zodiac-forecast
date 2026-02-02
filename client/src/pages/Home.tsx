@@ -47,7 +47,7 @@ export default function Home() {
 
       <header className="sticky top-0 z-40 bg-gradient-to-r from-red-700/90 to-red-600/90 border-b border-yellow-400/30 backdrop-blur-md">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 flex-wrap">
+          <div className="flex items-center gap-2">
             <Button
               data-testid="button-back-to-intro"
               variant="ghost"
@@ -57,6 +57,7 @@ export default function Home() {
             >
               <RotateCcw className="w-5 h-5" />
             </Button>
+            <h1 className="text-yellow-400 font-bold text-lg whitespace-nowrap">2026 Zodiac Forecast</h1>
           </div>
           
           <div className="flex items-center gap-2">
