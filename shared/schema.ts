@@ -54,7 +54,7 @@ export interface ZodiacAnimal {
 
 export const zodiacAnimals: ZodiacAnimal[] = [
   { id: "rat", name: "Rat", years: [1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020], element: "Water", luckyColors: ["Blue", "Black"], luckyNumbers: "4 & 9" },
-  { id: "ox", name: "Ox", years: [1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021], element: "Earth", luckyColors: ["White", "Yellow", "Green"], luckyNumbers: "1 & 4" },
+  { id: "ox", name: "Ox", years: [1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021], element: "Earth", luckyColors: ["Brown", "Olive"], luckyNumbers: "2 & 8" },
   { id: "tiger", name: "Tiger", years: [1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022], element: "Wood", luckyColors: ["Blue", "Gray", "Orange"], luckyNumbers: "1 & 3" },
   { id: "rabbit", name: "Rabbit", years: [1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023], element: "Wood", luckyColors: ["Red", "Pink", "Purple"], luckyNumbers: "3 & 4" },
   { id: "dragon", name: "Dragon", years: [1940, 1952, 1964, 1976, 1988, 2000, 2012, 2024], element: "Earth", luckyColors: ["Gold", "Silver", "Gray"], luckyNumbers: "1 & 6" },
@@ -81,10 +81,10 @@ const animalForecasts: Record<string, {
     love: { prediction: "Emotional Balance", details: "Social opportunities exist but emotional balance is key; avoid miscommunication or emotional reaction. Focus on quality connections over quantity. Best months: April, August, September.", rating: "★★★☆☆" },
   },
   ox: {
-    health: { prediction: "Balance Work & Rest", details: "2026 requires health caution for Ox. Your endurance is tested - balance work with rest and maintain regular checkups. Don't push yourself too hard. Stomach and digestive health need attention." },
-    career: { prediction: "Steady Effort Wins", details: "Steady effort yields rewards in 2026. Avoid impulsive decisions or risky ventures. Stay organized and diplomatic with colleagues. Your reliability is your greatest asset this year." },
-    wealth: { prediction: "Build Long-Term Security", details: "Avoid speculation and focus on building savings for long-term security. 2026 isn't the year for risky investments. Your practical approach to money serves you well." },
-    love: { prediction: "Romance Highly Favored", details: "The Horse is your special romance animal! Singles should actively socialize, especially from August onwards. Best months: May, June, September, December. Accept love, not just give it." },
+    health: { prediction: "Stable Energy", details: "Generally stable but Oxen should pay attention to stress and back tension from work pressure. Take breaks, stretch regularly, and prioritize rest to maintain your natural endurance.", rating: "★★★★☆" },
+    career: { prediction: "Diligence Pays Off", details: "Diligence pays off — consistent effort rather than bold moves leads to steady progress. Your reliability and hard work are recognized. Focus on what you do best.", rating: "★★★★☆" },
+    wealth: { prediction: "Moderate & Stable", details: "Moderate and stable gains; low volatility financial planning is advised. Avoid risky investments and focus on building long-term security through steady savings.", rating: "★★★★☆" },
+    love: { prediction: "Solid Relationships", details: "Solid relationships, steady emotional development with patience and communication. Take time to nurture bonds. Singles may find lasting connections through shared interests.", rating: "★★★★☆" },
   },
   tiger: {
     health: { prediction: "Strong Energy", details: "The Horse is an ally of the Tiger, bringing harmony and good health energy in 2026. Your vitality is high. Stay active and maintain your natural enthusiasm for physical activities." },
