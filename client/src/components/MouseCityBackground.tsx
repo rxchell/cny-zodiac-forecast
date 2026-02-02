@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 
 export default function MouseCityBackground() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
       {/* Sky gradient - lighter, warmer */}
       <div className="absolute inset-0 bg-gradient-to-b from-amber-200 via-orange-200 to-orange-300" />
       

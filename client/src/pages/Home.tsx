@@ -65,7 +65,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="container mx-auto px-4 pt-0 pb-24 space-y-4">
+      <main className="container mx-auto px-4 pt-0 pb-24 space-y-4 relative z-10">
         <section data-testid="section-forecasts" className="-mt-2">
           <FloatingIcons forecasts={zodiacForecasts} />
         </section>
