@@ -742,6 +742,22 @@ function DiceRollPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
   );
 }
 
+// Color definitions for all possible lucky colors
+const allColorStyles: Record<string, { hex: string; gradient: string }> = {
+  "Blue": { hex: "#3B82F6", gradient: "bg-gradient-to-r from-blue-400 to-indigo-500" },
+  "Black": { hex: "#1F2937", gradient: "bg-gradient-to-r from-gray-800 to-gray-900" },
+  "Brown": { hex: "#92400E", gradient: "bg-gradient-to-r from-amber-700 to-amber-900" },
+  "Olive": { hex: "#65A30D", gradient: "bg-gradient-to-r from-lime-600 to-olive-700" },
+  "Red": { hex: "#DC2626", gradient: "bg-gradient-to-r from-red-500 to-red-700" },
+  "Light Green": { hex: "#86EFAC", gradient: "bg-gradient-to-r from-green-300 to-emerald-400" },
+  "Pastels": { hex: "#FBCFE8", gradient: "bg-gradient-to-r from-pink-200 to-purple-200" },
+  "Gold": { hex: "#FFD700", gradient: "bg-gradient-to-r from-yellow-400 to-amber-500" },
+  "Silver": { hex: "#C0C0C0", gradient: "bg-gradient-to-r from-gray-300 to-slate-400" },
+  "Green": { hex: "#22C55E", gradient: "bg-gradient-to-r from-green-500 to-emerald-600" },
+  "Yellow": { hex: "#FACC15", gradient: "bg-gradient-to-r from-yellow-300 to-yellow-500" },
+  "White": { hex: "#F9FAFB", gradient: "bg-gradient-to-r from-gray-50 to-white" },
+};
+
 function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopupProps) {
   const [spinCount, setSpinCount] = useState(0);
   const [isSpinning, setIsSpinning] = useState(false);
@@ -749,34 +765,65 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
   const [wheelRotation, setWheelRotation] = useState(0);
   const [showResult, setShowResult] = useState(false);
   
-  const luckyColors = ["Gold", "Silver", "Blue"];
-  const colorAngles: Record<string, number> = {
-    "Gold": 30,
-    "Silver": 150,
-    "Blue": 270,
+  // Parse lucky colors from forecast prediction (e.g., "Blue, Black" or "Light Green, Pastels")
+  const luckyColors = forecast.prediction.split(",").map(c => c.trim());
+  
+  // Build wheel with 6 segments, ensuring lucky colors are included
+  const buildWheelColors = () => {
+    const allColors = Object.keys(allColorStyles);
+    const wheel: { color: string; label: string }[] = [];
+    
+    // Add lucky colors first
+    luckyColors.forEach(color => {
+      if (allColorStyles[color]) {
+        wheel.push({ color: allColorStyles[color].hex, label: color });
+      }
+    });
+    
+    // Fill remaining slots with other colors (up to 6 total)
+    const remaining = allColors.filter(c => !luckyColors.includes(c));
+    let idx = 0;
+    while (wheel.length < 6 && idx < remaining.length) {
+      wheel.push({ color: allColorStyles[remaining[idx]].hex, label: remaining[idx] });
+      idx++;
+    }
+    
+    return wheel;
   };
-  const colorStyles: Record<string, string> = {
-    "Gold": "bg-gradient-to-r from-yellow-400 to-amber-500",
-    "Silver": "bg-gradient-to-r from-gray-300 to-slate-400",
-    "Blue": "bg-gradient-to-r from-blue-400 to-indigo-500",
+  
+  const wheelColors = buildWheelColors();
+  
+  // Calculate angle for each color on wheel (6 segments = 60 degrees each)
+  const getColorAngle = (colorLabel: string) => {
+    const index = wheelColors.findIndex(w => w.label === colorLabel);
+    if (index === -1) return 30; // fallback
+    // Each segment is 60 degrees, center of segment
+    return (index * 60) + 30;
   };
+  
+  const colorStyles: Record<string, string> = Object.fromEntries(
+    Object.entries(allColorStyles).map(([k, v]) => [k, v.gradient])
+  );
 
+  const maxSpins = luckyColors.length;
+  
   const spinWheel = useCallback(() => {
-    if (isSpinning || spinCount >= 4) return;
+    if (isSpinning || spinCount >= maxSpins) return;
     
     const currentSpin = spinCount;
-    const colorIndex = currentSpin < 3 ? currentSpin : 0;
+    // Cycle through lucky colors, then repeat
+    const colorIndex = currentSpin % luckyColors.length;
     const targetColor = luckyColors[colorIndex];
-    const targetAngle = colorAngles[targetColor];
+    const targetAngle = getColorAngle(targetColor);
     
     if (prefersReducedMotion) {
-      if (currentSpin < 3) {
+      if (currentSpin < luckyColors.length) {
         setRevealedColors(prev => [...prev, targetColor]);
       }
       setWheelRotation(prev => prev + targetAngle);
       const nextSpin = currentSpin + 1;
       setSpinCount(nextSpin);
-      if (nextSpin >= 4) {
+      if (nextSpin >= luckyColors.length) {
         setShowResult(true);
       }
       return;
@@ -789,27 +836,18 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
     setWheelRotation(newRotation);
     
     setTimeout(() => {
-      if (currentSpin < 3) {
+      if (currentSpin < luckyColors.length) {
         setRevealedColors(prev => [...prev, targetColor]);
       }
       setIsSpinning(false);
       const nextSpin = currentSpin + 1;
       setSpinCount(nextSpin);
       
-      if (nextSpin >= 4) {
+      if (nextSpin >= luckyColors.length) {
         setTimeout(() => setShowResult(true), 200);
       }
     }, 1800);
-  }, [isSpinning, spinCount, wheelRotation, prefersReducedMotion]);
-
-  const wheelColors = [
-    { color: "#FFD700", label: "Gold" },
-    { color: "#FF6B6B", label: "Red" },
-    { color: "#C0C0C0", label: "Silver" },
-    { color: "#4ADE80", label: "Green" },
-    { color: "#3B82F6", label: "Blue" },
-    { color: "#F472B6", label: "Pink" },
-  ];
+  }, [isSpinning, spinCount, wheelRotation, prefersReducedMotion, luckyColors, getColorAngle, maxSpins]);
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
@@ -880,7 +918,7 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
               ))}
             </div>
 
-            {!showResult && spinCount < 4 && (
+            {!showResult && spinCount < maxSpins && (
               <motion.div className="text-center">
                 <Button
                   data-testid="button-spin-wheel"
@@ -888,7 +926,7 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
                   disabled={isSpinning}
                   className="bg-white text-purple-700 font-bold px-8 py-3 rounded-full shadow-lg"
                 >
-                  {isSpinning ? "Spinning..." : `Spin ${spinCount + 1} of 4`}
+                  {isSpinning ? "Spinning..." : `Spin ${spinCount + 1} of ${maxSpins}`}
                 </Button>
               </motion.div>
             )}
@@ -903,7 +941,11 @@ function ColorWheelPopup({ forecast, onClose, prefersReducedMotion }: ForecastPo
                 <p className="text-white text-lg font-semibold drop-shadow-md">
                   Your Lucky Colours:
                 </p>
-                <p className="text-yellow-300 text-xl font-bold">Gold, Silver & Blue</p>
+                <p className="text-yellow-300 text-xl font-bold">
+                  {luckyColors.length === 1 
+                    ? luckyColors[0] 
+                    : luckyColors.slice(0, -1).join(", ") + " & " + luckyColors[luckyColors.length - 1]}
+                </p>
               </motion.div>
             )}
           </div>
