@@ -84,7 +84,8 @@ export default function Home() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1 }}
-          className="text-center py-6 px-4 bg-gradient-to-br from-red-200 to-amber-100 dark:from-red-800 dark:to-amber-900 rounded-xl mt-4 border-2 border-red-400 shadow-xl"
+          className="text-center py-6 px-4 rounded-xl mt-4 border-2 border-red-600 shadow-xl"
+          style={{ background: 'linear-gradient(135deg, #fecaca 0%, #fef3c7 100%)' }}
         >
           <div className="flex justify-center gap-1 mb-3">
             {[...Array(5)].map((_, i) => (
