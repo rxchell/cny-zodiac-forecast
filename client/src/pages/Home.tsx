@@ -6,7 +6,6 @@ import FloatingIcons from "@/components/FloatingIcons";
 import VoteSection from "@/components/VoteSection";
 import ShareButton from "@/components/ShareButton";
 import MusicToggle from "@/components/MusicToggle";
-import MouseCityBackground from "@/components/MouseCityBackground";
 import ZodiacSelector from "@/components/ZodiacSelector";
 import { Button } from "@/components/ui/button";
 import { getZodiacForecasts, zodiacAnimals } from "@shared/schema";
@@ -58,8 +57,6 @@ export default function Home() {
 
   return (
     <div className={`min-h-screen relative overflow-hidden ${backgroundGradient} transition-all duration-500`}>
-      {/* Immersive 3D Mouse City Background */}
-      <MouseCityBackground />
 
       <header className="sticky top-0 z-40 bg-gradient-to-r from-red-700/90 to-red-600/90 border-b border-yellow-400/30 backdrop-blur-md">
         <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-2">
