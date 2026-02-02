@@ -14,7 +14,7 @@ import { getZodiacForecasts, zodiacAnimals } from "@shared/schema";
 export default function Home() {
   const [showIntro, setShowIntro] = useState(true);
   const [currentFortune, setCurrentFortune] = useState<string>("");
-  const [selectedAnimal, setSelectedAnimal] = useState("horse"); // Default to Year of the Horse
+  const [selectedAnimal, setSelectedAnimal] = useState("rat"); // Default to Rat
 
   const forecasts = getZodiacForecasts(selectedAnimal);
   const currentAnimal = zodiacAnimals.find(a => a.id === selectedAnimal)!;
