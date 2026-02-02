@@ -1,5 +1,8 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { zodiacAnimals, type ZodiacAnimal } from "@shared/schema";
+import { Star } from "lucide-react";
+import { zodiacAnimals, getZodiacForecasts, type ZodiacAnimal } from "@shared/schema";
+import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 
 interface ZodiacSelectorProps {
   selectedAnimal: string;
@@ -7,19 +10,31 @@ interface ZodiacSelectorProps {
 }
 
 export default function ZodiacSelector({ selectedAnimal, onSelectAnimal }: ZodiacSelectorProps) {
+  const [showRatings, setShowRatings] = useState<string | null>(null);
+
   return (
-    <div className="w-full py-2 px-2 bg-gradient-to-r from-red-800/80 to-red-700/80 backdrop-blur-sm sticky top-[60px] z-30">
-      <div className="flex gap-1 overflow-x-auto pb-1 zodiac-scrollbar">
-        {zodiacAnimals.map((animal) => (
-          <ZodiacButton
-            key={animal.id}
-            animal={animal}
-            isSelected={selectedAnimal === animal.id}
-            onClick={() => onSelectAnimal(animal.id)}
-          />
-        ))}
+    <>
+      <div className="w-full py-2 px-2 bg-gradient-to-r from-red-800/80 to-red-700/80 backdrop-blur-sm sticky top-[60px] z-30">
+        <div className="flex gap-1 overflow-x-auto pb-1 zodiac-scrollbar">
+          {zodiacAnimals.map((animal) => (
+            <ZodiacButton
+              key={animal.id}
+              animal={animal}
+              isSelected={selectedAnimal === animal.id}
+              onClick={() => onSelectAnimal(animal.id)}
+              onShowRatings={() => setShowRatings(animal.id)}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+
+      {showRatings && (
+        <RatingsSummaryDialog 
+          animalId={showRatings} 
+          onClose={() => setShowRatings(null)} 
+        />
+      )}
+    </>
   );
 }
 
@@ -27,26 +42,102 @@ interface ZodiacButtonProps {
   animal: ZodiacAnimal;
   isSelected: boolean;
   onClick: () => void;
+  onShowRatings: () => void;
 }
 
-function ZodiacButton({ animal, isSelected, onClick }: ZodiacButtonProps) {
+function ZodiacButton({ animal, isSelected, onClick, onShowRatings }: ZodiacButtonProps) {
   return (
-    <motion.button
-      data-testid={`button-zodiac-${animal.id}`}
-      onClick={onClick}
-      className={`
-        flex flex-col items-center justify-center min-w-[60px] px-2 py-1.5 rounded-lg
-        shrink-0 hover-elevate active-elevate-2
-        ${isSelected 
-          ? "bg-yellow-400 text-red-900 shadow-lg" 
-          : "bg-white/10 text-yellow-200"
-        }
-      `}
-      whileTap={{ scale: 0.95 }}
-    >
-      <ZodiacIcon animalId={animal.id} className="w-5 h-5" />
-      <span className="text-[10px] font-medium mt-0.5 whitespace-nowrap">{animal.name}</span>
-    </motion.button>
+    <div className="relative flex flex-col items-center shrink-0">
+      <motion.button
+        data-testid={`button-zodiac-${animal.id}`}
+        onClick={onClick}
+        className={`
+          flex flex-col items-center justify-center min-w-[60px] px-2 py-1.5 rounded-lg
+          shrink-0 hover-elevate active-elevate-2
+          ${isSelected 
+            ? "bg-yellow-400 text-red-900 shadow-lg" 
+            : "bg-white/10 text-yellow-200"
+          }
+        `}
+        whileTap={{ scale: 0.95 }}
+      >
+        <ZodiacIcon animalId={animal.id} className="w-5 h-5" />
+        <span className="text-[10px] font-medium mt-0.5 whitespace-nowrap">{animal.name}</span>
+      </motion.button>
+      
+      <motion.button
+        data-testid={`button-ratings-${animal.id}`}
+        onClick={(e) => {
+          e.stopPropagation();
+          onShowRatings();
+        }}
+        className={`
+          absolute -top-1 -right-1 w-5 h-5 rounded-full flex items-center justify-center
+          ${isSelected 
+            ? "bg-red-600 text-yellow-300" 
+            : "bg-yellow-500 text-red-900"
+          }
+          shadow-sm
+        `}
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
+      >
+        <Star className="w-3 h-3" />
+      </motion.button>
+    </div>
+  );
+}
+
+interface RatingsSummaryDialogProps {
+  animalId: string;
+  onClose: () => void;
+}
+
+function RatingsSummaryDialog({ animalId, onClose }: RatingsSummaryDialogProps) {
+  const animal = zodiacAnimals.find(a => a.id === animalId)!;
+  const forecasts = getZodiacForecasts(animalId);
+  
+  const ratingCategories = forecasts.filter(f => f.rating);
+
+  return (
+    <Dialog open onOpenChange={(open) => !open && onClose()}>
+      <DialogContent 
+        data-testid={`popup-ratings-${animalId}`}
+        className="max-w-xs bg-gradient-to-b from-red-700 to-red-800 border-2 border-yellow-500/50 p-0 overflow-hidden"
+      >
+        <DialogTitle className="sr-only">{animal.name} 2026 Ratings Summary</DialogTitle>
+        
+        <div className="p-4">
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <ZodiacIcon animalId={animalId} className="w-8 h-8 text-yellow-400" />
+            <h3 className="text-yellow-400 font-bold text-lg">{animal.name} 2026</h3>
+          </div>
+          
+          <div className="bg-black/20 rounded-lg p-3 mb-3">
+            <div className="flex justify-between text-sm mb-1">
+              <span className="text-yellow-200">Lucky Colours:</span>
+              <span className="text-white font-medium">{animal.luckyColors.join(", ")}</span>
+            </div>
+            <div className="flex justify-between text-sm">
+              <span className="text-yellow-200">Lucky Numbers:</span>
+              <span className="text-white font-medium">{animal.luckyNumbers}</span>
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            {ratingCategories.map((forecast) => (
+              <div 
+                key={forecast.id}
+                className="flex items-center justify-between bg-black/10 rounded-lg px-3 py-2"
+              >
+                <span className="text-white font-medium text-sm">{forecast.title}</span>
+                <span className="text-yellow-300 text-sm tracking-wide">{forecast.rating}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </DialogContent>
+    </Dialog>
   );
 }
 
