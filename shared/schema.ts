@@ -34,6 +34,7 @@ export interface ZodiacForecast {
   color: string;
   prediction: string;
   details: string;
+  rating?: string;
 }
 
 export interface DailyFortune {
@@ -52,7 +53,7 @@ export interface ZodiacAnimal {
 }
 
 export const zodiacAnimals: ZodiacAnimal[] = [
-  { id: "rat", name: "Rat", years: [1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020], element: "Water", luckyColors: ["Blue", "Gold", "Green"], luckyNumbers: "2 & 3" },
+  { id: "rat", name: "Rat", years: [1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020], element: "Water", luckyColors: ["Blue", "Black"], luckyNumbers: "4 & 9" },
   { id: "ox", name: "Ox", years: [1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021], element: "Earth", luckyColors: ["White", "Yellow", "Green"], luckyNumbers: "1 & 4" },
   { id: "tiger", name: "Tiger", years: [1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022], element: "Wood", luckyColors: ["Blue", "Gray", "Orange"], luckyNumbers: "1 & 3" },
   { id: "rabbit", name: "Rabbit", years: [1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023], element: "Wood", luckyColors: ["Red", "Pink", "Purple"], luckyNumbers: "3 & 4" },
@@ -68,16 +69,16 @@ export const zodiacAnimals: ZodiacAnimal[] = [
 
 // Unique forecasts for each zodiac animal based on traditional Chinese astrology
 const animalForecasts: Record<string, {
-  health: { prediction: string; details: string };
-  career: { prediction: string; details: string };
-  wealth: { prediction: string; details: string };
-  love: { prediction: string; details: string };
+  health: { prediction: string; details: string; rating?: string };
+  career: { prediction: string; details: string; rating?: string };
+  wealth: { prediction: string; details: string; rating?: string };
+  love: { prediction: string; details: string; rating?: string };
 }> = {
   rat: {
-    health: { prediction: "Prioritize Checkups", details: "2026 is a challenging 'clash year' with the Horse for Rats. Make health a priority with regular checkups. Consider donating blood or to charity to reduce clash energy. Stress management is essential." },
-    career: { prediction: "Stay Under the Radar", details: "Potential for promotions and increased authority in 2026, but avoid major career changes or risky ventures. Stay humble, work diligently, and focus on steady progress. Communicate clearly with colleagues." },
-    wealth: { prediction: "Budget Carefully", details: "Expect financial fluctuations this Fire Horse year. Put a new budget in place and avoid major investments. Save consciously and prepare for unexpected expenses. Spring may bring challenges." },
-    love: { prediction: "Quality Over Quantity", details: "An up-and-down year for romance. Don't rush into new relationships or make hasty breakup decisions. Focus on quality time. Best love months: April, August, September, January." },
+    health: { prediction: "Balance & Rest", details: "The Fire Horse year carries intense Yang Fire energy — Rats may need extra care with stress levels and physical wellbeing. Balance activity and rest, avoid overwork and long nights.", rating: "★★★☆☆" },
+    career: { prediction: "Challenging Year", details: "Rats typically directly clash with the Horse; career momentum may slow or feel like 'pushing uphill.' Avoid impulsive decisions and high-risk projects. Stay patient and strategic.", rating: "★★★☆☆" },
+    wealth: { prediction: "Guard Savings", details: "Unexpected expenses may appear — guard savings and watch for financial risk. Not the year for major investments or risky ventures. Budget carefully and prepare for fluctuations.", rating: "★★★☆☆" },
+    love: { prediction: "Emotional Balance", details: "Social opportunities exist but emotional balance is key; avoid miscommunication or emotional reaction. Focus on quality connections over quantity. Best months: April, August, September.", rating: "★★★☆☆" },
   },
   ox: {
     health: { prediction: "Balance Work & Rest", details: "2026 requires health caution for Ox. Your endurance is tested - balance work with rest and maintain regular checkups. Don't push yourself too hard. Stomach and digestive health need attention." },

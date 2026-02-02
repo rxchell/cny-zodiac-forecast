@@ -230,6 +230,18 @@ function ForecastPopup({ forecast, onClose, prefersReducedMotion }: ForecastPopu
             >
               {forecast.prediction}
             </motion.p>
+
+            {forecast.rating && (
+              <motion.div
+                data-testid={`popup-rating-${forecast.id}`}
+                className="text-yellow-300 text-2xl text-center mt-3 tracking-wider"
+                initial={{ scale: 0, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                transition={{ delay: 0.35, type: "spring" }}
+              >
+                {forecast.rating}
+              </motion.div>
+            )}
           </div>
 
           <motion.div
