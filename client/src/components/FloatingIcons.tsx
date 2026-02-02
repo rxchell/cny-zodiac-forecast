@@ -13,119 +13,45 @@ import {
   CoinIcon,
 } from "./ZodiacIcons";
 import type { ZodiacForecast } from "@shared/schema";
+import mouseImage from "@assets/mouse_1769993377292.jpg";
 
-// Cute CNY Mouse carrying an icon with walking animation
+// Cute CNY Mouse carrying an icon - uses the uploaded mouse image
 function MouseCarrier({ 
   children, 
-  color = "#8B4513",
+  isLeft = true,
   prefersReducedMotion = false 
 }: { 
   children: React.ReactNode;
-  color?: string;
+  isLeft?: boolean;
   prefersReducedMotion?: boolean;
 }) {
   return (
     <div className="relative flex flex-col items-center">
-      {/* Icon being carried above mouse's head */}
+      {/* Icon floating above mouse */}
       <motion.div 
-        className="relative z-10 mb-[-8px]"
-        animate={prefersReducedMotion ? {} : { y: [0, -3, 0] }}
-        transition={{ duration: 0.6, repeat: Infinity, ease: "easeInOut" }}
+        className="relative z-10 mb-1"
+        animate={prefersReducedMotion ? {} : { y: [0, -4, 0] }}
+        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
       >
         {children}
       </motion.div>
       
-      {/* Mouse body */}
-      <div className="relative w-12 h-10">
-        {/* Mouse ears */}
-        <div 
-          className="absolute -top-2 left-1 w-4 h-4 rounded-full border-2"
-          style={{ backgroundColor: color, borderColor: "#D4A574" }}
-        />
-        <div 
-          className="absolute -top-2 right-1 w-4 h-4 rounded-full border-2"
-          style={{ backgroundColor: color, borderColor: "#D4A574" }}
-        />
-        {/* Inner ears (pink) */}
-        <div className="absolute -top-1 left-2 w-2 h-2 rounded-full bg-pink-300" />
-        <div className="absolute -top-1 right-2 w-2 h-2 rounded-full bg-pink-300" />
-        
-        {/* Mouse head/body */}
-        <div 
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-8 rounded-[50%] border-2"
-          style={{ backgroundColor: color, borderColor: "#A0522D" }}
-        >
-          {/* Eyes */}
-          <div className="absolute top-2 left-2 w-2 h-2 bg-black rounded-full">
-            <div className="absolute top-0 left-0.5 w-1 h-1 bg-white rounded-full" />
-          </div>
-          <div className="absolute top-2 right-2 w-2 h-2 bg-black rounded-full">
-            <div className="absolute top-0 left-0.5 w-1 h-1 bg-white rounded-full" />
-          </div>
-          
-          {/* Nose */}
-          <div className="absolute top-4 left-1/2 -translate-x-1/2 w-2 h-1.5 bg-pink-400 rounded-full" />
-          
-          {/* Whiskers */}
-          <div className="absolute top-4 left-0 w-3 h-[1px] bg-gray-600 -rotate-12 origin-right" />
-          <div className="absolute top-5 left-0 w-3 h-[1px] bg-gray-600 rotate-12 origin-right" />
-          <div className="absolute top-4 right-0 w-3 h-[1px] bg-gray-600 rotate-12 origin-left" />
-          <div className="absolute top-5 right-0 w-3 h-[1px] bg-gray-600 -rotate-12 origin-left" />
-          
-          {/* Happy blush */}
-          <div className="absolute top-3 left-0.5 w-1.5 h-1 bg-pink-300 rounded-full opacity-60" />
-          <div className="absolute top-3 right-0.5 w-1.5 h-1 bg-pink-300 rounded-full opacity-60" />
-        </div>
-        
-        {/* Arms reaching up to carry icon */}
-        <motion.div 
-          className="absolute -top-3 left-2 w-1.5 h-5 rounded-full origin-bottom"
-          style={{ backgroundColor: color }}
-          animate={prefersReducedMotion ? {} : { rotate: [-5, 5, -5] }}
-          transition={{ duration: 0.6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute -top-3 right-2 w-1.5 h-5 rounded-full origin-bottom"
-          style={{ backgroundColor: color }}
-          animate={prefersReducedMotion ? {} : { rotate: [5, -5, 5] }}
-          transition={{ duration: 0.6, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Walking legs */}
-        <motion.div 
-          className="absolute bottom-[-4px] left-3 w-2 h-3 rounded-full origin-top"
-          style={{ backgroundColor: color }}
-          animate={prefersReducedMotion ? {} : { rotate: [-15, 15, -15] }}
-          transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div 
-          className="absolute bottom-[-4px] right-3 w-2 h-3 rounded-full origin-top"
-          style={{ backgroundColor: color }}
-          animate={prefersReducedMotion ? {} : { rotate: [15, -15, 15] }}
-          transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut" }}
-        />
-        
-        {/* Tail */}
-        <motion.div 
-          className="absolute bottom-1 -right-3 w-6 h-1.5 rounded-full origin-left"
-          style={{ backgroundColor: "#D4A574" }}
-          animate={prefersReducedMotion ? {} : { rotate: [-10, 10, -10] }}
-          transition={{ duration: 0.8, repeat: Infinity, ease: "easeInOut" }}
+      {/* Mouse image - cropped to show one mouse */}
+      <div className="relative w-14 h-16 overflow-hidden rounded-lg">
+        <img 
+          src={mouseImage}
+          alt="Cute CNY mouse"
+          className="absolute h-[180%] w-auto max-w-none"
+          style={{
+            left: isLeft ? '0%' : '-100%',
+            top: '-20%',
+            transform: isLeft ? 'none' : 'scaleX(1)',
+          }}
         />
       </div>
     </div>
   );
 }
-
-// Mouse color variations for each aspect
-const mouseColors: Record<string, string> = {
-  "wealth": "#B8860B",      // Golden brown for wealth
-  "career": "#8B4513",      // Classic brown
-  "health": "#A0522D",      // Sienna brown  
-  "love": "#CD853F",        // Peru/tan
-  "lucky-color": "#D2691E", // Chocolate
-  "lucky-number": "#DAA520", // Goldenrod
-};
 
 // 3D Dice face with proper pip layout
 function Dice3DFace({ value }: { value: number }) {
@@ -208,8 +134,7 @@ export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
           const IconComponent = iconComponents[forecast.id] || RedPacketIcon;
           const position = iconPositions[index] || iconPositions[0];
           const drift = driftVariants[index] || driftVariants[0];
-
-          const mouseColor = mouseColors[forecast.id] || "#8B4513";
+          const isLeftMouse = index % 2 === 0; // Alternate between left and right mouse
           
           return (
             <motion.button
@@ -238,8 +163,8 @@ export default function FloatingIcons({ forecasts }: FloatingIconsProps) {
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedForecast(forecast)}
             >
-              <MouseCarrier color={mouseColor} prefersReducedMotion={prefersReducedMotion}>
-                <div className="w-12 h-12 md:w-14 md:h-14 drop-shadow-lg">
+              <MouseCarrier isLeft={isLeftMouse} prefersReducedMotion={prefersReducedMotion}>
+                <div className="w-10 h-10 md:w-12 md:h-12 drop-shadow-lg">
                   <IconComponent className="w-full h-full" />
                 </div>
               </MouseCarrier>

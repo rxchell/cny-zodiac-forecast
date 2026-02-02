@@ -200,15 +200,7 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
                 : '0 0 0 0 rgba(250, 204, 21, 0)'
             }}
             transition={{ duration: 0.6 }}
-          >
-            <motion.div
-              className="absolute -top-1 left-1/2 -translate-x-1/2 bg-yellow-400 text-red-700 px-3 py-1 rounded-full font-bold text-sm shadow-lg"
-              animate={{ y: [0, -5, 0], scale: [1, 1.05, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-            >
-              TAP!
-            </motion.div>
-          </motion.button>
+          />
           
           {/* Right mouse clickable area - over right mouse's red packet */}
           <motion.button
@@ -222,15 +214,7 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
                 : '0 0 0 0 rgba(250, 204, 21, 0)'
             }}
             transition={{ duration: 0.6 }}
-          >
-            <motion.div
-              className="absolute -top-1 left-1/2 -translate-x-1/2 bg-yellow-400 text-red-700 px-3 py-1 rounded-full font-bold text-sm shadow-lg"
-              animate={{ y: [0, -5, 0], scale: [1, 1.05, 1] }}
-              transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }}
-            >
-              TAP!
-            </motion.div>
-          </motion.button>
+          />
         </div>
         
         {/* Glow effect under image */}
