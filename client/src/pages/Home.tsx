@@ -12,18 +12,18 @@ import { Button } from "@/components/ui/button";
 import { getZodiacForecasts, zodiacAnimals } from "@shared/schema";
 
 const animalBackgrounds: Record<string, string> = {
-  rat: "from-slate-800 via-slate-700 to-slate-900",
-  ox: "from-amber-900 via-yellow-800 to-amber-950",
-  tiger: "from-orange-700 via-orange-600 to-amber-800",
-  rabbit: "from-pink-300 via-rose-200 to-pink-400",
-  dragon: "from-yellow-600 via-amber-500 to-red-600",
-  snake: "from-emerald-800 via-green-700 to-teal-900",
-  horse: "from-red-700 via-red-600 to-orange-700",
-  goat: "from-stone-400 via-stone-300 to-amber-200",
-  monkey: "from-amber-600 via-yellow-500 to-orange-500",
-  rooster: "from-red-600 via-orange-500 to-yellow-500",
-  dog: "from-amber-800 via-yellow-700 to-stone-600",
-  pig: "from-pink-400 via-rose-300 to-pink-500",
+  rat: "from-yellow-200 via-yellow-100 to-yellow-200",
+  ox: "from-yellow-200 via-yellow-100 to-yellow-200",
+  tiger: "from-yellow-200 via-yellow-100 to-yellow-200",
+  rabbit: "from-amber-700 via-yellow-700 to-amber-800",
+  dragon: "from-yellow-200 via-yellow-100 to-yellow-200",
+  snake: "from-yellow-200 via-yellow-100 to-yellow-200",
+  horse: "from-yellow-200 via-yellow-100 to-yellow-200",
+  goat: "from-amber-700 via-yellow-700 to-amber-800",
+  monkey: "from-yellow-200 via-yellow-100 to-yellow-200",
+  rooster: "from-amber-700 via-yellow-700 to-amber-800",
+  dog: "from-yellow-200 via-yellow-100 to-yellow-200",
+  pig: "from-yellow-200 via-yellow-100 to-yellow-200",
 };
 
 export default function Home() {
