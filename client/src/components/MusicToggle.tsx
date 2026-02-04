@@ -9,11 +9,13 @@ export default function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
+    // Traditional Chinese New Year music - shaolin percussion and Chinese dragon performance
+    // Source: Archive.org (London Sound Survey) - CC BY-NC 3.0
     audioRef.current = new Audio(
-      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3"
+      "https://archive.org/download/ChineseNewYear_224/ChineseNewYear.mp3"
     );
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.3;
+    audioRef.current.volume = 0.4;
 
     return () => {
       if (audioRef.current) {
