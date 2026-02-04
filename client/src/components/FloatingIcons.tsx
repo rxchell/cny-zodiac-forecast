@@ -435,13 +435,14 @@ function Dice3DCube({
   const hasStartedRef = useRef(false);
 
   // Rotation needed to show each face (1-6 on a standard die)
+  // Face positions: Front=1, Back=6, Right=2, Left=5, Top=3, Bottom=4
   const faceRotations: Record<number, { x: number; y: number }> = {
-    1: { x: 0, y: 0 },
-    2: { x: 0, y: 90 },
-    3: { x: -90, y: 0 },
-    4: { x: 90, y: 0 },
-    5: { x: 0, y: -90 },
-    6: { x: 180, y: 0 },
+    1: { x: 0, y: 0 },       // Front face - no rotation needed
+    2: { x: 0, y: -90 },     // Right face - rotate cube counter-clockwise to show right
+    3: { x: -90, y: 0 },     // Top face - tilt cube forward to show top
+    4: { x: 90, y: 0 },      // Bottom face - tilt cube backward to show bottom
+    5: { x: 0, y: 90 },      // Left face - rotate cube clockwise to show left
+    6: { x: 0, y: 180 },     // Back face - rotate cube 180° around Y to show back
   };
 
   useEffect(() => {
