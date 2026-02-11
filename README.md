@@ -1,6 +1,6 @@
 # 2026 Year of the Fire Horse - CNY Zodiac Forecast
 
-A mobile-first, interactive Chinese New Year zodiac forecast website celebrating the Year of the Fire Horse (2026). Experience personalized fortune readings with stunning animated backgrounds, playful interactions, and traditional CNY aesthetics.
+A mobile-first, interactive Chinese New Year zodiac forecast website celebrating the Year of the Fire Horse (2026). Experience personalized fortune readings with stunning animated backgrounds, playful interactions, sound effects, and traditional CNY aesthetics.
 
 ## Live Demo
 
@@ -13,7 +13,7 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 - **12 Chinese Zodiac Forecasts** - Unique 2026 Fire Horse year predictions for each zodiac animal
 - **Detailed Aspect Ratings** - Star ratings (1-5) for Health, Career, Love, and Wealth
 - **Lucky Colors & Numbers** - Personalized lucky attributes for each animal
-- **Ratings Summary Popup** - Quick-view star button on each animal shows all ratings at a glance
+- **Ratings Summary Popup** - Quick-view star button on each animal shows all ratings, lucky colors/numbers, and prediction text at a glance
 
 ### Zodiac Animals & Their 2026 Outlook
 
@@ -34,7 +34,7 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 
 ### Animated City Backgrounds
 
-Each zodiac animal has its own themed animated scene:
+Each zodiac animal has its own themed animated scene powered by Framer Motion:
 
 - **Rat** - Lantern Alley with swaying red lanterns and scurrying rat
 - **Ox** - Spring Fields with golden rice waves
@@ -51,23 +51,33 @@ Each zodiac animal has its own themed animated scene:
 
 ### Interactive Elements
 
-- **Intro Screen** - Animated welcome screen with coin spray effect and Easter egg (tap 5 times)
-- **Zodiac Selector** - Horizontal scrollable picker with cute animal icons
-- **Star Rating Buttons** - Quick summary popup for each animal's 2026 outlook
-- **Floating Forecast Icons** - Tap to reveal detailed predictions for each life category
-- **Daily Fortune** - Treasure chest reveals your daily fortune message
-- **Dice Roll Game** - Roll for lucky numbers
+- **Intro Screen** - Animated welcome screen with coin spray effect and Easter egg (tap the rat 5 times for a secret message)
+- **Zodiac Selector** - Horizontal scrollable picker with cute animal icons and star rating buttons
+- **Floating Forecast Icons** - Tap CNY-themed icons (red packets, gold ingots, jade leaves, etc.) to reveal detailed predictions for each life category
+- **Zodiac Animal Carriers** - Animated zodiac characters deliver each forecast icon
+- **Daily Fortune** - Treasure chest reveals your daily fortune message with lucky item and lucky time
+- **Dice Roll Game** - Roll 3D dice for lucky numbers 1-6; numbers 7-9 use a number roller
 - **Color Wheel** - Spin to discover your lucky color
-- **Vote Section** - Cast your vote with confetti celebration
-- **Share Button** - Share via native share, WhatsApp, email, or copy link (CNY themed)
-- **Music Toggle** - Background CNY music control
+- **Vote Section** - Cast your "Yes" vote for a "HORSEH LIAO!" celebration with galloping CNY horse image, confetti, and victory music; "No" vote plays a funny retro lose sound
+- **Share Button** - CNY-themed share dialog with native share, WhatsApp, email, and copy link options
+- **Music Toggle** - Background CNY guzheng music auto-plays from the intro screen, user can mute/unmute via header toggle
+
+### Audio System
+
+- **Background Music** - CNY guzheng music starts very softly on the intro/landing page (volume 0.02), increases slightly on the main forecast page (volume 0.04), and uses a shared audio instance so music continues seamlessly between screens
+- **Coin Sound Effects** - Coin spill sounds play on each intro screen rat tap (volume 0.65)
+- **Victory Music** - Custom celebration music plays when voting "Yes", automatically mutes background music during playback and resumes it after the victory clip ends
+- **Lose Sound** - Funny retro video game lose sound plays for 1.5 seconds on each "No" vote tap (volume 0.5)
 
 ### Design Features
 
-- **CNY Theme** - Red and gold color palette throughout
-- **Mobile-First** - Optimized for touch interactions
+- **CNY Theme** - Immersive red and gold color palette throughout
+- **Mobile-First** - Optimized for touch interactions across all screen sizes (iPhone SE to desktop)
+- **Responsive Layout** - Floating icons container: 400px on mobile, 450px on tablet+
 - **2-Second Toasts** - Quick, unobtrusive notifications
-- **Reduced Motion Support** - Respects user accessibility preferences
+- **Reduced Motion Support** - Respects `prefers-reduced-motion` accessibility setting
+- **Rounded Cards** - Consistent `rounded-md` card styling
+- **Image Preloading** - Horse image and audio files are preloaded to prevent lag during animations
 
 ## Tech Stack
 
@@ -75,50 +85,84 @@ Each zodiac animal has its own themed animated scene:
 - **React 18** with TypeScript
 - **Vite** - Build tool and dev server
 - **Tailwind CSS** - Utility-first styling
-- **shadcn/ui** - Component library
-- **Framer Motion** - Animations and transitions
-- **Wouter** - Lightweight routing
-- **TanStack Query** - Server state management
+- **shadcn/ui** - Radix-based component library
+- **Framer Motion** - Animations, transitions, and gesture handling
+- **Wouter** - Lightweight client-side routing
+- **TanStack Query v5** - Server state management and caching
+- **Lucide React** - Icon library
+- **Web Audio API** - Coin sound effects and audio management
 
 ### Backend
 - **Express 5** - Node.js server framework
-- **TypeScript** - Type safety
-- **In-Memory Storage** - No database required (optional PostgreSQL support)
+- **TypeScript** - Full type safety
+- **In-Memory Storage** - No database required for core functionality (optional PostgreSQL support via Drizzle ORM)
+- **Zod** - Request body validation
+
+### Deployment
+- **Replit** - Primary hosting with one-click publish
+- **Vercel** - Supported via serverless API functions (`api/` directory) and `vercel.json` config
 
 ## Project Structure
 
 ```
 ├── client/
+│   ├── index.html                            # Entry HTML with meta tags & Google Fonts
 │   ├── src/
+│   │   ├── App.tsx                           # Root component with routing
+│   │   ├── main.tsx                          # React entry point
+│   │   ├── index.css                         # Global styles & Tailwind config
 │   │   ├── components/
-│   │   │   ├── AnimatedBackground.tsx  # Themed city backgrounds per animal
-│   │   │   ├── FloatingIcons.tsx       # Forecast icons and popups
-│   │   │   ├── IntroScreen.tsx         # Welcome animation
-│   │   │   ├── MusicToggle.tsx         # Audio controls
-│   │   │   ├── ShareButton.tsx         # Social sharing (CNY themed)
-│   │   │   ├── VoteSection.tsx         # Voting feature
-│   │   │   └── ZodiacSelector.tsx      # Animal picker with ratings
-│   │   ├── components/ui/
-│   │   │   └── toaster.tsx             # CNY themed notifications
-│   │   ├── pages/
-│   │   │   └── Home.tsx                # Main page
-│   │   └── lib/
-│   │       └── queryClient.ts          # API configuration
+│   │   │   ├── AnimatedBackground.tsx        # 12 themed city backgrounds per animal
+│   │   │   ├── DailyFortune.tsx              # Treasure chest daily fortune reveal
+│   │   │   ├── FloatingIcons.tsx             # Forecast icons, popups, dice, color wheel
+│   │   │   ├── IntroScreen.tsx               # Welcome animation with coin spray
+│   │   │   ├── MouseCityBackground.tsx       # Rat-specific background scene
+│   │   │   ├── MusicToggle.tsx               # Audio controls & shared audio instance
+│   │   │   ├── ShareButton.tsx               # CNY-themed social sharing dialog
+│   │   │   ├── VoteSection.tsx               # Voting with horse celebration
+│   │   │   ├── ZodiacAnimalCarrier.tsx       # Animated zodiac character carriers
+│   │   │   ├── ZodiacCard.tsx                # Individual zodiac card component
+│   │   │   ├── ZodiacIcons.tsx               # Custom SVG CNY icons
+│   │   │   ├── ZodiacSelector.tsx            # Horizontal animal picker with ratings
+│   │   │   └── ui/                           # shadcn/ui primitives
+│   │   ├── hooks/
+│   │   │   └── use-toast.ts                  # Toast notification hook
+│   │   ├── lib/
+│   │   │   ├── queryClient.ts                # TanStack Query configuration
+│   │   │   └── utils.ts                      # Utility functions
+│   │   └── pages/
+│   │       ├── Home.tsx                      # Main page
+│   │       └── not-found.tsx                 # 404 page
 ├── server/
-│   ├── index.ts                        # Express server
-│   ├── routes.ts                       # API endpoints
-│   └── storage.ts                      # In-memory data layer
+│   ├── index.ts                              # Express app setup and middleware
+│   ├── routes.ts                             # API route definitions
+│   ├── storage.ts                            # In-memory data layer
+│   ├── vite.ts                               # Vite dev server integration
+│   └── static.ts                             # Production static file serving
 ├── shared/
-│   └── schema.ts                       # Types, zodiac data & forecasts
-└── public/
-    └── audio/                          # Background music
+│   └── schema.ts                             # Types, zodiac data, forecasts & validation
+├── api/                                      # Vercel serverless functions
+│   ├── votes.ts                              # GET/POST /api/votes
+│   └── daily-fortune.ts                      # GET /api/daily-fortune
+├── attached_assets/                          # Images, audio, and design reference files
+│   ├── mouse_1769993377292.jpg               # Rat character image
+│   ├── horse_cny_1770793678138.png           # CNY horse for vote celebration
+│   ├── freesound_community-coins-spill-*.mp3 # Coin spill sound effect
+│   ├── freesound_community-*lose*.mp3        # Funny lose sound for "No" vote
+│   └── New_Recording_12_*.mp3                # Victory celebration music for "Yes" vote
+├── vercel.json                               # Vercel deployment configuration
+├── vite.config.ts                            # Vite build configuration with aliases
+├── tailwind.config.ts                        # Tailwind CSS configuration
+├── tsconfig.json                             # TypeScript configuration
+├── drizzle.config.ts                         # Drizzle ORM configuration
+└── package.json                              # Dependencies and scripts
 ```
 
 ## Getting Started
 
 ### Prerequisites
 - Node.js 18+
-- npm or yarn
+- npm
 
 ### Installation
 
@@ -145,14 +189,45 @@ npm run dev
 | Variable | Description | Required |
 |----------|-------------|----------|
 | `SESSION_SECRET` | Session encryption key | Yes |
-| `DATABASE_URL` | PostgreSQL connection string | No (uses in-memory) |
+| `DATABASE_URL` | PostgreSQL connection string | No (uses in-memory storage) |
+
+## API Endpoints
+
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/votes` | GET | Get current vote counts (`{ yesVotes, noVotes }`) |
+| `/api/votes` | POST | Submit a vote (`{ vote: "yes" | "no" }`) |
+| `/api/daily-fortune` | GET | Get daily fortune with optional `?animal=` query param |
+
+### Daily Fortune Response
+
+```json
+{
+  "message": "Quick thinking brings unexpected rewards today!",
+  "luckyItem": "Gold Coin",
+  "luckyTime": "8:08 AM"
+}
+```
 
 ## Deployment
 
 ### On Replit
 The app is configured for one-click deployment on Replit. Click the "Publish" button to deploy.
 
+### On Vercel
+
+1. Push your code to a GitHub repository
+2. Import the project in [Vercel](https://vercel.com)
+3. Vercel will automatically detect the `vercel.json` config:
+   - **Build Command**: `npx vite build --config vite.config.ts`
+   - **Output Directory**: `dist/public`
+   - Serverless API functions in `api/` directory are deployed automatically
+4. Deploy
+
+Note: Votes use in-memory storage and will reset on serverless cold starts. For persistent votes, connect a PostgreSQL database.
+
 ### Other Platforms
+
 1. Build the production bundle:
 ```bash
 npm run build
@@ -165,26 +240,21 @@ npm start
 
 The app runs on port 5000 by default.
 
-## API Endpoints
-
-| Endpoint | Method | Description |
-|----------|--------|-------------|
-| `/api/fortune` | GET | Get daily fortune based on date seed |
-| `/api/votes` | GET | Get current vote counts |
-| `/api/votes` | POST | Submit a vote |
-
 ## Accessibility
 
 - Full keyboard navigation support
-- Screen reader compatible with ARIA labels
-- Respects `prefers-reduced-motion` for animations
+- Screen reader compatible with ARIA labels and `data-testid` attributes
+- Respects `prefers-reduced-motion` for all animations
 - High contrast text on all backgrounds
+- Touch-friendly targets sized for mobile
 
 ## Credits
 
 - Zodiac predictions based on traditional Chinese astrology for Fire Horse year
 - Animated backgrounds inspired by traditional CNY scenes
-- Sound effects and music from royalty-free sources
+- Background music: Chinese New Year song (guzheng) from Internet Archive
+- Coin sound effects from Freesound community
+- Horse image: CNY-themed horse illustration
 
 ## License
 
