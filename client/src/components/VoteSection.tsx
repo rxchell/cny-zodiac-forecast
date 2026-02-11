@@ -146,7 +146,7 @@ export default function VoteSection() {
           >
             <div className="relative mb-4 overflow-visible">
               <motion.div
-                initial={{ x: "-120%", opacity: 0 }}
+                initial={{ x: "120%", opacity: 0 }}
                 animate={{ x: "0%", opacity: 1 }}
                 transition={{ duration: 0.8, type: "spring", stiffness: 60, damping: 14 }}
                 className="flex justify-center"
