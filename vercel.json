@@ -1,15 +1,11 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
+  "buildCommand": "npx vite build --config vite.config.ts",
+  "outputDirectory": "dist/public",
   "framework": null,
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/" }
-  ],
-  "functions": {
-    "dist/index.cjs": {
-      "runtime": "nodejs20.x"
-    }
-  }
+    { "source": "/api/votes", "destination": "/api/votes" },
+    { "source": "/api/daily-fortune", "destination": "/api/daily-fortune" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
 }
