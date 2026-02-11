@@ -5,59 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useQuery, useMutation } from "@tanstack/react-query";
-
-function GallopingHorse({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 120 80" className={className} fill="currentColor">
-      <path d="M85 20 Q90 10 95 12 L98 15 Q96 18 92 20 Z" />
-      <ellipse cx="90" cy="18" rx="3" ry="2" />
-      <circle cx="93" cy="15" r="1" fill="white" />
-      <path d="M80 22 Q75 20 70 25 Q60 30 55 28 Q50 26 48 30 Q45 35 50 38 Q55 40 60 38 Q65 36 70 38 Q75 40 80 38 Q85 36 88 30 Q90 25 85 22 Z" />
-      <path d="M78 18 Q82 10 86 14" stroke="currentColor" strokeWidth="2" fill="none" />
-      <motion.g
-        animate={{ rotate: [0, -30, 20, -25, 0] }}
-        transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut" }}
-        style={{ transformOrigin: "55px 38px" }}
-      >
-        <path d="M55 38 Q50 50 45 58 Q43 62 46 63" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
-      </motion.g>
-      <motion.g
-        animate={{ rotate: [0, 25, -20, 30, 0] }}
-        transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut", delay: 0.1 }}
-        style={{ transformOrigin: "62px 38px" }}
-      >
-        <path d="M62 38 Q58 48 55 55 Q53 60 56 61" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
-      </motion.g>
-      <motion.g
-        animate={{ rotate: [0, 30, -25, 20, 0] }}
-        transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut", delay: 0.05 }}
-        style={{ transformOrigin: "75px 38px" }}
-      >
-        <path d="M75 38 Q78 50 82 58 Q84 62 81 63" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
-      </motion.g>
-      <motion.g
-        animate={{ rotate: [0, -25, 30, -20, 0] }}
-        transition={{ duration: 0.4, repeat: Infinity, ease: "easeInOut", delay: 0.15 }}
-        style={{ transformOrigin: "80px 38px" }}
-      >
-        <path d="M80 38 Q84 48 88 55 Q90 60 87 61" stroke="currentColor" strokeWidth="3" fill="none" strokeLinecap="round" />
-      </motion.g>
-      <motion.g
-        animate={{ rotate: [0, 8, -5, 6, 0] }}
-        transition={{ duration: 0.6, repeat: Infinity, ease: "easeInOut" }}
-        style={{ transformOrigin: "48px 28px" }}
-      >
-        <path
-          d="M48 28 Q40 22 35 25 Q30 28 25 24 Q20 20 18 24"
-          stroke="currentColor"
-          strokeWidth="2.5"
-          fill="none"
-          strokeLinecap="round"
-        />
-      </motion.g>
-    </svg>
-  );
-}
+import horseImg from "@assets/image_1770793046635.png";
 
 function playVictoryFanfare() {
   try {
@@ -194,18 +142,39 @@ export default function VoteSection() {
             animate={{ scale: 1 }}
             className="text-center relative overflow-visible"
           >
-            <div className="relative mb-4">
+            <div className="relative mb-4 overflow-visible">
               <motion.div
-                initial={{ x: "-100%", opacity: 0 }}
+                initial={{ x: "-120%", opacity: 0 }}
                 animate={{ x: "0%", opacity: 1 }}
-                transition={{ duration: 0.6, type: "spring", stiffness: 80, damping: 12 }}
+                transition={{ duration: 0.8, type: "spring", stiffness: 60, damping: 14 }}
                 className="flex justify-center"
               >
                 <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 0.5, repeat: Infinity, ease: "easeInOut" }}
+                  animate={{
+                    y: [0, -12, 0, -8, 0],
+                    rotate: [0, -3, 0, 2, 0],
+                  }}
+                  transition={{
+                    duration: 0.6,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
                 >
-                  <GallopingHorse className="w-28 h-20 text-red-700 dark:text-red-400 drop-shadow-lg" />
+                  <motion.img
+                    src={horseImg}
+                    alt="Galloping CNY Horse"
+                    className="w-32 h-32 object-contain drop-shadow-xl"
+                    data-testid="img-galloping-horse"
+                    animate={{
+                      scaleX: [1, 1.03, 1, 0.97, 1],
+                      scaleY: [1, 0.97, 1, 1.03, 1],
+                    }}
+                    transition={{
+                      duration: 0.3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
                 </motion.div>
               </motion.div>
             </div>
