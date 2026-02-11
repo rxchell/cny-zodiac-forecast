@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import horseImg from "@assets/image_1770793046635.png";
+import horseImg from "@assets/horse_cny_1770793678138.png";
 
 function playVictoryFanfare() {
   try {
