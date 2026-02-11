@@ -6,6 +6,7 @@ import { Card } from "@/components/ui/card";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import horseImg from "@assets/horse_cny_1770793678138.png";
+import loseSoundSrc from "@assets/freesound_community-080047_lose_funny_retro_video-game-80925_1770793766717.mp3";
 
 function playVictoryFanfare() {
   try {
@@ -55,9 +56,7 @@ export default function VoteSection() {
   });
 
   useEffect(() => {
-    audioRef.current = new Audio(
-      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
-    );
+    audioRef.current = new Audio(loseSoundSrc);
     audioRef.current.volume = 0.5;
 
     return () => {
@@ -83,7 +82,7 @@ export default function VoteSection() {
       audioRef.current.play().catch(() => {});
       setTimeout(() => {
         audioRef.current?.pause();
-      }, 2000);
+      }, 1500);
     }
   };
 
