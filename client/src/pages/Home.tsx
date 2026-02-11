@@ -62,7 +62,7 @@ export default function Home() {
           
           <div className="flex items-center gap-2">
             <ShareButton fortune={currentFortune} />
-            <MusicToggle />
+            <MusicToggle autoPlay />
           </div>
         </div>
       </header>

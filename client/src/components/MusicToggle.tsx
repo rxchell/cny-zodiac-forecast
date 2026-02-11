@@ -3,14 +3,16 @@ import { motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export default function MusicToggle() {
+interface MusicToggleProps {
+  autoPlay?: boolean;
+}
+
+export default function MusicToggle({ autoPlay = false }: MusicToggleProps) {
   const [isPlaying, setIsPlaying] = useState(false);
-  const [hasInteracted, setHasInteracted] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const hasAutoPlayedRef = useRef(false);
 
   useEffect(() => {
-    // Traditional Chinese New Year music - shaolin percussion and Chinese dragon performance
-    // Source: Archive.org (London Sound Survey) - CC BY-NC 3.0
     audioRef.current = new Audio(
       "https://archive.org/download/ChineseNewYear_224/ChineseNewYear.mp3"
     );
@@ -25,18 +27,21 @@ export default function MusicToggle() {
     };
   }, []);
 
-  const toggleMusic = () => {
-    if (!hasInteracted) {
-      setHasInteracted(true);
+  useEffect(() => {
+    if (autoPlay && !hasAutoPlayedRef.current && audioRef.current) {
+      hasAutoPlayedRef.current = true;
+      audioRef.current.play().then(() => {
+        setIsPlaying(true);
+      }).catch(() => {});
     }
+  }, [autoPlay]);
 
+  const toggleMusic = () => {
     if (audioRef.current) {
       if (isPlaying) {
         audioRef.current.pause();
       } else {
-        audioRef.current.play().catch(() => {
-          console.log("Audio playback failed");
-        });
+        audioRef.current.play().catch(() => {});
       }
       setIsPlaying(!isPlaying);
     }
