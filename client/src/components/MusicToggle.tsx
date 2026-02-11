@@ -3,38 +3,49 @@ import { motion } from "framer-motion";
 import { Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-interface MusicToggleProps {
-  autoPlay?: boolean;
+const MUSIC_URL = "https://archive.org/download/ChineseNewYearSong/CnySong1.mp3";
+
+let sharedAudio: HTMLAudioElement | null = null;
+
+export function getSharedAudio(): HTMLAudioElement {
+  if (!sharedAudio) {
+    sharedAudio = new Audio(MUSIC_URL);
+    sharedAudio.loop = true;
+    sharedAudio.volume = 0.02;
+  }
+  return sharedAudio;
 }
 
-export default function MusicToggle({ autoPlay = false }: MusicToggleProps) {
+interface MusicToggleProps {
+  autoPlay?: boolean;
+  volume?: number;
+}
+
+export default function MusicToggle({ autoPlay = false, volume = 0.04 }: MusicToggleProps) {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const hasAutoPlayedRef = useRef(false);
 
   useEffect(() => {
-    audioRef.current = new Audio(
-      "https://archive.org/download/ChineseNewYearSong/CnySong1.mp3"
-    );
-    audioRef.current.loop = true;
-    audioRef.current.volume = 0.08;
+    audioRef.current = getSharedAudio();
+    audioRef.current.volume = volume;
 
-    return () => {
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-    };
-  }, []);
+    if (audioRef.current && !audioRef.current.paused) {
+      setIsPlaying(true);
+    }
+
+    return () => {};
+  }, [volume]);
 
   useEffect(() => {
     if (autoPlay && !hasAutoPlayedRef.current && audioRef.current) {
       hasAutoPlayedRef.current = true;
+      audioRef.current.volume = volume;
       audioRef.current.play().then(() => {
         setIsPlaying(true);
       }).catch(() => {});
     }
-  }, [autoPlay]);
+  }, [autoPlay, volume]);
 
   const toggleMusic = () => {
     if (audioRef.current) {

@@ -1,8 +1,9 @@
-import { useState, useCallback, useRef } from "react";
+import { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star } from "lucide-react";
 import mouseImage from "@assets/mouse_1769993377292.jpg";
 import coinSpillSrc from "@assets/freesound_community-coins-spill-62512_1770792185729.mp3";
+import { getSharedAudio } from "./MusicToggle";
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -33,6 +34,12 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
     audio.volume = 0.65;
     coinAudioRef.current = audio;
   }
+
+  useEffect(() => {
+    const music = getSharedAudio();
+    music.volume = 0.02;
+    music.play().catch(() => {});
+  }, []);
 
   const spawnCoinsFromRedPacket = useCallback((side: 'left' | 'right', tapNumber: number) => {
     const newCoins: Coin[] = [];
