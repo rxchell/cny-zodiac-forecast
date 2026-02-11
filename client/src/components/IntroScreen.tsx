@@ -2,40 +2,7 @@ import { useState, useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star } from "lucide-react";
 import mouseImage from "@assets/mouse_1769993377292.jpg";
-
-function playCoinSound(coinCount: number) {
-  try {
-    const ctx = new AudioContext();
-    const numSounds = Math.min(coinCount, 8);
-
-    for (let i = 0; i < numSounds; i++) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      const filter = ctx.createBiquadFilter();
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      filter.type = "highpass";
-      filter.frequency.value = 2000 + Math.random() * 3000;
-
-      osc.type = "sine";
-      const baseFreq = 3000 + Math.random() * 2000;
-      osc.frequency.setValueAtTime(baseFreq, ctx.currentTime + i * 0.04);
-      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.5, ctx.currentTime + i * 0.04 + 0.15);
-
-      const startTime = ctx.currentTime + i * 0.04;
-      gain.gain.setValueAtTime(0.06, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.15);
-
-      osc.start(startTime);
-      osc.stop(startTime + 0.15);
-    }
-
-    setTimeout(() => ctx.close().catch(() => {}), 2000);
-  } catch (e) {}
-}
+import coinSpillSrc from "@assets/freesound_community-coins-spill-62512_1770792185729.mp3";
 
 interface IntroScreenProps {
   onComplete: () => void;
@@ -59,6 +26,13 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [lastTappedSide, setLastTappedSide] = useState<'left' | 'right'>('left');
   const containerRef = useRef<HTMLDivElement>(null);
+  const coinAudioRef = useRef<HTMLAudioElement | null>(null);
+
+  if (!coinAudioRef.current) {
+    const audio = new Audio(coinSpillSrc);
+    audio.volume = 0.5;
+    coinAudioRef.current = audio;
+  }
 
   const spawnCoinsFromRedPacket = useCallback((side: 'left' | 'right', tapNumber: number) => {
     const newCoins: Coin[] = [];
@@ -99,8 +73,16 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
     setLastTappedSide(side);
     spawnCoinsFromRedPacket(side, newCount);
 
-    const coinCounts = [12, 25, 40];
-    playCoinSound(coinCounts[Math.min(newCount - 1, 2)]);
+    if (coinAudioRef.current) {
+      coinAudioRef.current.currentTime = 0;
+      coinAudioRef.current.play().catch(() => {});
+      const clipDuration = [800, 1200, 1500][Math.min(newCount - 1, 2)];
+      setTimeout(() => {
+        if (coinAudioRef.current) {
+          coinAudioRef.current.pause();
+        }
+      }, clipDuration);
+    }
 
     if (newCount >= 5 && !showSecretMessage) {
       setShowSecretMessage(true);
