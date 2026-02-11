@@ -30,7 +30,7 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
 
   if (!coinAudioRef.current) {
     const audio = new Audio(coinSpillSrc);
-    audio.volume = 0.5;
+    audio.volume = 0.65;
     coinAudioRef.current = audio;
   }
 

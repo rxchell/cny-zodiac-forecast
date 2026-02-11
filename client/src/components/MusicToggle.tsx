@@ -17,7 +17,7 @@ export default function MusicToggle({ autoPlay = false }: MusicToggleProps) {
       "https://archive.org/download/ChineseNewYearSong/CnySong1.mp3"
     );
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.15;
+    audioRef.current.volume = 0.08;
 
     return () => {
       if (audioRef.current) {
