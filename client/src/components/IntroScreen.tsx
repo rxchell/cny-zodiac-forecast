@@ -3,6 +3,40 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Star } from "lucide-react";
 import mouseImage from "@assets/mouse_1769993377292.jpg";
 
+function playCoinSound(coinCount: number) {
+  try {
+    const ctx = new AudioContext();
+    const numSounds = Math.min(coinCount, 8);
+
+    for (let i = 0; i < numSounds; i++) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      filter.type = "highpass";
+      filter.frequency.value = 2000 + Math.random() * 3000;
+
+      osc.type = "sine";
+      const baseFreq = 3000 + Math.random() * 2000;
+      osc.frequency.setValueAtTime(baseFreq, ctx.currentTime + i * 0.04);
+      osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.5, ctx.currentTime + i * 0.04 + 0.15);
+
+      const startTime = ctx.currentTime + i * 0.04;
+      gain.gain.setValueAtTime(0.06, startTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.15);
+
+      osc.start(startTime);
+      osc.stop(startTime + 0.15);
+    }
+
+    setTimeout(() => ctx.close().catch(() => {}), 2000);
+  } catch (e) {}
+}
+
 interface IntroScreenProps {
   onComplete: () => void;
 }
@@ -64,6 +98,9 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
     setTapCount(newCount);
     setLastTappedSide(side);
     spawnCoinsFromRedPacket(side, newCount);
+
+    const coinCounts = [12, 25, 40];
+    playCoinSound(coinCounts[Math.min(newCount - 1, 2)]);
 
     if (newCount >= 5 && !showSecretMessage) {
       setShowSecretMessage(true);

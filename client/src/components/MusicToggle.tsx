@@ -14,10 +14,10 @@ export default function MusicToggle({ autoPlay = false }: MusicToggleProps) {
 
   useEffect(() => {
     audioRef.current = new Audio(
-      "https://archive.org/download/ChineseNewYear_224/ChineseNewYear.mp3"
+      "https://archive.org/download/ChineseNewYearSong/CnySong1.mp3"
     );
     audioRef.current.loop = true;
-    audioRef.current.volume = 0.4;
+    audioRef.current.volume = 0.15;
 
     return () => {
       if (audioRef.current) {

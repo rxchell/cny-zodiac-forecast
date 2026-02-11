@@ -50,7 +50,9 @@ The backend uses a simple layered structure:
 3. **Daily Fortune**: Seed-based daily fortune generator for consistent daily predictions
 4. **Vote System**: Humorous voting interaction with confetti animations
 5. **Share Button**: Native share API integration with clipboard fallback
-6. **Music Toggle**: Background music control with auto-mute on load
+6. **Music Toggle**: Melodic CNY background music (guzheng) auto-plays after intro, user can mute/unmute via header toggle
+7. **Coin Sound Effects**: Web Audio API coin clinking sounds on each intro screen rat tap
+8. **HORSEH LIAO! Celebration**: Galloping horse animation + "HORSEH LIAO!" text + victory fanfare on Yes vote
 
 ## External Dependencies
 
