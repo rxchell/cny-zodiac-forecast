@@ -7,40 +7,15 @@ import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useQuery, useMutation } from "@tanstack/react-query";
 import horseImg from "@assets/horse_cny_1770793678138.png";
 import loseSoundSrc from "@assets/freesound_community-080047_lose_funny_retro_video-game-80925_1770793766717.mp3";
-
-function playVictoryFanfare() {
-  try {
-    const ctx = new AudioContext();
-    const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
-    const durations = [0.15, 0.15, 0.15, 0.3, 0.15, 0.4];
-
-    let startTime = ctx.currentTime;
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.type = "square";
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.08, startTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, startTime + durations[i]);
-
-      osc.start(startTime);
-      osc.stop(startTime + durations[i]);
-      startTime += durations[i];
-    });
-
-    const totalDuration = durations.reduce((a, b) => a + b, 0);
-    setTimeout(() => ctx.close().catch(() => {}), (totalDuration + 1) * 1000);
-  } catch (e) {}
-}
+import victorySrc from "@assets/New_Recording_12_1770816724058.mp3";
+import { getSharedAudio } from "./MusicToggle";
 
 export default function VoteSection() {
   const [noClickCount, setNoClickCount] = useState(0);
   const [hasVoted, setHasVoted] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const victoryAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const { data: voteData } = useQuery<{ yesVotes: number; noVotes: number }>({
     queryKey: ["/api/votes"],
@@ -62,10 +37,17 @@ export default function VoteSection() {
     audioRef.current = new Audio(loseSoundSrc);
     audioRef.current.volume = 0.5;
 
+    victoryAudioRef.current = new Audio(victorySrc);
+    victoryAudioRef.current.volume = 0.7;
+
     return () => {
       if (audioRef.current) {
         audioRef.current.pause();
         audioRef.current = null;
+      }
+      if (victoryAudioRef.current) {
+        victoryAudioRef.current.pause();
+        victoryAudioRef.current = null;
       }
     };
   }, []);
@@ -73,9 +55,25 @@ export default function VoteSection() {
   const handleYesClick = () => {
     setHasVoted(true);
     setShowConfetti(true);
-    playVictoryFanfare();
     voteMutation.mutate("yes");
     setTimeout(() => setShowConfetti(false), 4000);
+
+    const bgMusic = getSharedAudio();
+    const wasBgPlaying = !bgMusic.paused;
+    if (wasBgPlaying) {
+      bgMusic.pause();
+    }
+
+    if (victoryAudioRef.current) {
+      victoryAudioRef.current.currentTime = 0;
+      victoryAudioRef.current.play().catch(() => {});
+
+      victoryAudioRef.current.onended = () => {
+        if (wasBgPlaying) {
+          bgMusic.play().catch(() => {});
+        }
+      };
+    }
   };
 
   const handleNoClick = () => {
