@@ -56,6 +56,9 @@ export default function VoteSection() {
   });
 
   useEffect(() => {
+    const img = new Image();
+    img.src = horseImg;
+
     audioRef.current = new Audio(loseSoundSrc);
     audioRef.current.volume = 0.5;
 
