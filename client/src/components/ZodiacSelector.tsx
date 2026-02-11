@@ -96,7 +96,9 @@ interface RatingsSummaryDialogProps {
 function RatingsSummaryDialog({ animalId, onClose }: RatingsSummaryDialogProps) {
   const animal = zodiacAnimals.find(a => a.id === animalId)!;
   const forecasts = getZodiacForecasts(animalId);
-  
+
+  const luckyColorForecast = forecasts.find(f => f.id === "lucky-color");
+  const luckyNumberForecast = forecasts.find(f => f.id === "lucky-number");
   const ratingCategories = forecasts.filter(f => f.rating);
 
   return (
@@ -116,11 +118,11 @@ function RatingsSummaryDialog({ animalId, onClose }: RatingsSummaryDialogProps) 
           <div className="bg-black/20 rounded-lg p-3 mb-3">
             <div className="flex justify-between text-sm mb-1">
               <span className="text-yellow-200">Lucky Colours:</span>
-              <span className="text-white font-medium">{animal.luckyColors.join(", ")}</span>
+              <span className="text-white font-medium">{luckyColorForecast?.prediction || animal.luckyColors.join(", ")}</span>
             </div>
             <div className="flex justify-between text-sm">
               <span className="text-yellow-200">Lucky Numbers:</span>
-              <span className="text-white font-medium">{animal.luckyNumbers}</span>
+              <span className="text-white font-medium">{luckyNumberForecast?.prediction || animal.luckyNumbers}</span>
             </div>
           </div>
 
@@ -128,10 +130,13 @@ function RatingsSummaryDialog({ animalId, onClose }: RatingsSummaryDialogProps) 
             {ratingCategories.map((forecast) => (
               <div 
                 key={forecast.id}
-                className="flex items-center justify-between bg-black/10 rounded-lg px-3 py-2"
+                className="bg-black/10 rounded-lg px-3 py-2"
               >
-                <span className="text-white font-medium text-sm">{forecast.title}</span>
-                <span className="text-yellow-300 text-sm tracking-wide">{forecast.rating}</span>
+                <div className="flex items-center justify-between gap-1">
+                  <span className="text-white font-medium text-sm">{forecast.title}</span>
+                  <span className="text-yellow-300 text-sm tracking-wide">{forecast.rating}</span>
+                </div>
+                <span className="text-white/70 text-xs">{forecast.prediction}</span>
               </div>
             ))}
           </div>
