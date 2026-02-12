@@ -4,17 +4,79 @@ This guide covers the technical architecture, component patterns, and developmen
 
 ## Table of Contents
 
-1. [Architecture Overview](#architecture-overview)
-2. [Data Model](#data-model)
-3. [Component Architecture](#component-architecture)
-4. [Audio System](#audio-system)
-5. [Animation System](#animation-system)
-6. [API Layer](#api-layer)
-7. [Styling & Theming](#styling--theming)
-8. [Development Workflow](#development-workflow)
-9. [Testing](#testing)
-10. [Deployment](#deployment)
-11. [Adding New Features](#adding-new-features)
+1. [Tech Stack](#tech-stack)
+2. [Architecture Overview](#architecture-overview)
+3. [Data Model](#data-model)
+4. [Component Architecture](#component-architecture)
+5. [Audio System](#audio-system)
+6. [Animation System](#animation-system)
+7. [API Layer](#api-layer)
+8. [Styling & Theming](#styling--theming)
+9. [Development Workflow](#development-workflow)
+10. [Local Development with VS Code](#local-development-with-vs-code)
+11. [Testing](#testing)
+12. [Deployment](#deployment)
+13. [Adding New Features](#adding-new-features)
+
+---
+
+## Tech Stack
+
+### Frontend
+
+| Technology | Version | Purpose |
+|-----------|---------|---------|
+| React | 18 | UI component library |
+| TypeScript | 5.x | Type-safe JavaScript |
+| Vite | 5.x | Build tool, dev server with HMR |
+| Tailwind CSS | 3.x | Utility-first CSS framework |
+| shadcn/ui | - | Radix-based accessible component library (Button, Card, Dialog, Toast, etc.) |
+| Framer Motion | 11.x | Declarative animations, gestures, and transitions |
+| Wouter | 3.x | Lightweight client-side routing (~1.5KB) |
+| TanStack Query | v5 | Server state management, caching, and mutations |
+| Lucide React | - | SVG icon library |
+| Radix UI | - | Accessible UI primitives (used under shadcn/ui) |
+| Web Audio API | Native | Coin sound effects and programmatic audio |
+
+### Backend
+
+| Technology | Version | Purpose |
+|-----------|---------|---------|
+| Node.js | 18+ | JavaScript runtime |
+| Express | 5 | HTTP server framework |
+| TypeScript | 5.x | Type-safe server code |
+| Zod | 3.x | Request body validation |
+| Drizzle ORM | - | TypeScript-first SQL ORM (optional, for PostgreSQL) |
+| drizzle-zod | - | Generate Zod schemas from Drizzle table definitions |
+
+### Build & Dev Tools
+
+| Technology | Purpose |
+|-----------|---------|
+| Vite | Frontend bundling, HMR, dev server middleware |
+| esbuild | Server bundling for production (CJS output) |
+| tsx | TypeScript execution for dev server and build scripts |
+| PostCSS + Autoprefixer | CSS processing for Tailwind |
+| TypeScript Compiler (`tsc`) | Type checking via `npm run check` |
+
+### Deployment Targets
+
+| Platform | Method |
+|----------|--------|
+| Replit | One-click publish, Express serves both API and static files |
+| Vercel | Vite static build + serverless API functions (`api/` directory) |
+| Self-hosted | `npm run build` + `npm start` (Express on port 5000) |
+
+### Key Dependencies Summary
+
+```
+Frontend:  react, framer-motion, @tanstack/react-query, wouter, tailwindcss, lucide-react
+Backend:   express, zod, drizzle-orm (optional)
+Build:     vite, esbuild, tsx, typescript
+UI:        @radix-ui/* (via shadcn/ui), class-variance-authority, clsx, tailwind-merge
+Audio:     Web Audio API (native), HTMLAudioElement (native)
+Vercel:    @vercel/node (serverless function types)
+```
 
 ---
 
