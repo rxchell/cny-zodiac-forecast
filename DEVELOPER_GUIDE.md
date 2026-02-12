@@ -364,6 +364,175 @@ The dev server (`npm run dev`) runs Express on port 5000 with Vite middleware fo
 
 ---
 
+## Local Development with VS Code
+
+### Prerequisites
+
+- [Node.js 18+](https://nodejs.org/) (LTS recommended)
+- [VS Code](https://code.visualstudio.com/)
+- [Git](https://git-scm.com/)
+
+### Initial Setup
+
+1. **Clone and install**
+   ```bash
+   git clone <repository-url>
+   cd zodiac-forecast
+   npm install
+   ```
+
+2. **Create a `.env` file** in the project root (optional, for session/database support):
+   ```env
+   SESSION_SECRET=any-random-string-here
+   # DATABASE_URL=postgresql://user:password@localhost:5432/zodiac  # optional
+   ```
+
+3. **Start the dev server**
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:5000](http://localhost:5000) in your browser. The server handles both the API and frontend with hot module replacement (HMR) — changes to React components update instantly without a full reload.
+
+### Recommended VS Code Extensions
+
+| Extension | ID | Purpose |
+|-----------|----|---------|
+| ESLint | `dbaeumer.vscode-eslint` | JavaScript/TypeScript linting |
+| Tailwind CSS IntelliSense | `bradlc.vscode-tailwindcss` | Tailwind class autocomplete and hover previews |
+| TypeScript Importer | `pmneo.tsimporter` | Auto-import suggestions |
+| Prettier | `esbenp.prettier-vscode` | Code formatting |
+| PostCSS Language Support | `csstools.postcss` | Syntax highlighting for Tailwind directives in CSS |
+| ES7+ React Snippets | `dsznajder.es7-react-js-snippets` | React component snippets |
+| Auto Rename Tag | `formulahendry.auto-rename-tag` | Auto-rename paired HTML/JSX tags |
+
+### VS Code Workspace Settings
+
+Create a `.vscode/settings.json` for the best experience:
+
+```json
+{
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "typescript.enablePromptUseWorkspaceTsdk": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.formatOnSave": true,
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+  "tailwindCSS.includeLanguages": {
+    "typescript": "javascript",
+    "typescriptreact": "javascript"
+  },
+  "tailwindCSS.experimental.classRegex": [
+    ["className\\s*=\\s*\"([^\"]*)\"", "([^\"]*)"],
+    ["className\\s*=\\s*\\{`([^`]*)`\\}", "([^`]*)"]
+  ],
+  "files.associations": {
+    "*.css": "tailwindcss"
+  },
+  "emmet.includeLanguages": {
+    "typescriptreact": "html"
+  }
+}
+```
+
+### Path Aliases in VS Code
+
+The project uses TypeScript path aliases (`@/`, `@shared/`, `@assets/`). These are already configured in `tsconfig.json`, so VS Code IntelliSense and auto-imports should work out of the box:
+
+```json
+// tsconfig.json (already configured)
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./client/src/*"],
+      "@shared/*": ["./shared/*"]
+    }
+  }
+}
+```
+
+The `@assets/` alias is handled by Vite at build time (defined in `vite.config.ts`), so it works during `npm run dev` and `npm run build` but may show a red underline in VS Code for asset imports. This is normal and does not affect functionality.
+
+### Debugging in VS Code
+
+Create a `.vscode/launch.json` for debugging:
+
+```json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Server",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["tsx", "server/index.ts"],
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "console": "integratedTerminal",
+      "restart": true
+    },
+    {
+      "name": "Debug in Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:5000",
+      "webRoot": "${workspaceFolder}/client/src",
+      "sourceMapPathOverrides": {
+        "webpack:///./client/src/*": "${webRoot}/*"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Full Stack Debug",
+      "configurations": ["Debug Server", "Debug in Chrome"]
+    }
+  ]
+}
+```
+
+- **Debug Server**: Launches the Express + Vite dev server with the VS Code debugger attached. You can set breakpoints in `server/` files.
+- **Debug in Chrome**: Opens Chrome with DevTools connected to VS Code. You can set breakpoints in `client/src/` files.
+- **Full Stack Debug**: Launches both at once for full-stack debugging.
+
+### Running a Production Build Locally
+
+```bash
+# Build both frontend and server
+npm run build
+
+# Start the production server
+npm start
+
+# Open http://localhost:5000
+```
+
+### Type Checking
+
+Run TypeScript checks without building:
+
+```bash
+npm run check
+```
+
+This checks all files in `client/src/`, `shared/`, and `server/` against the `tsconfig.json` configuration.
+
+### Common VS Code Issues
+
+| Issue | Solution |
+|-------|----------|
+| Red underlines on `@assets/` imports | Normal — Vite resolves these at runtime. The app works correctly. |
+| Tailwind classes not autocompleting | Install the Tailwind CSS IntelliSense extension and add the workspace settings above. |
+| TypeScript errors not showing | Make sure VS Code is using the workspace TypeScript (`typescript.tsdk` setting). Click the TypeScript version in the bottom status bar and select "Use Workspace Version". |
+| Import suggestions not working | Restart the TypeScript server: `Cmd/Ctrl + Shift + P` then "TypeScript: Restart TS Server". |
+| Port 5000 already in use | Kill the existing process: `lsof -i :5000` then `kill <PID>`, or change the port via `PORT=3000 npm run dev`. |
+| Hot reload not working | Make sure you're editing files inside `client/src/`. Changes to `server/` files require a manual server restart. |
+
+---
+
 ## Testing
 
 ### Manual Testing Checklist
