@@ -53,7 +53,7 @@ export interface ZodiacAnimal {
 }
 
 export const zodiacAnimals: ZodiacAnimal[] = [
-  { id: "rat", name: "Rat", years: [1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020], element: "Water", luckyColors: ["Blue", "Black"], luckyNumbers: "4 & 9" },
+  { id: "rat", name: "Rat", years: [1936, 1948, 1960, 1972, 1984, 1996, 2008, 2020], element: "Water", luckyColors: ["Blue", "Silver", "Gold"], luckyNumbers: "4 & 9" },
   { id: "ox", name: "Ox", years: [1937, 1949, 1961, 1973, 1985, 1997, 2009, 2021], element: "Earth", luckyColors: ["Brown", "Olive"], luckyNumbers: "2 & 8" },
   { id: "tiger", name: "Tiger", years: [1938, 1950, 1962, 1974, 1986, 1998, 2010, 2022], element: "Wood", luckyColors: ["Red", "Blue"], luckyNumbers: "1, 3 & 7" },
   { id: "rabbit", name: "Rabbit", years: [1939, 1951, 1963, 1975, 1987, 1999, 2011, 2023], element: "Wood", luckyColors: ["Light Green", "Pastels"], luckyNumbers: "5, 6 & 9" },

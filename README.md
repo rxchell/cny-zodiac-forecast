@@ -19,7 +19,7 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 
 | Animal | Lucky Colours | Lucky Numbers | Best Aspects |
 |--------|---------------|---------------|--------------|
-| Rat | Blue, Black | 4 & 9 | Clash year - balance needed |
+| Rat | Blue, Silver, Gold | 4 & 9 | Clash year - balance needed |
 | Ox | Brown, Olive | 2 & 8 | Steady progress all around |
 | Tiger | Red, Blue | 1, 3 & 7 | Career excellence (5 stars) |
 | Rabbit | Light Green, Pastels | 5, 6 & 9 | Health & Wealth (5 stars) |
