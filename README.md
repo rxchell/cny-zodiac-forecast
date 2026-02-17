@@ -4,13 +4,14 @@ A mobile-first, interactive Chinese New Year zodiac forecast website celebrating
 
 ## Live Demo
 
-**[https://zodiac-forecast.replit.app/](https://zodiac-forecast.replit.app/)**
+**[https://cny-zodiac-forecast.vercel.app/](https://cny-zodiac-forecast.vercel.app/)**
 
 ## Features
 
 ### Core Features
 
 - **12 Chinese Zodiac Forecasts** - Unique 2026 Fire Horse year predictions for each zodiac animal
+- **Default Zodiac: Horse** - The app opens to the Horse zodiac by default (Year of the Horse 2026)
 - **Detailed Aspect Ratings** - Star ratings (1-5) for Health, Career, Love, and Wealth
 - **Lucky Colors & Numbers** - Personalized lucky attributes for each animal
 - **Ratings Summary Popup** - Quick-view star button on each animal shows all ratings, lucky colors/numbers, and prediction text at a glance
@@ -51,7 +52,7 @@ Each zodiac animal has its own themed animated scene powered by Framer Motion:
 
 ### Interactive Elements
 
-- **Intro Screen** - Animated welcome screen with coin spray effect and Easter egg (tap the rat 5 times for a secret message)
+- **Intro Screen** - Animated welcome screen featuring two cute CNY horses with coin spray effect and Easter egg (tap 5 times for a secret message). Text reads "Tap the lucky horses 3 times!"
 - **Zodiac Selector** - Horizontal scrollable picker with cute animal icons and star rating buttons
 - **Floating Forecast Icons** - Tap CNY-themed icons (red packets, gold ingots, jade leaves, etc.) to reveal detailed predictions for each life category
 - **Zodiac Animal Carriers** - Animated zodiac characters deliver each forecast icon
@@ -65,7 +66,7 @@ Each zodiac animal has its own themed animated scene powered by Framer Motion:
 ### Audio System
 
 - **Background Music** - CNY guzheng music starts very softly on the intro/landing page (volume 0.02), increases slightly on the main forecast page (volume 0.04), and uses a shared audio instance so music continues seamlessly between screens
-- **Coin Sound Effects** - Coin spill sounds play on each intro screen rat tap (volume 0.65)
+- **Coin Sound Effects** - Coin spill sounds play on each intro screen horse tap (volume 0.65)
 - **Victory Music** - Custom celebration music plays when voting "Yes", automatically mutes background music during playback and resumes it after the victory clip ends
 - **Lose Sound** - Funny retro video game lose sound plays for 1.5 seconds on each "No" vote tap (volume 0.5)
 
@@ -99,8 +100,8 @@ Each zodiac animal has its own themed animated scene powered by Framer Motion:
 - **Zod** - Request body validation
 
 ### Deployment
-- **Replit** - Primary hosting with one-click publish
-- **Vercel** - Supported via serverless API functions (`api/` directory) and `vercel.json` config
+- **Vercel** - Primary hosting via serverless API functions (`api/` directory) and `vercel.json` config
+- **Replit** - Supported with one-click publish
 
 ## Project Structure
 
@@ -115,7 +116,7 @@ Each zodiac animal has its own themed animated scene powered by Framer Motion:
 │   │   │   ├── AnimatedBackground.tsx        # 12 themed city backgrounds per animal
 │   │   │   ├── DailyFortune.tsx              # Treasure chest daily fortune reveal
 │   │   │   ├── FloatingIcons.tsx             # Forecast icons, popups, dice, color wheel
-│   │   │   ├── IntroScreen.tsx               # Welcome animation with coin spray
+│   │   │   ├── IntroScreen.tsx               # Welcome animation with horses & coin spray
 │   │   │   ├── MouseCityBackground.tsx       # Rat-specific background scene
 │   │   │   ├── MusicToggle.tsx               # Audio controls & shared audio instance
 │   │   │   ├── ShareButton.tsx               # CNY-themed social sharing dialog
@@ -131,7 +132,7 @@ Each zodiac animal has its own themed animated scene powered by Framer Motion:
 │   │   │   ├── queryClient.ts                # TanStack Query configuration
 │   │   │   └── utils.ts                      # Utility functions
 │   │   └── pages/
-│   │       ├── Home.tsx                      # Main page
+│   │       ├── Home.tsx                      # Main page (defaults to Horse zodiac)
 │   │       └── not-found.tsx                 # 404 page
 ├── server/
 │   ├── index.ts                              # Express app setup and middleware
@@ -145,7 +146,7 @@ Each zodiac animal has its own themed animated scene powered by Framer Motion:
 │   ├── votes.ts                              # GET/POST /api/votes
 │   └── daily-fortune.ts                      # GET /api/daily-fortune
 ├── attached_assets/                          # Images, audio, and design reference files
-│   ├── mouse_1769993377292.jpg               # Rat character image
+│   ├── cny_horses_1771296397288.png          # CNY horses for intro/landing page
 │   ├── horse_cny_1770793678138.png           # CNY horse for vote celebration
 │   ├── freesound_community-coins-spill-*.mp3 # Coin spill sound effect
 │   ├── freesound_community-*lose*.mp3        # Funny lose sound for "No" vote
@@ -211,20 +212,21 @@ npm run dev
 
 ## Deployment
 
-### On Replit
-The app is configured for one-click deployment on Replit. Click the "Publish" button to deploy.
-
-### On Vercel
+### On Vercel (Primary)
 
 1. Push your code to a GitHub repository
 2. Import the project in [Vercel](https://vercel.com)
-3. Vercel will automatically detect the `vercel.json` config:
+3. Select **"Other"** as the framework preset
+4. Vercel will automatically detect the `vercel.json` config:
    - **Build Command**: `npx vite build --config vite.config.ts`
    - **Output Directory**: `dist/public`
    - Serverless API functions in `api/` directory are deployed automatically
-4. Deploy
+5. Deploy
 
 Note: Votes use in-memory storage and will reset on serverless cold starts. For persistent votes, connect a PostgreSQL database.
+
+### On Replit
+The app is configured for one-click deployment on Replit. Click the "Publish" button to deploy.
 
 ### Other Platforms
 
@@ -254,7 +256,7 @@ The app runs on port 5000 by default.
 - Animated backgrounds inspired by traditional CNY scenes
 - Background music: Chinese New Year song (guzheng) from Internet Archive
 - Coin sound effects from Freesound community
-- Horse image: CNY-themed horse illustration
+- Horse illustrations: CNY-themed horse artwork
 
 ## License
 
