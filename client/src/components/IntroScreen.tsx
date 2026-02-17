@@ -1,7 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Star } from "lucide-react";
-import mouseImage from "@assets/mouse_1769993377292.jpg";
+import horsesImage from "@assets/cny_horses_1771296397288.png";
 import coinSpillSrc from "@assets/freesound_community-coins-spill-62512_1770792185729.mp3";
 import { getSharedAudio } from "./MusicToggle";
 
@@ -195,27 +195,27 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
         animate={{ scale: 1, opacity: 1 }}
         transition={{ delay: 0.5, duration: 0.5 }}
       >
-        {/* Mouse image with clickable areas over each mouse */}
+        {/* Horse image with clickable areas over each horse */}
         <div className="relative">
           <img 
-            src={mouseImage} 
-            alt="Two cute mice holding red packets" 
+            src={horsesImage} 
+            alt="Two cute CNY horses with lanterns and gold ingots" 
             className="w-full h-auto rounded-lg shadow-2xl"
-            data-testid="img-intro-mice"
+            data-testid="img-intro-horses"
           />
           
-          {/* Left mouse clickable area - over left mouse's red packet */}
+          {/* Left horse clickable area */}
           <motion.button
-            data-testid="button-rat-left"
-            className="absolute left-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none rounded-full"
+            data-testid="button-horse-left"
+            className="absolute left-[5%] top-[15%] w-[45%] h-[75%] cursor-pointer focus:outline-none rounded-full"
             onClick={() => handleTap('left')}
             whileTap={{ scale: 0.95 }}
           />
           
-          {/* Right mouse clickable area - over right mouse's red packet */}
+          {/* Right horse clickable area */}
           <motion.button
-            data-testid="button-rat-right"
-            className="absolute right-[8%] top-[20%] w-[40%] h-[70%] cursor-pointer focus:outline-none rounded-full"
+            data-testid="button-horse-right"
+            className="absolute right-[5%] top-[15%] w-[45%] h-[75%] cursor-pointer focus:outline-none rounded-full"
             onClick={() => handleTap('right')}
             whileTap={{ scale: 0.95 }}
           />
