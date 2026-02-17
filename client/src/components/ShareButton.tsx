@@ -19,7 +19,7 @@ export default function ShareButton({ fortune }: ShareButtonProps) {
   const [copied, setCopied] = useState(false);
   const { toast } = useToast();
 
-  const shareUrl = "https://zodiac-forecast.replit.app/";
+  const shareUrl = "https://cny-zodiac-forecast.vercel.app/";
   
   const shareText = fortune 
     ? `My 2026 fortune: "${fortune}" - Check yours at: ${shareUrl}`
