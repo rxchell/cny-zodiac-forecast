@@ -232,7 +232,7 @@ export default function IntroScreen({ onComplete }: IntroScreenProps) {
         animate={{ opacity: [0.7, 1, 0.7] }}
         transition={{ duration: 1.5, repeat: Infinity }}
       >
-        {tapCount === 0 && "Tap the lucky rats 3 times!"}
+        {tapCount === 0 && "Tap the lucky horses 3 times!"}
         {tapCount === 1 && "Keep tapping! 2 more times!"}
         {tapCount === 2 && "One more tap for maximum luck!"}
         {tapCount >= 3 && "Fortune awaits..."}
